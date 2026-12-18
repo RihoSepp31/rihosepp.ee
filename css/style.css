@@ -357,3 +357,166 @@ footer {
         transition: none !important;
     }
 }
+
+/* =====================================
+   HARIDUSTEEKOND
+   ===================================== */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* KOOLI KAART */
+
+.school-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface, #111a28);
+    border: 1px solid var(--border, #233044);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+.school-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent, #38bdf8);
+    box-shadow: 0 15px 40px #00000030;
+}
+
+/* KOOLI FOTO */
+
+.school-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #172131;
+}
+
+.school-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.school-card:hover .school-image img {
+    transform: scale(1.05);
+}
+
+/* FOTO AUTOR JA LITSENTS */
+
+.photo-credit {
+    padding: 8px 12px;
+    font-size: 10px;
+    color: #94a3b8;
+    background: #0c1420;
+    text-align: right;
+}
+
+.photo-credit a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.photo-credit a:hover {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+/* KOOLI INFORMATSIOON */
+
+.school-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px;
+}
+
+.school-date {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: var(--accent, #38bdf8);
+    letter-spacing: 1px;
+}
+
+.school-content h3 {
+    font-size: 23px;
+    line-height: 1.4;
+    margin: 15px 0;
+}
+
+.school-category {
+    align-self: flex-start;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent, #38bdf8);
+    background: #38bdf810;
+    border: 1px solid #38bdf830;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.school-content h4 {
+    color: var(--muted, #94a3b8);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* MITU ERIALA ÜHES KOOLIS */
+
+.school-degree {
+    border-top: 1px solid var(--border, #233044);
+    padding-top: 15px;
+    margin-top: 5px;
+}
+
+.school-degree h4 {
+    margin-top: 8px;
+}
+
+/* KOOLI VEEBILEHE NUPP */
+
+.school-content .button {
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: 13px;
+}
+
+/* TAHVELARVUTI */
+
+@media (max-width: 1050px) {
+    .education-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TELEFON */
+
+@media (max-width: 650px) {
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .school-content {
+        padding: 22px;
+    }
+}
+
+/* LIIKUMISE VÄHENDAMINE */
+
+@media (prefers-reduced-motion: reduce) {
+    .school-card,
+    .school-image img {
+        transition: none;
+    }
+}
