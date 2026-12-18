@@ -1,0 +1,248 @@
+
+:root {
+    --cream: #f8f5ee;
+    --green: #344d3b;
+    --gold: #a17c46;
+    --text: #292e27;
+    --muted: #62685f;
+    --border: #ded8cb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 8%;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 14px;
+    color: var(--green);
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 6%;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #ffffff,
+            #eee8dc
+        );
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--green);
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 100px);
+    margin: 20px 0;
+    letter-spacing: -2px;
+    color: var(--green);
+}
+
+h1 span {
+    color: var(--gold);
+}
+
+h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 16px 0 25px;
+    color: var(--green);
+}
+
+h3 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+p {
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 15px;
+}
+
+.ornament {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 5px 0 25px;
+}
+
+.hero p {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.button {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    padding: 15px 30px;
+    margin-top: 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: background 0.2s;
+}
+
+.button:hover {
+    background: #203b2a;
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.recipe-card {
+    background: #fffdf8;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px #344d3b15;
+}
+
+.recipe-cover {
+    aspect-ratio: 4 / 3;
+    background: #344d3b;
+    display: grid;
+    place-items: center;
+}
+
+.recipe-cover.sweet {
+    background: #8d7059;
+}
+
+.recipe-cover.quick {
+    background: #626d4e;
+}
+
+.recipe-cover span {
+    font-family: Georgia, serif;
+    font-size: 75px;
+    color: #ffffff80;
+}
+
+.recipe-content {
+    padding: 28px;
+}
+
+.about {
+    background: #eae5d9;
+}
+
+footer {
+    text-align: center;
+    padding: 55px 8%;
+    background: var(--green);
+    color: #ffffff;
+}
+
+footer h3 {
+    font-size: 35px;
+}
+
+footer p {
+    color: #d3ddd1;
+    margin: 15px auto;
+}
+
+footer a {
+    font-size: 13px;
+}
+
+footer a:focus-visible {
+    outline-color: white;
+}
+
+@media (max-width: 600px) {
+    section {
+        padding: 55px 6%;
+    }
+
+    nav {
+        padding: 20px 6%;
+    }
+
+    .hero {
+        min-height: 55vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
