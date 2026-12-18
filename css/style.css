@@ -520,3 +520,21 @@ footer {
         transition: none;
     }
 }
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.school-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.school-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
