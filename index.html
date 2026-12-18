@@ -1,12 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="et">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Riho Sepp – IT-spetsialist, kokk ja elukestev õppija.">
-    <title>Riho Sepp | Personaalne portfoolio</title>
+    <title>Riho Sepp | IT-spetsialist, kokk ja portfoolio</title>
+    <meta name="description" content="Riho Sepp – IT-spetsialist ja kutseharidusega kokk. Tutvu minu hariduse, töökogemuse, IT-oskuste ja Maitsetenurga retseptidega.">
+    <meta name="author" content="Riho Sepp">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://rihosepp.ee/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="et_EE">
+    <meta property="og:site_name" content="Riho Sepp">
+    <meta property="og:title" content="Riho Sepp | IT-spetsialist ja kokk">
+    <meta property="og:description" content="Riho Sepp – IT-spetsialist ja kutseharidusega kokk. Tutvu minu hariduse, töökogemuse, IT-oskuste ja Maitsetenurga retseptidega.">
+    <meta property="og:url" content="https://rihosepp.ee/">
+    <meta property="og:image" content="https://rihosepp.ee/images/riho-sepp.jpg">
+    <meta property="og:image:width" content="1125">
+    <meta property="og:image:height" content="1419">
+    <meta property="og:image:alt" content="Riho Sepa portreefoto">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Riho Sepp | IT-spetsialist ja kokk">
+    <meta name="twitter:description" content="Riho Sepp – IT-spetsialist ja kutseharidusega kokk. Tutvu minu hariduse, töökogemuse, IT-oskuste ja Maitsetenurga retseptidega.">
+    <meta name="twitter:image" content="https://rihosepp.ee/images/riho-sepp.jpg">
+    <meta name="twitter:image:alt" content="Riho Sepa portreefoto">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": "https://rihosepp.ee/#profile",
+    "url": "https://rihosepp.ee/",
+    "name": "Riho Sepp | Personaalne portfoolio",
+    "mainEntity": {
+        "@type": "Person",
+        "@id": "https://rihosepp.ee/#person",
+        "name": "Riho Sepp",
+        "url": "https://rihosepp.ee/",
+        "image": "https://rihosepp.ee/images/riho-sepp.jpg",
+        "jobTitle": "IT-spetsialist",
+        "description": "IT-spetsialist ja kutseharidusega kokk.",
+        "sameAs": [
+            "https://github.com/RihoSepp31",
+            "https://www.linkedin.com/in/rihosepp"
+        ]
+    }
+}
+    </script>
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Portree ja tutvustus */
+        #minust .profile-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+            gap: clamp(24px, 5vw, 64px);
+            align-items: center;
+        }
+        #minust .profile-photo {
+            margin: 0;
+            width: 100%;
+            max-width: 280px;
+            justify-self: center;
+        }
+        #minust .profile-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--border, #233044);
+            border-radius: 12px;
+        }
+        @media (max-width: 700px) {
+            #minust .profile-layout { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
@@ -71,6 +135,8 @@
         <section id="minust">
             <span class="eyebrow">01 / MINUST</span>
             <h2>Minu lugu</h2>
+            <div class="profile-layout">
+                <div class="profile-copy">
             <p>
                 Olen mitmekülgse hariduse ja praktilise kogemusega
                 IT-spetsialist. Minu professionaalne teekond ühendab
@@ -82,6 +148,11 @@
                 Toiduvalmistamise kogemusi ja retsepte jagan
                 oma Maitsetenurga rubriigis.
             </p>
+                </div>
+                <figure class="profile-photo">
+                    <img src="images/riho-sepp.webp" alt="Riho Sepp" width="1125" height="1419" loading="lazy" decoding="async">
+                </figure>
+            </div>
         </section>
 
      
