@@ -1,0 +1,38 @@
+
+name: Website Check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check HTML
+        run: npx --yes htmlhint "**/*.html"
+
+      - name: Check CSS
+        if: always()
+        run: |
+          echo '{"rules":{"block-no-empty":true,"color-no-invalid-hex":true,"property-no-unknown":true}}' > .stylelintrc.json
+          npx --yes stylelint "**/*.css"
+
+      - name: Check links and images
+        if: always()
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir ${{ github.workspace }} './**/*.html'
+          fail: true
