@@ -1,0 +1,269 @@
+
+.recipe-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 45px 30px 90px;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #344d3b;
+}
+
+.back-link {
+    display: inline-block;
+    color: #344d3b;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Retsepti pealkiri */
+
+.recipe-header {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.recipe-header h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 20px 0;
+}
+
+.recipe-intro {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* Suur roa pilt */
+
+.recipe-photo {
+    width: 100%;
+    margin: 35px auto;
+}
+
+.recipe-photo img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.recipe-photo figcaption {
+    text-align: right;
+    color: #62685f;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Retsepti põhiandmed */
+
+.recipe-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #ede9df;
+    border: 1px solid #ded8cb;
+    border-radius: 6px;
+    padding: 25px 10px;
+}
+
+.meta-item {
+    text-align: center;
+    padding: 10px;
+    border-right: 1px solid #d5cebf;
+}
+
+.meta-item:last-child {
+    border-right: none;
+}
+
+.meta-item span {
+    display: block;
+    font-size: 13px;
+    color: #62685f;
+}
+
+.meta-item strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: #344d3b;
+    margin-top: 5px;
+}
+
+.recipe-actions {
+    text-align: right;
+    margin-bottom: 35px;
+}
+
+/* Koostisosad ja valmistamine */
+
+.recipe-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: 45px;
+    margin-top: 40px;
+}
+
+.ingredients,
+.instructions {
+    padding: 30px;
+    background: #fffdf8;
+    border: 1px solid #ded8cb;
+    border-radius: 8px;
+}
+
+.recipe-layout h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.ingredients ul {
+    list-style: none;
+}
+
+.ingredients li {
+    padding: 13px 0;
+    border-bottom: 1px solid #e8e3d8;
+    font-size: 15px;
+}
+
+.ingredients li:last-child {
+    border-bottom: none;
+}
+
+/* Nummerdatud valmistamisjuhised */
+
+.instructions ol {
+    list-style: none;
+    counter-reset: steps;
+}
+
+.instructions li {
+    position: relative;
+    counter-increment: steps;
+    padding-left: 50px;
+    margin-bottom: 28px;
+}
+
+.instructions li::before {
+    content: counter(steps, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #a17c46;
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.instructions strong {
+    display: block;
+    font-size: 18px;
+    color: #344d3b;
+    margin-bottom: 7px;
+}
+
+.instructions p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Koka soovitus */
+
+.chef-tip {
+    background: #ede9df;
+    border-left: 3px solid #a17c46;
+    border-radius: 4px;
+    padding: 35px;
+    margin-top: 45px;
+}
+
+.chef-tip h2 {
+    font-size: 32px;
+}
+
+.chef-signature {
+    display: block;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #344d3b;
+    margin-top: 20px;
+}
+
+/* Mobiilivaade */
+
+@media (max-width: 768px) {
+    .recipe-container {
+        padding: 30px 18px 60px;
+    }
+
+    .recipe-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .ingredients,
+    .instructions,
+    .chef-tip {
+        padding: 22px;
+    }
+
+    .meta-item strong {
+        font-size: 19px;
+    }
+
+    .meta-item span {
+        font-size: 11px;
+    }
+}
+
+/* Printimine */
+
+@media print {
+    nav,
+    footer,
+    .back-link,
+    .recipe-actions,
+    .recipe-photo {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .recipe-container {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .recipe-layout {
+        display: block;
+    }
+
+    .ingredients,
+    .instructions,
+    .chef-tip {
+        background: white;
+        border: none;
+        padding: 15px 0;
+    }
+
+    .instructions li {
+        break-inside: avoid;
+    }
+}

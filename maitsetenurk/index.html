@@ -4,93 +4,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Riho Sepa Maitsetenurk – retseptid ja köögiinspiratsioon.">
+
+    <meta name="description"
+          content="Riho Sepa Maitsetenurk – isiklik kokaraamat, kokandusteekond ja armastus toidu vastu.">
+
     <title>Maitsetenurk | Riho Sepp</title>
+
     <link rel="stylesheet" href="../css/maitsetenurk.css">
 </head>
-<body>
+
+<body class="food-home">
+
+    <!-- NAVIGATSIOON -->
 
     <nav>
-        <a href="../" class="back-link">← Riho Sepp</a>
+        <a href="index.html" class="brand">
+            Maitsetenurk<span>.</span>
+        </a>
+
         <div class="nav-links">
-            <a href="#retseptid">Retseptid</a>
-            <a href="#kokast">Minust</a>
+            <a href="index.html" class="active"
+               aria-current="page">Avaleht</a>
+
+            <a href="retseptid.html">Retseptid</a>
+            <a href="#minust">Minust</a>
+            <a href="../index.html">Riho Sepp ↗</a>
         </div>
     </nav>
 
     <main>
-        <header class="hero">
-            <span class="eyebrow">RIHO SEPP · TOIT &amp; LOOMING</span>
-            <h1>Maitsetenurk<span>.</span></h1>
-            <div class="ornament"></div>
-            <p>Head maitsed algavad lihtsatest asjadest.</p>
-            <a class="button" href="#retseptid">Avasta retseptid</a>
-        </header>
 
-        <section id="retseptid">
-            <span class="eyebrow">KÖÖGIINSPIRATSIOON</span>
-            <h2>Retseptide maailm</h2>
-            <p>Retseptikogu on loomisel.</p>
+        <!-- AVALEHT JA TAUSTAVIDEO -->
 
-            <div class="recipe-grid">
+        <header class="cinematic-hero">
 
-                <article class="recipe-card">
-                    <div class="recipe-cover">
-                        <span>01</span>
-                    </div>
-                    <div class="recipe-content">
-                        <span class="eyebrow">SOOLANE</span>
-                        <h3>Pearoad</h3>
-                        <p>Maitsvad road igapäevasele toidulauale.</p>
-                    </div>
-                </article>
+            <video class="hero-video"
+                   autoplay
+                   muted
+                   loop
+                   playsinline
+                   aria-hidden="true">
 
-                <article class="recipe-card">
-                    <div class="recipe-cover sweet">
-                        <span>02</span>
-                    </div>
-                    <div class="recipe-content">
-                        <span class="eyebrow">MAGUS</span>
-                        <h3>Magustoidud</h3>
-                        <p>Koogid, küpsetised ja magusad elamused.</p>
-                    </div>
-                </article>
+                <source src="videod/noa teritamise video.mov"
+                        type="video/mp4">
 
-                <article class="recipe-card">
-                    <div class="recipe-cover quick">
-                        <span>03</span>
-                    </div>
-                    <div class="recipe-content">
-                        <span class="eyebrow">IGAPÄEVANE</span>
-                        <h3>Kiired toidud</h3>
-                        <p>Lihtsad lahendused kiireteks päevadeks.</p>
-                    </div>
-                </article>
+            </video>
+
+            <div class="hero-overlay"></div>
+
+            <div class="cinematic-content">
+
+                <span class="hero-eyebrow">
+                    RIHO SEPP — ISIKLIK KOKARAAMAT
+                </span>
+
+                <div class="hero-line"></div>
+
+                <h1>Maitsete <em>nurk.</em></h1>
+
+                <p class="hero-slogan">
+                    Maitsed, mis jutustavad lugu.
+                </p>
+
+                <p class="hero-description">
+                    Loovus köögis. Rõõm taldrikul.
+                </p>
+
+                <a class="hero-button" href="retseptid.html">
+                    Avasta retseptid
+                    <span>→</span>
+                </a>
 
             </div>
+
+            <button class="video-toggle"
+                    id="video-toggle"
+                    type="button"
+                    aria-label="Peata taustavideo">
+                Peata video
+            </button>
+
+            <a class="scroll-down" href="#minust"
+               aria-label="Loe minu kokandusteekonnast">
+                ↓
+            </a>
+
+        </header>
+
+        <!-- MINU KOKANDUSTEEKOND -->
+
+        <section id="minust" class="story-section">
+
+            <div class="story-image">
+
+                <img src="images/pilt lapimaal.jpg"
+                     alt="Riho Sepp noore kokana"
+                     loading="lazy">
+
+                <span>
+                    Hetk minu kokandusteekonnast
+                </span>
+
+            </div>
+
+            <div class="story-content">
+
+                <span class="eyebrow">
+                    01 / MINU KOKANDUSTEEKOND
+                </span>
+
+                <h2>Rohkem kui<br>
+                    <em>lihtsalt toit.</em>
+                </h2>
+
+                <div class="ornament"></div>
+
+                <p class="intro-text">
+                    Ma mäletan, et juba päris väiksena meeldis
+                    mulle mängida kokka... Minu kokandusteekonna
+                    algusest saab rohkem lugeda lehelt Minust.
+                </p>
+
+                <p class="intro-text">
+                    Aga üks asi on kindel: olen alati toitu
+                    austanud. Pole midagi paremat kui teha süüa,
+                    katsetada uusi kooslusi, olla loov – ja näha,
+                    kuidas taldrik jääb lõpuks tühjaks.
+                    See on koka suurim tunnustus.
+                </p>
+
+                <p class="intro-text">
+                    Minu jaoks ei ole kokkamine pelgalt kõhutäis.
+                    See on viis, kuidas ma end väljendan,
+                    räägin oma lugu ja pakun teistele killukese
+                    endast. Soovin, et minu toit ei oleks
+                    lihtsalt maitsev – vaid et seda armastataks.
+                </p>
+
+                <p class="intro-text">
+                    Sellelt lehelt leiadki minu lemmikretseptid,
+                    köögikatsetused ja maitsvad hetked, mida tahan
+                    sinuga jagada. Ühendame maitsed, loovuse
+                    ja lihtsuse — ühte nurka. Maitsete nurka.
+                </p>
+
+                <span class="signature">— Riho Sepp</span>
+
+            </div>
+
         </section>
 
-        <section id="kokast" class="about">
-            <span class="eyebrow">MAITSETE TAGA</span>
-            <h2>Minust köögis</h2>
-            <p>
-                Olen Riho Sepp, kutseharidusega kokk ning
-                pagar-kondiiter. Olen töötanud erinevates
-                köökides Eestis ja Soomes.
-            </p>
-            <p>
-                Maitsetenurk on minu koht, kus jagada
-                toiduvalmistamise kogemusi, retsepte
-                ja armastust heade maitsete vastu.
-            </p>
+        <!-- TSITAAT -->
+
+        <section class="food-quote">
+
+            <span class="quote-mark" aria-hidden="true">“</span>
+
+            <blockquote>
+                Soovin, et minu toit ei oleks lihtsalt
+                maitsev – vaid et seda armastataks.
+            </blockquote>
+
+            <span class="quote-author">RIHO SEPP</span>
+
         </section>
+
+        <!-- SUUNAMINE RETSEPTIKOGUSSE -->
+
+        <section class="recipe-invitation">
+
+            <span class="eyebrow">02 / ISIKLIK KOKARAAMAT</span>
+
+            <h2>Minu köögist<br>
+                <em>sinu lauale.</em>
+            </h2>
+
+            <div class="ornament"></div>
+
+            <p>
+                Avastamiseks, katsetamiseks ja nautimiseks.
+                Minu lemmikretseptid ühes kohas.
+            </p>
+
+            <a class="button" href="retseptid.html">
+                Sirvi retsepte →
+            </a>
+
+        </section>
+
     </main>
 
+    <!-- JALUS -->
+
     <footer>
+
         <h3>Maitsetenurk.</h3>
-        <p>© 2026 Riho Sepp</p>
-        <a href="../">Tagasi põhilehele</a>
+
+        <p>Loovus köögis. Rõõm taldrikul.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Avaleht</a>
+            <a href="retseptid.html">Retseptid</a>
+            <a href="#minust">Minust</a>
+            <a href="../index.html">Riho Sepp</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Riho Sepp · Maitsetenurk
+        </p>
+
     </footer>
+
+    <script src="../js/maitsetenurk.js"></script>
 
 </body>
 </html>

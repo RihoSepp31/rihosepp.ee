@@ -1,12 +1,20 @@
 
+/* =====================================
+   MAITSETENURK — RIHO SEPP
+   ===================================== */
+
 :root {
     --cream: #f8f5ee;
+    --white: #fffdf8;
     --green: #344d3b;
+    --dark-green: #25392c;
     --gold: #a17c46;
     --text: #292e27;
     --muted: #62685f;
     --border: #ded8cb;
 }
+
+/* ÜLDISED SEADED */
 
 * {
     margin: 0;
@@ -16,6 +24,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 40px;
 }
 
 body {
@@ -26,14 +35,27 @@ body {
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
-a:focus-visible {
-    outline: 2px solid var(--green);
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
     outline-offset: 5px;
 }
+
+/* NAVIGATSIOON */
 
 nav {
     display: flex;
@@ -41,38 +63,79 @@ nav {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 25px 8%;
+    padding: 24px 8%;
+    background: var(--cream);
     border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--green);
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--gold);
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 30px;
 }
 
-nav a {
+.nav-links a {
+    position: relative;
     font-size: 14px;
     color: var(--green);
 }
 
-nav a:hover {
-    text-decoration: underline;
+.nav-links a:hover,
+.nav-links a.active {
+    color: #806334;
 }
 
-.hero {
-    min-height: 65vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 6%;
-    background:
-        radial-gradient(
-            ellipse at center,
-            #ffffff,
-            #eee8dc
-        );
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* TÜPOGRAAFIA */
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--green);
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 100px);
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin: 15px 0 25px;
+}
+
+h3 {
+    font-size: 26px;
+    margin: 12px 0;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 18px;
 }
 
 .eyebrow {
@@ -82,53 +145,11 @@ nav a:hover {
     color: var(--green);
 }
 
-h1,
-h2,
-h3 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
-    line-height: 1.2;
-}
-
-h1 {
-    font-size: clamp(42px, 9vw, 100px);
-    margin: 20px 0;
-    letter-spacing: -2px;
-    color: var(--green);
-}
-
-h1 span {
-    color: var(--gold);
-}
-
-h2 {
-    font-size: clamp(30px, 5vw, 46px);
-    margin: 16px 0 25px;
-    color: var(--green);
-}
-
-h3 {
-    font-size: 27px;
-    margin: 12px 0;
-}
-
-p {
-    color: var(--muted);
-    max-width: 680px;
-    margin-bottom: 15px;
-}
-
 .ornament {
     width: 65px;
     height: 1px;
     background: var(--gold);
-    margin: 5px 0 25px;
-}
-
-.hero p {
-    font-family: Georgia, serif;
-    font-size: 22px;
-    font-style: italic;
+    margin: 25px 0;
 }
 
 .button {
@@ -137,112 +158,639 @@ p {
     color: white;
     padding: 15px 30px;
     margin-top: 20px;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: background 0.2s;
+    border: none;
+    font-size: 14px;
+    transition: background 0.25s;
 }
 
 .button:hover {
-    background: #203b2a;
+    background: var(--dark-green);
 }
 
-section {
-    padding: 85px 8%;
+/* =====================================
+   AVALEHE VIDEO
+   ===================================== */
+
+.cinematic-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #19251d;
+    padding: 90px 6%;
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    z-index: -2;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(10, 15, 11, 0.30),
+        rgba(10, 15, 11, 0.50)
+    );
+}
+
+.cinematic-content {
+    text-align: center;
+    max-width: 950px;
+    color: white;
+}
+
+.hero-eyebrow {
+    color: #e0cba6;
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.hero-line {
+    width: 60px;
+    height: 1px;
+    background: #c4aa7d;
+    margin: 30px auto;
+}
+
+.cinematic-content h1 {
+    font-size: clamp(52px, 10vw, 125px);
+    color: #fffdf8;
+    font-weight: 400;
+    margin: 20px 0;
+    letter-spacing: -3px;
+}
+
+.cinematic-content h1 em {
+    font-weight: 400;
+    color: #e0cba6;
+}
+
+.hero-slogan {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 32px);
+    color: #fffdf8;
+    margin-top: 30px;
+}
+
+.hero-description {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #e1ddd5;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: 25px;
+    padding: 16px 30px;
+    background: transparent;
+    border: 1px solid #d5bd96;
+    color: #fffdf8;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #f8f5ee;
+    color: #25392c;
+}
+
+.hero-button span {
+    font-size: 20px;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e0cba6;
+    font-size: 26px;
+}
+
+.video-toggle {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    background: #00000055;
+    color: #ffffff;
+    border: 1px solid #ffffff66;
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+/* =====================================
+   MINU KOKANDUSTEEKOND
+   ===================================== */
+
+.story-section {
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 80px;
+    padding: 110px 8%;
+}
+
+.story-image {
+    position: relative;
+}
+
+.story-image img {
+    width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+.story-image span {
+    display: block;
+    margin-top: 15px;
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+    color: var(--muted);
+}
+
+.story-content h2 em {
+    font-weight: 400;
+}
+
+.intro-text {
+    font-size: 16px;
+    line-height: 1.95;
+    margin-bottom: 22px;
+}
+
+.signature {
+    display: block;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--green);
+    margin-top: 30px;
+}
+
+/* TSITAAT */
+
+.food-quote {
+    padding: 85px 10%;
+    text-align: center;
+    background: var(--green);
+    color: white;
+}
+
+.quote-mark {
+    display: block;
+    font-family: Georgia, serif;
+    color: #d3b78a;
+    font-size: 90px;
+    line-height: 0.9;
+}
+
+.food-quote blockquote {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(24px, 3.5vw, 42px);
+    line-height: 1.5;
+    max-width: 850px;
+    margin: 15px auto 30px;
+}
+
+.quote-author {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #e0cba6;
+}
+
+/* RETSEPTIKOGU KUTSE */
+
+.recipe-invitation {
+    text-align: center;
+    padding: 100px 8%;
+    background: #eee9df;
+}
+
+.recipe-invitation h2 {
+    font-size: clamp(38px, 5vw, 65px);
+}
+
+.recipe-invitation .ornament {
+    margin: 25px auto;
+}
+
+.recipe-invitation p {
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+/* =====================================
+   RETSEPTIKOGU ÜHISED ELEMENDID
+   ===================================== */
+
+.collection {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
 }
 
 .recipe-grid {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 25px;
-    margin-top: 35px;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 300px), 1fr)
+    );
+    gap: 30px;
+    max-width: 1450px;
+    margin: 0 auto;
 }
 
 .recipe-card {
-    background: #fffdf8;
+    background: var(--white);
     border: 1px solid var(--border);
     overflow: hidden;
-    transition: 0.3s;
+    border-radius: 5px;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .recipe-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 35px #344d3b15;
+    box-shadow: 0 15px 35px #344d3b18;
 }
 
-.recipe-cover {
+.recipe-image {
+    display: block;
     aspect-ratio: 4 / 3;
-    background: #344d3b;
-    display: grid;
-    place-items: center;
+    overflow: hidden;
 }
 
-.recipe-cover.sweet {
-    background: #8d7059;
-}
-
-.recipe-cover.quick {
-    background: #626d4e;
-}
-
-.recipe-cover span {
-    font-family: Georgia, serif;
-    font-size: 75px;
-    color: #ffffff80;
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .recipe-content {
     padding: 28px;
 }
 
-.about {
-    background: #eae5d9;
+.recipe-content p {
+    font-size: 15px;
 }
 
+.recipe-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 0;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+.recipe-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* JALUS */
+
 footer {
+    background: #23362a;
+    color: white;
     text-align: center;
-    padding: 55px 8%;
-    background: var(--green);
-    color: #ffffff;
+    padding: 65px 8%;
 }
 
 footer h3 {
-    font-size: 35px;
+    color: #fffdf8;
+    font-size: 38px;
 }
 
 footer p {
-    color: #d3ddd1;
-    margin: 15px auto;
+    color: #cbd5ca;
 }
 
-footer a {
-    font-size: 13px;
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px 0;
 }
 
-footer a:focus-visible {
-    outline-color: white;
+.footer-links a {
+    font-size: 14px;
 }
+
+.footer-links a:hover {
+    color: #e0cba6;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* TAHVELARVUTI */
+
+@media (max-width: 900px) {
+
+    .story-section {
+        grid-template-columns: 1fr;
+        padding: 70px 6%;
+        gap: 40px;
+    }
+
+    .story-image {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .cinematic-hero {
+        min-height: 75vh;
+    }
+}
+
+/* TELEFON */
 
 @media (max-width: 600px) {
-    section {
-        padding: 55px 6%;
-    }
 
     nav {
         padding: 20px 6%;
     }
 
-    .hero {
-        min-height: 55vh;
+    .brand {
+        font-size: 26px;
     }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .cinematic-content h1 {
+        letter-spacing: -2px;
+    }
+
+    .cinematic-hero {
+        min-height: 75vh;
+        padding: 70px 6% 110px;
+    }
+
+    .hero-description {
+        letter-spacing: 1px;
+        font-size: 13px;
+    }
+
+    .food-quote,
+    .recipe-invitation,
+    .collection {
+        padding: 65px 6%;
+    }
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
 }
 
+/* LIGIPÄÄSETAVUS */
+
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
 
     * {
         transition: none !important;
+    }
+
+}
+
+
+.cinematic-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+    padding: 60px 8%;
+    background: #19251d;
+}
+
+.cinematic-content {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: center;
+}
+
+.hero-video {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    max-height: 700px;
+    object-fit: contain;
+    border-radius: 6px;
+    z-index: 0;
+}
+
+.hero-overlay {
+    display: none;
+}
+
+.video-toggle {
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .cinematic-hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 50px 6% 80px;
+    }
+
+    .hero-video {
+        grid-column: 1;
+        grid-row: 2;
+        max-height: 500px;
+    }
+
+    .cinematic-content h1 {
+        font-size: 55px;
+    }
+}
+
+
+/* =====================================
+   RETSEPTIKOGU
+   ===================================== */
+
+.collection-header {
+    text-align: center;
+    background: #19251d;
+    padding: 100px 6%;
+}
+
+.collection-header .eyebrow {
+    color: #e0cba6;
+}
+
+.collection-header h1 {
+    color: #f8f5ee;
+    margin: 25px 0;
+    font-size: clamp(45px, 7vw, 95px);
+}
+
+.collection-header h1 em {
+    color: #e0cba6;
+}
+
+.collection-header .ornament {
+    margin: 25px auto;
+}
+
+.collection-header p {
+    color: #e0cba6;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+/* Otsing ja kategooriad */
+
+.recipe-filters {
+    max-width: 1450px;
+    margin: 0 auto 45px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-field label {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--green);
+    font: inherit;
+    font-size: 15px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Retseptikaardid */
+
+.recipe-grid {
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 320px), 1fr)
+    );
+}
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-card[hidden] {
+    display: none;
+}
+
+.recipe-image {
+    aspect-ratio: 4 / 5;
+    background: #eae5da;
+}
+
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.recipe-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 30px;
+}
+
+.recipe-link {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+#no-results {
+    text-align: center;
+    padding: 50px 0;
+}
+
+/* Mobiilivaade */
+
+@media (max-width: 600px) {
+    .recipe-filters {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .collection-header {
+        padding: 65px 6%;
+    }
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
     }
 }

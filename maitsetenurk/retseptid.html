@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Riho Sepa retseptikogu – avasta Maitsetenurga maitsed.">
+
+    <title>Retseptid | Maitsetenurk</title>
+
+    <link rel="stylesheet" href="../css/maitsetenurk.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">
+            Maitsetenurk<span>.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Avaleht</a>
+            <a href="retseptid.html" class="active"
+               aria-current="page">Retseptid</a>
+            <a href="index.html#minust">Minust</a>
+            <a href="../index.html">Riho Sepp ↗</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Retseptikogu tutvustus -->
+
+        <header class="collection-header">
+
+            <span class="eyebrow">RIHO SEPP — ISIKLIK KOKARAAMAT</span>
+
+            <h1>Avasta <em>maitsed.</em></h1>
+
+            <div class="ornament"></div>
+
+            <p>Minu köögist sinu lauale.</p>
+
+        </header>
+
+        <section class="collection">
+
+            <!-- Otsing ja kategooriad -->
+
+            <div class="recipe-filters">
+
+                <div class="filter-field">
+                    <label for="recipe-search">Otsi retsepti</label>
+                    <input type="search"
+                           id="recipe-search"
+                           placeholder="Sisesta retsepti nimi...">
+                </div>
+
+                <div class="filter-field">
+                    <label for="recipe-category">Kategooria</label>
+
+                    <select id="recipe-category">
+                        <option value="all">Kõik retseptid</option>
+                        <option value="hommikusook">Hommikusöök</option>
+                        <option value="pearoad">Pearoad</option>
+                        <option value="supid">Supid</option>
+                        <option value="salatid">Salatid</option>
+                        <option value="magustoidud">Magustoidud</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Retseptikaardid -->
+
+            <div class="recipe-grid" id="recipe-grid">
+
+                <!-- RETSEPT 01 -->
+
+                <article class="recipe-card"
+                         data-category="hommikusook">
+
+                    <a href="retseptid/avokaadovoileib.html"
+                       class="recipe-image">
+
+                        <img src="images/avokaadovoileib.jpg"
+                             alt="Avokaadovõileib pošeeritud munaga"
+                             loading="lazy">
+
+                    </a>
+
+                    <div class="recipe-content">
+
+                        <span class="eyebrow">HOMMIKUSÖÖK</span>
+
+                        <h3>Avokaadovõileib pošeeritud munaga</h3>
+
+                        <p>
+                            Värske, kreemine ja kergelt vürtsikas
+                            algus päevale.
+                        </p>
+
+                        <div class="recipe-info">
+                            <span>15 min</span>
+                            <span>1 portsjon</span>
+                            <span>Lihtne</span>
+                        </div>
+
+                        <a class="recipe-link"
+                           href="retseptid/avokaadovoileib.html">
+                            Vaata retsepti →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Järgmised retseptid lisame siia -->
+
+<!-- RETSEPT 02 – PELMEENID -->
+
+<article class="recipe-card" data-category="pearoad">
+
+    <a href="retseptid/pelmeenid.html"
+       class="recipe-image">
+
+        <img src="images/kodused pelmeenid aaia puudutusega.jpg"
+             alt="Kodune pelmeeniroog Aasia puudutusega"
+             loading="lazy">
+
+    </a>
+
+    <div class="recipe-content">
+
+        <span class="eyebrow">PEAROAD</span>
+
+        <h3>Kodune pelmeeniroog Aasia puudutusega</h3>
+
+        <p>
+            Krõbedad pelmeenid, värvilised köögiviljad
+            ja kreemjas magushapu kaste.
+            Tuttavad maitsed täiesti uues võtmes.
+        </p>
+
+        <div class="recipe-info">
+            <span>30 min</span>
+            <span>Lihtne</span>
+        </div>
+
+        <a class="recipe-link"
+           href="retseptid/pelmeenid.html">
+            Vaata retsepti →
+        </a>
+
+        
+    </div>
+
+</article>
+
+
+<!-- RETSEPT 04 – KANA TACOD -->
+
+<article class="recipe-card" data-category="pearoad">
+
+    <a href="retseptid/kana-wrapp.html"
+       class="recipe-image">
+
+        <img src="images/kana-wrapp.jpg"
+             alt="Kana tacod Mehhiko stiilis"
+             loading="lazy">
+
+    </a>
+
+    <div class="recipe-content">
+
+        <span class="eyebrow">PEAROAD</span>
+
+        <h3>Kana wrapp Mehhiko stiilis</h3>
+
+        <p>
+            Mahlane kana, värsked köögiviljad,
+            aromaatne koriander ja vürtsikad kastmed
+            pehme tortilla sees.
+        </p>
+
+        <div class="recipe-info">
+            <span>20 min</span>
+            <span>3 tacot</span>
+            <span>Lihtne</span>
+        </div>
+
+        <a class="recipe-link"
+           href="retseptid/kana-wrapp.html">
+            Vaata retsepti →
+        </a>
+
+    </div>
+
+</article>
+
+<!-- Järgmised retseptid lisame siia -->
+
+
+
+            </div>
+
+            <p id="no-results" hidden>
+                Sobivaid retsepte ei leitud.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h3>Maitsetenurk.</h3>
+
+        <p>Loovus köögis. Rõõm taldrikul.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Avaleht</a>
+            <a href="retseptid.html">Retseptid</a>
+            <a href="index.html#minust">Minust</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Riho Sepp · Maitsetenurk
+        </p>
+
+    </footer>
+
+    <script src="../js/retseptid.js"></script>
+
+</body>
+</html>
