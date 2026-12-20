@@ -1,3 +1,9 @@
+// Küpsiste akna kujunduse laadimine
+const cookieCSS = document.createElement("link");
+cookieCSS.rel = "stylesheet";
+cookieCSS.href = "/css/analytics.css";
+document.head.appendChild(cookieCSS);
+
 // Google Analytics 4 – rihosepp.ee
 window.dataLayer = window.dataLayer || [];
 
