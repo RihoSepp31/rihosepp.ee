@@ -1,373 +1,244 @@
-
 <!DOCTYPE html>
 <html lang="et">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-          content="Riho Sepa retseptikogu – avasta Maitsetenurga maitsed.">
+    <script>document.documentElement.classList.add("js");</script>
 
-    <title>Retseptid | Maitsetenurk</title>
+    <title>Menüü ja retseptid | Maitsetenurk</title>
+    <meta name="description" content="Riho Sepa retseptikogu – avasta Maitsetenurga maitsed.">
+    <meta name="theme-color" content="#10130f">
+    <link rel="canonical" href="https://rihosepp.ee/maitsetenurk/retseptid.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2310130f'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='600' text-anchor='middle' fill='%23d2a96c'%3EM%3C/text%3E%3C/svg%3E">
 
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="et_EE">
+    <meta property="og:site_name" content="Maitsetenurk">
+    <meta property="og:title" content="Menüü ja retseptid | Maitsetenurk">
+    <meta property="og:description" content="Riho Sepa retseptikogu – avasta Maitsetenurga maitsed.">
+    <meta property="og:url" content="https://rihosepp.ee/maitsetenurk/retseptid.html">
+
+    <link rel="preload" href="../fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/maitsetenurk.css">
 </head>
-
 <body>
+    <a class="skip-link" href="#sisu">Mine põhisisu juurde</a>
 
-    <nav>
-        <a href="index.html" class="brand">
-            Maitsetenurk<span>.</span>
-        </a>
+    <header class="site-nav">
+        <div class="wrap nav-inner">
+            <a class="brand" href="index.html">Maitsetenurk<span>.</span></a>
 
-        <div class="nav-links">
-            <a href="index.html">Avaleht</a>
-            <a href="retseptid.html" class="active"
-               aria-current="page">Retseptid</a>
-            <a href="index.html#minust">Minust</a>
-            <a href="../index.html">Riho Sepp ↗</a>
+            <button class="nav-toggle" type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Ava menüü"><span></span></button>
+
+            <nav aria-label="Peamenüü">
+                <div class="nav-links" id="nav-links">
+                    <a href="retseptid.html" aria-current="page">Menüü</a>
+                    <a href="index.html#kokk">Kokk</a>
+                    <a href="index.html#hetked">Hetked</a>
+                    <a href="../index.html">Riho Sepp ↗</a>
+                </div>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <main>
+    <main id="sisu">
 
-        <!-- Retseptikogu tutvustus -->
-
-        <header class="collection-header">
-
-            <span class="eyebrow">RIHO SEPP — ISIKLIK KOKARAAMAT</span>
-
-            <h1>Avasta <em>maitsed.</em></h1>
-
-            <div class="ornament"></div>
-
-            <p>Minu köögist sinu lauale.</p>
-
+        <header class="wrap page-head">
+            <h1>Menüü</h1>
+            <p class="lead">Minu köögist sinu lauale.</p>
         </header>
 
-        <section class="collection">
-
-            <!-- Otsing ja kategooriad -->
-
-            <div class="recipe-filters">
-
-                <div class="filter-field">
-                    <label for="recipe-search">Otsi retsepti</label>
-                    <input type="search"
-                           id="recipe-search"
-                           placeholder="Sisesta retsepti nimi...">
+        <div class="wrap">
+            <div class="menu-controls">
+                <div class="course-tabs" role="group" aria-label="Käigud">
+                    <button type="button" data-course="all" aria-pressed="true">Kõik</button>
+                    <button type="button" data-course="hommikusook" aria-pressed="false">Hommikusöök</button>
+                    <button type="button" data-course="supid" aria-pressed="false">Supid</button>
+                    <button type="button" data-course="salatid" aria-pressed="false">Salatid</button>
+                    <button type="button" data-course="pearoad" aria-pressed="false">Pearoad</button>
+                    <button type="button" data-course="magustoidud" aria-pressed="false">Magustoidud</button>
                 </div>
 
-                <div class="filter-field">
-                    <label for="recipe-category">Kategooria</label>
+                <div class="search-field">
+                    <label for="menu-search">Otsi rooga</label>
+                    <input type="search" id="menu-search" placeholder="Näiteks supp või kana">
+                </div>
+            </div>
 
-                    <select id="recipe-category">
-                        <option value="all">Kõik retseptid</option>
-                        <option value="hommikusook">Hommikusöök</option>
-                        <option value="pearoad">Pearoad</option>
-                        <option value="supid">Supid</option>
-                        <option value="salatid">Salatid</option>
-                        <option value="magustoidud">Magustoidud</option>
-                    </select>
+            <p class="visually-hidden" role="status" aria-live="polite" id="menu-status"></p>
+
+            <div class="menu-layout">
+
+                <div class="menu-paper">
+
+                <section class="course" data-course="hommikusook" aria-labelledby="c-hommikusook">
+                    <h2 id="c-hommikusook">Hommikusöök</h2>
+                    <a class="dish" href="retseptid/avokaadovoileib.html" data-course="hommikusook"
+                       data-name="Avokaadovõileib pošeeritud munaga" data-text="avokaadovõileib pošeeritud munaga värske, kreemine ja kergelt vürtsikas algus päevale."
+                       data-img="images/avokaadovoileib.jpg" data-alt="Avokaadovõileib pošeeritud munaga">
+                        <img class="dish-thumb" src="images/avokaadovoileib.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Avokaadovõileib pošeeritud munaga</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">15 min</span>
+                            </span>
+                            <span class="dish-desc">Värske, kreemine ja kergelt vürtsikas algus päevale.</span>
+                            
+                        </span>
+                    </a>
+                </section>
+
+                <section class="course" data-course="supid" aria-labelledby="c-supid">
+                    <h2 id="c-supid">Supid</h2>
+                    <a class="dish" href="retseptid/laatsesupp.html" data-course="supid"
+                       data-name="Läätsesupp köögiviljade ja idudega" data-text="läätsesupp köögiviljade ja idudega toitev ja kreemjas taimepõhine läätsesupp, mida täiendavad värsked idandid, redis ja särtsakas tšilli."
+                       data-img="images/laatsesupp.jpg.jpg" data-alt="Läätsesupp köögiviljade ja idudega">
+                        <img class="dish-thumb" src="images/laatsesupp.jpg.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Läätsesupp köögiviljade ja idudega</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">45 min</span>
+                            </span>
+                            <span class="dish-desc">Toitev ja kreemjas taimepõhine läätsesupp, mida täiendavad värsked idandid, redis ja särtsakas tšilli.</span>
+                            <span class="dish-tag">taimne</span>
+                        </span>
+                    </a>
+                </section>
+
+                <section class="course" data-course="salatid" aria-labelledby="c-salatid">
+                    <h2 id="c-salatid">Salatid</h2>
+                    <a class="dish" href="retseptid/tabuleh.html" data-course="salatid"
+                       data-name="Tabuleh’ salat feta ja punaste sõstardega" data-text="tabuleh’ salat feta ja punaste sõstardega lähis-idast inspireeritud värviküllane bulgurisalat aromaatsete ürtide, fetajuustu ja hapukate punaste sõstardega."
+                       data-img="images/tabuleh.jpg.jpg" data-alt="Tabuleh’ salat feta ja punaste sõstardega">
+                        <img class="dish-thumb" src="images/tabuleh.jpg.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Tabuleh’ salat feta ja punaste sõstardega</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">30 min</span>
+                            </span>
+                            <span class="dish-desc">Lähis-Idast inspireeritud värviküllane bulgurisalat aromaatsete ürtide, fetajuustu ja hapukate punaste sõstardega.</span>
+                            
+                        </span>
+                    </a>
+                </section>
+
+                <section class="course" data-course="pearoad" aria-labelledby="c-pearoad">
+                    <h2 id="c-pearoad">Pearoad</h2>
+                    <a class="dish" href="retseptid/pelmeenid.html" data-course="pearoad"
+                       data-name="Kodune pelmeeniroog Aasia puudutusega" data-text="kodune pelmeeniroog aasia puudutusega krõbedad pelmeenid, värvilised köögiviljad ja kreemjas magushapu kaste. tuttavad maitsed täiesti uues võtmes."
+                       data-img="images/pelmeenid.jpg.jpg" data-alt="Kodune pelmeeniroog Aasia puudutusega">
+                        <img class="dish-thumb" src="images/pelmeenid.jpg.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Kodune pelmeeniroog Aasia puudutusega</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">30 min</span>
+                            </span>
+                            <span class="dish-desc">Krõbedad pelmeenid, värvilised köögiviljad ja kreemjas magushapu kaste. Tuttavad maitsed täiesti uues võtmes.</span>
+                            
+                        </span>
+                    </a>
+
+                    <a class="dish" href="retseptid/kana-wrapp.html" data-course="pearoad"
+                       data-name="Kana wrapp Mehhiko stiilis" data-text="kana wrapp mehhiko stiilis mahlane kana, värsked köögiviljad, aromaatne koriander ja vürtsikad kastmed pehme tortilla sees."
+                       data-img="images/kana-wrapp.jpg" data-alt="Kana wrapp Mehhiko stiilis">
+                        <img class="dish-thumb" src="images/kana-wrapp.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Kana wrapp Mehhiko stiilis</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">25 min</span>
+                            </span>
+                            <span class="dish-desc">Mahlane kana, värsked köögiviljad, aromaatne koriander ja vürtsikad kastmed pehme tortilla sees.</span>
+                            
+                        </span>
+                    </a>
+
+                    <a class="dish" href="retseptid/pasta.html" data-course="pearoad"
+                       data-name="Kodune pasta tomati-lihapallikastmes" data-text="kodune pasta tomati-lihapallikastmes käsitsi valmistatud lihapallid, rikkalik tomatikaste, al dente pasta ja värsked ürdid."
+                       data-img="images/pasta.jpg.jpg" data-alt="Kodune pasta tomati-lihapallikastmes">
+                        <img class="dish-thumb" src="images/pasta.jpg.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Kodune pasta tomati-lihapallikastmes</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">40 min</span>
+                            </span>
+                            <span class="dish-desc">Käsitsi valmistatud lihapallid, rikkalik tomatikaste, al dente pasta ja värsked ürdid.</span>
+                            
+                        </span>
+                    </a>
+
+                    <a class="dish" href="retseptid/hernetamp.html" data-course="pearoad"
+                       data-name="Hernetamp vutimunade, krõbeda peekoni ja kirsstomatitega" data-text="hernetamp vutimunade, krõbeda peekoni ja kirsstomatitega värske piparmündine hernetamp, krõbe peekon, õrnad vutimunad ja mahlased kirsstomatid isetehtud peekoniõliga."
+                       data-img="images/hernetamp.jpg" data-alt="Hernetamp vutimunade ja krõbeda peekoniga">
+                        <img class="dish-thumb" src="images/hernetamp.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Hernetamp vutimunade, krõbeda peekoni ja kirsstomatitega</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">30 min</span>
+                            </span>
+                            <span class="dish-desc">Värske piparmündine hernetamp, krõbe peekon, õrnad vutimunad ja mahlased kirsstomatid isetehtud peekoniõliga.</span>
+                            
+                        </span>
+                    </a>
+                </section>
+
+                <section class="course" data-course="magustoidud" aria-labelledby="c-magustoidud">
+                    <h2 id="c-magustoidud">Magustoidud</h2>
+                    <a class="dish" href="retseptid/vastlakuklid.html" data-course="magustoidud"
+                       data-name="Vastlakuklid mustasõstramoosi ja Baileysi-kohupiimakreemiga" data-text="vastlakuklid mustasõstramoosi ja baileysi-kohupiimakreemiga klassikaline vastlakukkel kondiitri loomingulises võtmes. siidine kohupiimakreem, hapukas mustasõstramoos, röstitud mandlid ja tume šokolaad."
+                       data-img="images/vastlakukkel.jpg" data-alt="Vastlakuklid Baileysi-kohupiimakreemi ja šokolaadiga">
+                        <img class="dish-thumb" src="images/vastlakukkel.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">
+                        <span class="dish-body">
+                            <span class="dish-line">
+                                <span class="dish-name">Vastlakuklid mustasõstramoosi ja Baileysi-kohupiimakreemiga</span>
+                                <span class="leader" aria-hidden="true"></span>
+                                <span class="dish-time">2,5 tundi</span>
+                            </span>
+                            <span class="dish-desc">Klassikaline vastlakukkel kondiitri loomingulises võtmes. Siidine kohupiimakreem, hapukas mustasõstramoos, röstitud mandlid ja tume šokolaad.</span>
+                            
+                        </span>
+                    </a>
+                </section>
+
+                    <p class="no-results" id="no-results" hidden>
+                        Sellist rooga menüüs ei leidu. Proovi teist sõna või vali "Kõik".
+                    </p>
                 </div>
 
+                <figure class="menu-preview" aria-hidden="true">
+                    <img id="preview-img" src="images/avokaadovoileib.jpg" alt="" width="720" height="900"
+                         data-current="images/avokaadovoileib.jpg">
+                    <figcaption><span id="preview-name">Avokaadovõileib pošeeritud munaga</span>
+                        <small>Foto: Riho Sepp</small></figcaption>
+                </figure>
+
             </div>
-
-            <!-- Retseptikaardid -->
-
-            <div class="recipe-grid" id="recipe-grid">
-
-                <!-- RETSEPT 01 -->
-                <article class="recipe-card" data-category="hommikusook">
-                 <a class="recipe-image" href="retseptid/avokaadovoileib.html">
-                  <img alt="Avokaadovõileib pošeeritud munaga" loading="lazy" src="images/avokaadovoileib.jpg"/>
-                 </a>
-                 <div class="recipe-content">
-                  <span class="eyebrow">
-                   HOMMIKUSÖÖK
-                  </span>
-                  <h3>
-                   Avokaadovõileib pošeeritud munaga
-                  </h3>
-                  <p>
-                   Värske, kreemine ja kergelt vürtsikas
-                                            algus päevale.
-                  </p>
-                  <div class="recipe-info">
-                   <span>
-                    15 min
-                   </span>
-                   <span>
-                    1 portsjon
-                   </span>
-                   <span>
-                    Lihtne
-                   </span>
-                  </div>
-                  <a class="recipe-link" href="retseptid/avokaadovoileib.html">
-                   Vaata retsepti →
-                  </a>
-                 </div>
-                </article>
-
-                <!-- RETSEPT 02 -->
-                <article class="recipe-card" data-category="pearoad">
-                 <a class="recipe-image" href="retseptid/pelmeenid.html">
-                  <img alt="Kodune pelmeeniroog Aasia puudutusega" loading="lazy" src="images/pelmeenid.jpg.jpg"/>
-                 </a>
-                 <div class="recipe-content">
-                  <span class="eyebrow">
-                   PEAROAD
-                  </span>
-                  <h3>
-                   Kodune pelmeeniroog Aasia puudutusega
-                  </h3>
-                  <p>
-                   Krõbedad pelmeenid, värvilised köögiviljad
-                            ja kreemjas magushapu kaste.
-                            Tuttavad maitsed täiesti uues võtmes.
-                  </p>
-                  <div class="recipe-info">
-                   <span>
-                    30 min
-                   </span>
-                   <span>
-                    Lihtne
-                   </span>
-                  </div>
-                  <a class="recipe-link" href="retseptid/pelmeenid.html">
-                   Vaata retsepti →
-                  </a>
-                 </div>
-                </article>
-
-                <!-- RETSEPT 03 -->
-                <article class="recipe-card" data-category="pearoad">
-                 <a class="recipe-image" href="retseptid/kana-wrapp.html">
-                  <img alt="Kana wrapp Mehhiko stiilis" loading="lazy" src="images/kana-wrapp.jpg"/>
-                 </a>
-                 <div class="recipe-content">
-                  <span class="eyebrow">
-                   PEAROAD
-                  </span>
-                  <h3>
-                   Kana wrapp Mehhiko stiilis
-                  </h3>
-                  <p>
-                   Mahlane kana, värsked köögiviljad,
-                            aromaatne koriander ja vürtsikad kastmed
-                            pehme tortilla sees.
-                  </p>
-                  <div class="recipe-info">
-                   <span>
-                    20 min
-                   </span>
-                   <span>
-                    Lihtne
-                   </span>
-                  </div>
-                  <a class="recipe-link" href="retseptid/kana-wrapp.html">
-                   Vaata retsepti →
-                  </a>
-                 </div>
-                </article>
-
-                <!-- RETSEPT 04 -->
-                <article class="recipe-card" data-category="pearoad">
-                 <a class="recipe-image" href="retseptid/pasta.html">
-                  <img alt="Kodune pasta tomati-lihapallikastmes" loading="lazy" src="images/pasta.jpg.jpg"/>
-                 </a>
-                 <div class="recipe-content">
-                  <span class="eyebrow">
-                   PEAROAD
-                  </span>
-                  <h3>
-                   Kodune pasta tomati-lihapallikastmes
-                  </h3>
-                  <p>
-                   Käsitsi valmistatud lihapallid, rikkalik tomatikaste,
-                            al dente pasta ja värsked ürdid.
-                  </p>
-                  <div class="recipe-info">
-                   <span>
-                    40 min
-                   </span>
-                   <span>
-                    Lihtne
-                   </span>
-                  </div>
-                  <a class="recipe-link" href="retseptid/pasta.html">
-                   Vaata retsepti →
-                  </a>
-                 </div>
-                </article>
-
-                <!-- RETSEPT 05 -->
-                <article class="recipe-card" data-category="salatid">
-                 <a class="recipe-image" href="retseptid/tabuleh.html">
-                  <img alt="Tabuleh’ salat feta ja punaste sõstardega" loading="lazy" src="images/tabuleh.jpg.jpg"/>
-                 </a>
-                 <div class="recipe-content">
-                  <span class="eyebrow">
-                   SALATID
-                  </span>
-                  <h3>
-                   Tabuleh’ salat feta ja punaste sõstardega
-                  </h3>
-                  <p>
-                   Lähis-Idast inspireeritud värviküllane bulgurisalat
-                            aromaatsete ürtide, fetajuustu ja hapukate
-                            punaste sõstardega.
-                  </p>
-                  <div class="recipe-info">
-                   <span>
-                    30 min
-                   </span>
-                   <span>
-                    Lihtne
-                   </span>
-                  </div>
-                  <a class="recipe-link" href="retseptid/tabuleh.html">
-                   Vaata retsepti →
-                  </a>
-                 </div>
-                </article>
-
-                <!-- RETSEPT 06 -->
-                <article class="recipe-card" data-category="supid">
-                 <a class="recipe-image" href="retseptid/laatsesupp.html">
-                  <img alt="Läätsesupp köögiviljade ja idudega" loading="lazy" src="images/laatsesupp.jpg.jpg"/>
-                 </a>
-                 <div class="recipe-content">
-                  <span class="eyebrow">
-                   SUPID
-                  </span>
-                  <h3>
-                   Läätsesupp köögiviljade ja idudega
-                  </h3>
-                  <p>
-                   Toitev ja kreemjas taimepõhine läätsesupp,
-                            mida täiendavad värsked idandid, redis
-                            ja särtsakas tšilli.
-                  </p>
-                  <div class="recipe-info">
-                   <span>
-                    45 min
-                   </span>
-                   <span>
-                    Lihtne
-                   </span>
-                  </div>
-                  <a class="recipe-link" href="retseptid/laatsesupp.html">
-                   Vaata retsepti →
-                  </a>
-                 </div>
-                </article>
-
-<!-- HERNETAMP -->
-
-<article class="recipe-card" data-category="pearoad">
-
-    <a href="retseptid/hernetamp.html" class="recipe-image">
-
-        <img src="images/hernetamp.jpg"
-             alt="Hernetamp vutimunade ja krõbeda peekoniga"
-             loading="lazy">
-
-    </a>
-
-    <div class="recipe-content">
-
-        <span class="eyebrow">PEAROAD</span>
-
-        <h3>Hernetamp vutimunade, krõbeda peekoni ja kirsstomatitega</h3>
-
-        <p>
-            Värske piparmündine hernetamp, krõbe peekon,
-            õrnad vutimunad ja mahlased kirsstomatid
-            isetehtud peekoniõliga.
-        </p>
-
-        <div class="recipe-info">
-            <span>30 min</span>
-            <span>Keskmine</span>
         </div>
-
-        <a class="recipe-link" href="retseptid/hernetamp.html">
-            Vaata retsepti →
-        </a>
-
-    </div>
-
-</article>
-
-<!-- VASTLAKUKLID -->
-
-<article class="recipe-card" data-category="magustoidud">
-
-    <a href="retseptid/vastlakuklid.html" class="recipe-image">
-
-        <img src="images/vastlakukkel.jpg"
-             alt="Vastlakuklid Baileysi-kohupiimakreemi ja šokolaadiga"
-             loading="lazy">
-
-    </a>
-
-    <div class="recipe-content">
-
-        <span class="eyebrow">MAGUSTOIDUD</span>
-
-        <h3>Vastlakuklid mustasõstramoosi ja Baileysi-kohupiimakreemiga</h3>
-
-        <p>
-            Klassikaline vastlakukkel kondiitri loomingulises
-            võtmes. Siidine kohupiimakreem, hapukas
-            mustasõstramoos, röstitud mandlid ja tume šokolaad.
-        </p>
-
-        <div class="recipe-info">
-            <span>2,5 tundi</span>
-            <span>12 kuklit</span>
-            <span>Keskmine</span>
-        </div>
-
-        <a class="recipe-link" href="retseptid/vastlakuklid.html">
-            Vaata retsepti →
-        </a>
-
-    </div>
-
-</article>
-
-                <!-- Järgmised retseptid lisame siia -->
-            </div>
-
-            <p id="no-results" hidden>
-                Sobivaid retsepte ei leitud.
-            </p>
-
-        </section>
 
     </main>
 
-    <footer>
-
-        <h3>Maitsetenurk.</h3>
-
-        <p>Loovus köögis. Rõõm taldrikul.</p>
-
-        <div class="footer-links">
-            <a href="index.html">Avaleht</a>
-            <a href="retseptid.html">Retseptid</a>
-            <a href="index.html#minust">Minust</a>
+    <footer class="site-footer">
+        <div class="wrap">
+            <a class="brand" href="index.html">Maitsetenurk<span>.</span></a>
+            <p>Loovus köögis. Rõõm taldrikul.</p>
+            <div class="footer-links">
+                <a href="index.html">Avaleht</a>
+                <a href="retseptid.html">Menüü</a>
+                <a href="index.html#kokk">Kokk</a>
+                <a href="../index.html">Riho Sepp</a>
+            </div>
+            <p class="copyright">© 2026 Riho Sepp · Maitsetenurk</p>
         </div>
-
-        <p class="copyright">
-            © 2026 Riho Sepp · Maitsetenurk
-        </p>
-
     </footer>
 
-    <script src="../js/retseptid.js"></script>
-
+    <script src="../js/maitsetenurk.js" defer></script>
 </body>
 </html>
