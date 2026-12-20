@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add("js");</script>
+
     <title>Riho Sepp | IT-spetsialist, kokk ja portfoolio</title>
     <meta name="description" content="Riho Sepp – IT-spetsialist ja kutseharidusega kokk. Tutvu minu hariduse, töökogemuse, IT-oskuste ja Maitsetenurga retseptidega.">
     <meta name="author" content="Riho Sepp">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0b0f14">
     <link rel="canonical" href="https://rihosepp.ee/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e3a052'/%3E%3Cstop offset='1' stop-color='%235fd9c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='url(%23g)'%3ERS%3C/text%3E%3C/svg%3E">
+
     <meta property="og:type" content="website">
     <meta property="og:locale" content="et_EE">
     <meta property="og:site_name" content="Riho Sepp">
@@ -23,492 +28,423 @@
     <meta name="twitter:description" content="Riho Sepp – IT-spetsialist ja kutseharidusega kokk. Tutvu minu hariduse, töökogemuse, IT-oskuste ja Maitsetenurga retseptidega.">
     <meta name="twitter:image" content="https://rihosepp.ee/images/riho-sepp.jpg">
     <meta name="twitter:image:alt" content="Riho Sepa portreefoto">
+
     <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": "https://rihosepp.ee/#profile",
-    "url": "https://rihosepp.ee/",
-    "name": "Riho Sepp | Personaalne portfoolio",
-    "mainEntity": {
-        "@type": "Person",
-        "@id": "https://rihosepp.ee/#person",
-        "name": "Riho Sepp",
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": "https://rihosepp.ee/#profile",
         "url": "https://rihosepp.ee/",
-        "image": "https://rihosepp.ee/images/riho-sepp.jpg",
-        "jobTitle": "IT-spetsialist",
-        "description": "IT-spetsialist ja kutseharidusega kokk.",
-        "sameAs": [
-            "https://github.com/RihoSepp31",
-            "https://www.linkedin.com/in/rihosepp"
-        ]
+        "name": "Riho Sepp | Personaalne portfoolio",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://rihosepp.ee/#person",
+            "name": "Riho Sepp",
+            "url": "https://rihosepp.ee/",
+            "image": "https://rihosepp.ee/images/riho-sepp.jpg",
+            "jobTitle": "IT-spetsialist",
+            "description": "IT-spetsialist ja kutseharidusega kokk.",
+            "sameAs": [
+                "https://github.com/RihoSepp31",
+                "https://www.linkedin.com/in/rihosepp"
+            ]
+        }
     }
-}
     </script>
+
+    <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Portree ja tutvustus */
-        #minust .profile-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-            gap: clamp(24px, 5vw, 64px);
-            align-items: center;
-        }
-        #minust .profile-photo {
-            margin: 0;
-            width: 100%;
-            max-width: 280px;
-            justify-self: center;
-        }
-        #minust .profile-photo img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border: 1px solid var(--border, #233044);
-            border-radius: 12px;
-        }
-        @media (max-width: 700px) {
-            #minust .profile-layout { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 <body>
 
-    <nav>
-        <a class="logo" href="index.html">RS<span>.</span></a>
-        <div class="nav-links">
-            <a href="#minust">Minust</a>
-            <a href="#kogemus">Kogemus</a>
-            <a href="#oskused">Oskused</a>
-            <a href="#haridus">Haridus</a>
-            <a href="maitsetenurk/">Maitsetenurk</a>
-            <a href="#kontakt">Kontakt</a>
+    <a class="skip-link" href="#sisu">Mine põhisisu juurde</a>
+
+    <header class="site-nav">
+        <div class="wrap nav-inner">
+            <a class="logo" href="/" aria-label="Riho Sepp, avaleht">RS<span>.</span></a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false"
+                    aria-controls="nav-links" aria-label="Ava menüü">
+                <span></span>
+            </button>
+
+            <nav aria-label="Peamenüü">
+                <div class="nav-links" id="nav-links">
+                    <a href="#minust">Minust</a>
+                    <a href="#kogemus">Kogemus</a>
+                    <a href="#oskused">Oskused</a>
+                    <a href="#haridus">Haridus</a>
+                    <a class="nav-food" href="maitsetenurk/">Maitsetenurk</a>
+                    <a href="#kontakt">Kontakt</a>
+                </div>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <header class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">// MINU PERSONAALNE PORTFOOLIO</span>
-                <h1>Riho Sepp<span>.</span></h1>
-                <h2>Tehnoloogia, kogemus ja looming.</h2>
-                <p>
-                    Olen IT-spetsialist ja kutseharidusega kokk.
-                    Väärtustan praktilisi lahendusi, täpsust,
-                    professionaalsust ning pidevat enesearengut.
-                </p>
-                <div class="buttons">
-                    <a class="button" href="#minust">Tutvu minuga</a>
-                    <a class="button secondary" href="maitsetenurk/">
-                        Maitsetenurk
-                    </a>
-                </div>
-            </div>
+    <main id="sisu">
 
-            <div class="terminal">
-                <div class="terminal-header">
-                    <div class="dots">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+        <!-- ===== HERO ===== -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="wrap hero-grid">
+
+                <div class="hero-copy">
+                    <h1 id="hero-title">Riho Sepp<span class="dot">.</span></h1>
+                    <p class="lead">Tehnoloogia, kogemus ja looming.</p>
+                    <p>
+                        Olen IT-spetsialist ja kutseharidusega kokk.
+                        Väärtustan praktilisi lahendusi, täpsust,
+                        professionaalsust ning pidevat enesearengut.
+                    </p>
+                    <div class="buttons">
+                        <a class="button" href="#minust">Tutvu minuga</a>
+                        <a class="button secondary" href="maitsetenurk/">Maitsetenurk</a>
                     </div>
-                    <span>profile.txt</span>
                 </div>
-                <div class="terminal-body">
-                    <div class="command">$ whoami</div>
-                    <div>Riho Sepp</div>
-                    <br>
-                    <div class="command">$ profession</div>
-                    <div>IT Specialist</div>
-                    <br>
-                    <div class="command">$ interests</div>
-                    <div>Technology</div>
-                    <div>Networking</div>
-                    <div>Culinary Arts</div>
-                    <br>
-                    <div class="command">$ mindset</div>
-                    <div>Never stop learning.</div>
-                </div>
-            </div>
-        </header>
 
-        <section id="minust">
-            <span class="eyebrow">01 / MINUST</span>
-            <h2>Minu lugu</h2>
-            <div class="profile-layout">
-                <div class="profile-copy">
-            <p>
-                Olen mitmekülgse hariduse ja praktilise kogemusega
-                IT-spetsialist. Minu professionaalne teekond ühendab
-                toitlustuse ja infotehnoloogia valdkonda.
-            </p>
-            <p>
-                Lisaks igapäevasele IT-tööle täiendan oma teadmisi
-                arvutivõrkude, virtualiseerimise ja infoturbe alal.
-                Toiduvalmistamise kogemusi ja retsepte jagan
-                oma Maitsetenurga rubriigis.
-            </p>
+                <!-- Terminal: kaks vahekaarti, IT ja köök -->
+                <div class="terminal" lang="en">
+                    <div class="terminal-bar">
+                        <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <div class="tablist" role="tablist" aria-label="Terminali failid">
+                            <button class="tab" role="tab" id="tab-profile" data-tab="profile"
+                                    aria-selected="true" aria-controls="panel-profile">profile.txt</button>
+                            <button class="tab" role="tab" id="tab-recipe" data-tab="recipe"
+                                    aria-selected="false" aria-controls="panel-recipe" tabindex="-1">retsept.md</button>
+                        </div>
+                    </div>
+
+                    <div class="terminal-panels">
+
+                        <div class="panel is-active" role="tabpanel" id="panel-profile"
+                             data-panel="profile" aria-labelledby="tab-profile">
+                            <div class="line cmd">$ whoami</div>
+                            <div class="line">Riho Sepp</div>
+                            <div class="gap"></div>
+                            <div class="line cmd">$ profession</div>
+                            <div class="line">IT Specialist</div>
+                            <div class="gap"></div>
+                            <div class="line cmd">$ interests</div>
+                            <div class="line">Technology</div>
+                            <div class="line">Networking</div>
+                            <div class="line">Culinary Arts</div>
+                            <div class="gap"></div>
+                            <div class="line cmd">$ mindset</div>
+                            <div class="line">Never stop learning.</div>
+                        </div>
+
+                        <div class="panel" role="tabpanel" id="panel-recipe"
+                             data-panel="recipe" aria-labelledby="tab-recipe">
+                            <div class="line cmd">$ cat retsept.md</div>
+                            <div class="line h"># Riho Sepp</div>
+                            <div class="line">Portsjoneid: 1 spetsialist</div>
+                            <div class="gap"></div>
+                            <div class="line h">## Koostisosad</div>
+                            <div class="line">- köögi kutseharidus (kokk, pagar-kondiiter)</div>
+                            <div class="line">- IT-süsteemide spetsialisti diplom</div>
+                            <div class="line">- Active Directory, Microsoft 365, võrgud</div>
+                            <div class="line">- suur portsjon uudishimu</div>
+                            <div class="line">- näpuotsatäis täpsust</div>
+                            <div class="gap"></div>
+                            <div class="line h">## Valmistamine</div>
+                            <div class="line">1. Küpseta köögis, kuni oskused on selged.</div>
+                            <div class="line">2. Lisa IT ja õpi edasi.</div>
+                            <div class="line">3. Serveeri pidevalt värskena.</div>
+                        </div>
+
+                    </div>
                 </div>
+
+            </div>
+        </section>
+
+        <!-- ===== MINUST ===== -->
+        <section class="section" id="minust" aria-labelledby="minust-title">
+            <div class="wrap about-grid">
+
+                <div class="about-copy">
+                    <h2 id="minust-title">Minu lugu</h2>
+                    <p>
+                        Olen mitmekülgse hariduse ja praktilise kogemusega
+                        IT-spetsialist. Minu professionaalne teekond ühendab
+                        toitlustuse ja infotehnoloogia valdkonda.
+                    </p>
+                    <p>
+                        Lisaks igapäevasele IT-tööle täiendan oma teadmisi
+                        arvutivõrkude, virtualiseerimise ja infoturbe alal.
+                        Toiduvalmistamise kogemusi ja retsepte jagan
+                        oma <a class="text-link" href="maitsetenurk/">Maitsetenurgas</a>.
+                    </p>
+                </div>
+
                 <figure class="profile-photo">
-                    <img src="images/riho-sepp.webp" alt="Riho Sepp" width="1125" height="1419" loading="lazy" decoding="async">
+                    <img src="images/riho-sepp.webp" alt="Riho Sepp"
+                         width="1125" height="1419" loading="lazy" decoding="async">
                 </figure>
+
             </div>
         </section>
 
-     
-<section id="kogemus">
-    <span class="eyebrow">02 / TÖÖKOGEMUS</span>
-    <h2>Professionaalne kogemus</h2>
+        <!-- ===== KOGEMUS ===== -->
+        <section class="section" id="kogemus" aria-labelledby="kogemus-title">
+            <div class="wrap">
+                <h2 id="kogemus-title">Professionaalne kogemus</h2>
 
-    <div class="grid">
-
-        <article class="card">
-            <span class="card-number">01 / IT SUPPORT</span>
-            <h3>IT-kasutajatugi</h3>
-            <p>
-                Kasutajate abistamine, tehniliste probleemide
-                lahendamine ning riist- ja tarkvara hooldus.
-            </p>
-        </article>
-
-        <article class="card">
-            <span class="card-number">02 / SYSTEMS</span>
-            <h3>Süsteemihaldus</h3>
-            <p>
-                Kasutajakontode, ligipääsuõiguste,
-                Active Directory ja Microsoft 365 haldus.
-            </p>
-        </article>
-
-        <article class="card">
-            <span class="card-number">03 / INFRASTRUCTURE</span>
-            <h3>IT-taristu</h3>
-            <p>
-                Töökohtade ettevalmistamine, seadmete
-                paigaldamine, seadistamine ja hooldamine.
-            </p>
-        </article>
-
-    </div>
-</section>
-
-
-        <section id="oskused">
-            <span class="eyebrow">03 / OSKUSED</span>
-            <h2>Tehnilised teadmised</h2>
-
-            <div class="grid">
-                <article class="card">
-                    <span class="card-number">01</span>
-                    <h3>Praktiline töökogemus</h3>
-                    <div class="tags">
-                        <span>Active Directory</span>
-                        <span>Microsoft 365</span>
-                        <span>Exchange</span>
-                        <span>Windows</span>
-                        <span>macOS</span>
-                        <span>Android</span>
-                        <span>Kasutajatugi</span>
-                        <span>Riistvara</span>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <span class="card-number">02</span>
-                    <h3>Õpin ja arendan</h3>
-                    <div class="tags">
-                        <span>TCP/IP</span>
-                        <span>VLAN</span>
-                        <span>DHCP</span>
-                        <span>OPNsense</span>
-                        <span>GNS3</span>
-                        <span>Infoturve</span>
-                        <span>Python</span>
-                        <span>HTML &amp; CSS</span>
-                    </div>
-                </article>
+                <ul class="work-list">
+                    <li>
+                        <h3>IT-kasutajatugi</h3>
+                        <p>
+                            Kasutajate abistamine, tehniliste probleemide
+                            lahendamine ning riist- ja tarkvara hooldus.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Süsteemihaldus</h3>
+                        <p>
+                            Kasutajakontode, ligipääsuõiguste,
+                            Active Directory ja Microsoft 365 haldus.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>IT-taristu</h3>
+                        <p>
+                            Töökohtade ettevalmistamine, seadmete
+                            paigaldamine, seadistamine ja hooldamine.
+                        </p>
+                    </li>
+                </ul>
             </div>
         </section>
 
-       
-<!-- =====================================
-     HARIDUS
-     ===================================== -->
+        <!-- ===== OSKUSED ===== -->
+        <section class="section" id="oskused" aria-labelledby="oskused-title">
+            <div class="wrap">
+                <h2 id="oskused-title">Tehnilised teadmised</h2>
 
-<section id="haridus">
+                <div class="skill-groups">
 
-    <span class="eyebrow">04 / HARIDUS</span>
+                    <div class="skill-group is-working">
+                        <h3>Praktiline töökogemus</h3>
+                        <p class="note">Töös igapäevaselt</p>
+                        <ul class="tags">
+                            <li>Active Directory</li>
+                            <li>Microsoft 365</li>
+                            <li>Exchange</li>
+                            <li>Windows</li>
+                            <li>macOS</li>
+                            <li>Android</li>
+                            <li>Kasutajatugi</li>
+                            <li>Riistvara</li>
+                        </ul>
+                    </div>
 
-    <h2>Minu haridusteekond.</h2>
+                    <div class="skill-group is-working">
+                        <h3>Veebiarendus</h3>
+                        <p class="note">Väikeettevõtete veebilehed</p>
+                        <ul class="tags">
+                            <li>HTML &amp; CSS</li>
+                            <li>JavaScript</li>
+                            <li>WordPress</li>
+                        </ul>
+                    </div>
 
-    <p>
-        Minu haridustee ühendab infotehnoloogia,
-        kokakunsti ja praktilised erialased teadmised.
-    </p>
+                    <div class="skill-group is-learning">
+                        <h3>Õpin ja arendan</h3>
+                        <p class="note">Katkendlik joon = areng käib</p>
+                        <ul class="tags">
+                            <li>TCP/IP</li>
+                            <li>VLAN</li>
+                            <li>DHCP</li>
+                            <li>OPNsense</li>
+                            <li>GNS3</li>
+                            <li>Infoturve</li>
+                            <li>Python</li>
+                        </ul>
+                    </div>
 
-    <div class="education-grid">
-
-        <!-- TALLINNA POLÜTEHNIKUM -->
-
-        <article class="school-card">
-
-            <div class="school-image">
-                <img src="images/schools/Tallinna_Polütehnikum_001-vaade-koolihoonele.jpg"
-                     alt="Tallinna Polütehnikumi koolihoone"
-                     loading="lazy">
+                </div>
             </div>
+        </section>
 
-            <div class="photo-credit">
-                Foto:
-                <a href="https://commons.wikimedia.org/wiki/File:Tallinna_Polütehnikum_001-vaade-koolihoonele.jpg"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Lauri Veerde
-                </a>
-                ·
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    CC BY-SA 4.0
-                </a>
+        <!-- ===== HARIDUS: köögist serverisse ===== -->
+        <section class="section" id="haridus" aria-labelledby="haridus-title">
+            <div class="wrap">
+                <h2 id="haridus-title">Haridustee: köögist serverisse</h2>
+                <p>
+                    Minu haridustee ühendab kokakunsti, pagaritöö ja infotehnoloogia.
+                    Algus on köögis, jätk serveriruumis.
+                </p>
+
+                <ol class="timeline">
+
+                    <!-- VANA-VIGALA -->
+                    <li class="step">
+                        <div class="step-grid">
+
+                            <figure class="school-photo">
+                                <img src="images/schools/Vana-Vigala_Tehnika-_ja_Teeninduskool_2015.JPG"
+                                     alt="Vana-Vigala Tehnika- ja Teeninduskooli hoone"
+                                     width="1600" height="1000" loading="lazy" decoding="async">
+                                <figcaption>
+                                    Foto:
+                                    <a href="https://commons.wikimedia.org/wiki/File:Vana-Vigala_Tehnika-_ja_Teeninduskool_2015.JPG"
+                                       target="_blank" rel="noopener noreferrer">Ülle Ülenurm</a>,
+                                    <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                                       target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                                </figcaption>
+                            </figure>
+
+                            <div class="step-body">
+                                <span class="step-date">2010 – 2014</span>
+                                <h3>Vana-Vigala Tehnika- ja Teeninduskool</h3>
+                                <p class="field">Toitlustus</p>
+
+                                <ul class="degrees">
+                                    <li>
+                                        <span class="when">2010 – 2013</span>
+                                        <span class="what">Suurköögikokk</span>
+                                    </li>
+                                    <li>
+                                        <span class="when">2013 – 2014</span>
+                                        <span class="what">Pagar-kondiiter</span>
+                                    </li>
+                                </ul>
+
+                                <a class="text-link" href="https://www.rako.edu.ee/et"
+                                   target="_blank" rel="noopener noreferrer">Kooli veebileht ↗</a>
+                            </div>
+
+                        </div>
+                    </li>
+
+                    <!-- TEENINDUSKOOL -->
+                    <li class="step">
+                        <div class="step-grid">
+
+                            <figure class="school-photo">
+                                <img src="images/schools/Koolihoone_Majaka_2.jpg"
+                                     alt="Tallinna Teeninduskooli koolihoone"
+                                     width="1600" height="1000" loading="lazy" decoding="async">
+                                <figcaption>
+                                    Foto:
+                                    <a href="https://commons.wikimedia.org/wiki/File:Koolihoone_Majaka_2.jpg"
+                                       target="_blank" rel="noopener noreferrer">Mona-Mia</a>,
+                                    <a href="https://creativecommons.org/licenses/by-sa/3.0/ee/"
+                                       target="_blank" rel="noopener noreferrer">CC BY-SA 3.0 EE</a>
+                                </figcaption>
+                            </figure>
+
+                            <div class="step-body">
+                                <span class="step-date">2015 – 2016</span>
+                                <h3>Tallinna Teeninduskool</h3>
+                                <p class="field">Toitlustus</p>
+
+                                <ul class="degrees">
+                                    <li>
+                                        <span class="when">2015 – 2016</span>
+                                        <span class="what">Kokk, tase 4</span>
+                                    </li>
+                                </ul>
+
+                                <a class="text-link" href="https://www.teeninduskool.ee/"
+                                   target="_blank" rel="noopener noreferrer">Kooli veebileht ↗</a>
+                            </div>
+
+                        </div>
+                    </li>
+
+                    <!-- POLÜTEHNIKUM -->
+                    <li class="step is-it">
+                        <div class="step-grid">
+
+                            <figure class="school-photo">
+                                <img src="images/schools/Tallinna_Polütehnikum_001-vaade-koolihoonele.jpg"
+                                     alt="Tallinna Polütehnikumi koolihoone"
+                                     width="1600" height="1000" loading="lazy" decoding="async">
+                                <figcaption>
+                                    Foto:
+                                    <a href="https://commons.wikimedia.org/wiki/File:Tallinna_Polütehnikum_001-vaade-koolihoonele.jpg"
+                                       target="_blank" rel="noopener noreferrer">Lauri Veerde</a>,
+                                    <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                                       target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+                                </figcaption>
+                            </figure>
+
+                            <div class="step-body">
+                                <span class="step-date">2021 – 2023</span>
+                                <h3>Tallinna Polütehnikum</h3>
+                                <p class="field">Infotehnoloogia</p>
+
+                                <ul class="degrees">
+                                    <li>
+                                        <span class="when">2021 – 2023</span>
+                                        <span class="what">IT-süsteemide spetsialist</span>
+                                    </li>
+                                </ul>
+
+                                <a class="text-link" href="https://www.tptlive.ee/"
+                                   target="_blank" rel="noopener noreferrer">Kooli veebileht ↗</a>
+                            </div>
+
+                        </div>
+                    </li>
+
+                </ol>
             </div>
+        </section>
 
-            <div class="school-content">
-
-                <span class="school-date">2021 – 2023</span>
-
-                <h3>Tallinna Polütehnikum</h3>
-
-                <span class="school-category">
-                    INFOTEHNOLOOGIA
-                </span>
-
-                <h4>IT-süsteemide spetsialist</h4>
-
-                <a class="button secondary"
-                   href="https://www.tptlive.ee/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Kooli veebileht ↗
-                </a>
-
+        <!-- ===== MAITSETENURK ===== -->
+        <section class="section food-banner" aria-labelledby="food-title">
+            <div class="wrap">
+                <h2 id="food-title">Maitsetenurk</h2>
+                <p>
+                    Minu retseptid, köögikogemused ja inspiratsioon
+                    igapäevaseks toiduvalmistamiseks.
+                </p>
+                <a class="button gold" href="maitsetenurk/">Avasta Maitsetenurk</a>
             </div>
+        </section>
 
-        </article>
+        <!-- ===== KONTAKT ===== -->
+        <section class="section" id="kontakt" aria-labelledby="kontakt-title">
+            <div class="wrap">
+                <h2 id="kontakt-title">Võta ühendust</h2>
+                <p>
+                    Teen väikeettevõtetele veebilehti ja aitan IT-küsimustes.
+                    Kirjuta, kui on koostööidee või küsimus.
+                </p>
 
-
-        <!-- TALLINNA TEENINDUSKOOL -->
-
-        <article class="school-card">
-
-            <div class="school-image">
-                <img src="images/schools/Koolihoone_Majaka_2.jpg"
-                     alt="Tallinna Teeninduskooli koolihoone"
-                     loading="lazy">
-            </div>
-
-            <div class="photo-credit">
-                Foto:
-                <a href="https://commons.wikimedia.org/wiki/File:Koolihoone_Majaka_2.jpg"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Mona-Mia
-                </a>
-                ·
-                <a href="https://creativecommons.org/licenses/by-sa/3.0/ee/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    CC BY-SA 3.0 EE
-                </a>
-            </div>
-
-            <div class="school-content">
-
-                <span class="school-date">2015 – 2016</span>
-
-                <h3>Tallinna Teeninduskool</h3>
-
-                <span class="school-category">
-                    TOITLUSTUS
-                </span>
-
-                <h4>Kokk, tase 4</h4>
-
-                <a class="button secondary"
-                   href="https://www.teeninduskool.ee/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Kooli veebileht ↗
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <!-- VANA-VIGALA TEHNIKA- JA TEENINDUSKOOL -->
-
-        <article class="school-card">
-
-            <div class="school-image">
-                <img src="images/schools/Vana-Vigala_Tehnika-_ja_Teeninduskool_2015.JPG"
-                     alt="Vana-Vigala Tehnika- ja Teeninduskooli hoone"
-                     loading="lazy">
-            </div>
-
-            <div class="photo-credit">
-                Foto:
-                <a href="https://commons.wikimedia.org/wiki/File:Vana-Vigala_Tehnika-_ja_Teeninduskool_2015.JPG"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ülle Ülenurm
-                </a>
-                ·
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    CC BY-SA 4.0
-                </a>
-            </div>
-
-            <div class="school-content">
-
-                <span class="school-date">2010 – 2014</span>
-
-                <h3>Vana-Vigala Tehnika- ja Teeninduskool</h3>
-
-                <span class="school-category">
-                    TOITLUSTUS
-                </span>
-
-                <div class="school-degree">
-                    <span class="school-date">2013 – 2014</span>
-                    <h4>Pagar-kondiiter</h4>
+                <div class="contact-main">
+                    <a class="contact-email" href="mailto:riho.sepp@outlook.com"
+                       id="email-link">riho.sepp@outlook.com</a>
+                    <button class="button secondary copy-btn" type="button" id="copy-email">
+                        Kopeeri aadress
+                    </button>
+                    <span class="visually-hidden" role="status" aria-live="polite" id="copy-status"></span>
                 </div>
 
-                <div class="school-degree">
-                    <span class="school-date">2010 – 2013</span>
-                    <h4>Suurköögikokk</h4>
-                </div>
-
-                <a class="button secondary"
-                   href="https://www.rako.edu.ee/et"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Kooli leht  ↗
-                </a>
-
+                <ul class="contact-links">
+                    <li>
+                        <a href="https://github.com/RihoSepp31"
+                           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/rihosepp"
+                           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    </li>
+                </ul>
             </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-        <section class="food-banner">
-            <span class="eyebrow">05 / MINU TEINE KIRG</span>
-            <h2>Maitsetenurk</h2>
-            <p>
-                Minu retseptid, köögikogemused ja inspiratsioon
-                igapäevaseks toiduvalmistamiseks.
-            </p>
-            <a class="button" href="maitsetenurk/">
-                Avasta Maitsetenurk
-            </a>
         </section>
-
-        
-<!-- KONTAKT -->
-
-<section id="kontakt">
-
-    <span class="eyebrow">06 / KONTAKT</span>
-
-    <h2>Võta ühendust.</h2>
-
-    <p>
-        Oled huvitatud koostööst, tehnoloogiast
-        või soovid minuga lihtsalt ühendust võtta?
-    </p>
-
-    <div class="grid contact-grid">
-
-        <!-- GITHUB -->
-
-        <article class="card contact-card">
-
-            <span class="card-number">01 / GITHUB</span>
-
-            <h3>GitHub</h3>
-
-            <p>
-                Minu avalikud projektid, lähtekood
-                ja tehnilised katsetused.
-            </p>
-
-            <a class="button secondary"
-               href="https://github.com/RihoSepp31"
-               target="_blank"
-               rel="noopener noreferrer">
-                Vaata profiili →
-            </a>
-
-        </article>
-
-        <!-- OUTLOOK -->
-
-        <article class="card contact-card">
-
-            <span class="card-number">02 / E-MAIL</span>
-
-            <h3>Outlook</h3>
-
-            <p>
-                Küsimused, koostööpakkumised
-                ja otsene suhtlus.
-            </p>
-
-            <a class="button secondary"
-               href="mailto:riho.sepp@outlook.com">
-                Saada e-kiri →
-            </a>
-
-        </article>
-
-        <!-- LINKEDIN -->
-
-        <article class="card contact-card">
-
-            <span class="card-number">03 / LINKEDIN</span>
-
-            <h3>LinkedIn</h3>
-
-            <p>
-                Minu professionaalne profiil,
-                erialane areng ja kontaktvõrgustik.
-            </p>
-
-            <a class="button secondary"
-               href="https://www.linkedin.com/in/rihosepp"
-               target="_blank"
-               rel="noopener noreferrer">
-                Vaata profiili →
-            </a>
-
-        </article>
-
-    </div>
-
-</section>
 
     </main>
 
-    <footer>
-        <span>© 2026 Riho Sepp</span>
-        <span>rihosepp.ee</span>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>© 2026 Riho Sepp</span>
+            <span>rihosepp.ee</span>
+        </div>
     </footer>
 
+    <script src="js/main.js" defer></script>
 </body>
 </html>

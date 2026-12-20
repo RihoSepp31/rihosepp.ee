@@ -1,540 +1,990 @@
+/* =========================================================
+   rihosepp.ee — stiil
+   Kaks maailma: köök (soe kuld) ja IT (külm türkiis).
+   Fondid: Fraunces (pealkirjad), Inter (tekst), JetBrains Mono (terminal).
+   Fondid on serveris: /fonts/
+   ========================================================= */
+
+/* ---------- Fondid ---------- */
+
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-ext-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ---------- Muutujad ---------- */
 
 :root {
-    --background: #090e17;
-    --surface: #111a28;
-    --border: #233044;
-    --accent: #38bdf8;
-    --text: #f1f5f9;
-    --muted: #9cacc0;
+    --bg: #0b0f14;
+    --surface: #121820;
+    --surface-2: #171f2a;
+    --line: #243040;
+    --text: #eef1f5;
+    --muted: #a3aebc;
+    --faint: #8794a6;
+
+    --gold: #e3a052;   /* köök */
+    --teal: #5fd9c4;   /* IT */
+    --duo: linear-gradient(135deg, var(--gold), var(--teal));
+
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+    --wrap: 1120px;
+    --gutter: clamp(20px, 5vw, 48px);
+    --radius: 10px;
+}
+
+/* ---------- Baas ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 * {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--background);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
     color: var(--text);
-    line-height: 1.75;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
-}
-
-a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 5px;
-}
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 20px 8%;
-    background: rgba(9, 14, 23, 0.96);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    font-size: 30px;
-    font-weight: 800;
-}
-
-.logo span,
-h1 span {
-    color: var(--accent);
-}
-
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-
-.nav-links a {
-    font-size: 14px;
-    color: var(--muted);
-    transition: color 0.2s;
-}
-
-.nav-links a:hover {
-    color: var(--accent);
-}
-
-.hero {
-    min-height: 78vh;
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
-    gap: 60px;
-    padding: 90px 8%;
-    background-image:
-        radial-gradient(
-            ellipse at top right,
-            #152c48aa,
-            transparent 70%
-        ),
-        linear-gradient(
-            #ffffff04 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            #ffffff04 1px,
-            transparent 1px
-        );
-    background-size: auto, 45px 45px, 45px 45px;
-}
-
-.eyebrow {
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: var(--accent);
-}
-
-h1 {
-    font-size: clamp(48px, 7vw, 90px);
-    line-height: 1.15;
-    letter-spacing: -3px;
-    margin: 20px 0;
-}
-
-h2 {
-    font-size: clamp(26px, 3vw, 38px);
-    line-height: 1.3;
-    margin: 15px 0 25px;
-}
-
-.hero h2 {
-    font-size: clamp(22px, 2.5vw, 30px);
-}
-
-h3 {
-    font-size: 21px;
-    margin: 10px 0;
-}
-
-h4 {
-    color: var(--accent);
-    font-weight: 500;
+    text-decoration: none;
 }
 
 p {
     color: var(--muted);
-    max-width: 760px;
-    margin-bottom: 15px;
+    max-width: 66ch;
+}
+
+p + p {
+    margin-top: 1em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    margin-bottom: 0.6em;
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 200;
+    padding: 10px 16px;
+    background: var(--teal);
+    color: var(--bg);
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.section {
+    padding-block: clamp(64px, 9vw, 112px);
+    border-top: 1px solid var(--line);
+}
+
+/* ---------- Navigatsioon ---------- */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 15, 20, 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.logo span {
+    background: var(--duo);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 6px 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text);
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--teal);
+    border-radius: 2px;
+}
+
+/* Maitsetenurk on köögi maailm: kuld */
+.nav-links a.nav-food {
+    color: var(--gold);
+}
+
+.nav-links a.nav-food:hover {
+    color: #f0b86f;
+}
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    margin-inline: auto;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.nav-toggle span {
+    position: relative;
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.nav-toggle span::before {
+    top: -6px;
+}
+
+.nav-toggle span::after {
+    top: 6px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+    position: relative;
+    padding-block: clamp(56px, 10vw, 130px);
+    background:
+        radial-gradient(60% 70% at 95% 0%, rgba(95, 217, 196, 0.10), transparent 70%),
+        radial-gradient(55% 65% at 0% 100%, rgba(227, 160, 82, 0.09), transparent 70%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(36px, 6vw, 80px);
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(3.4rem, 9vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.3em;
+}
+
+.hero h1 .dot {
+    background: var(--duo);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero .lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 1.1rem;
+}
+
+.hero p {
+    max-width: 52ch;
 }
 
 .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
+    margin-top: 32px;
 }
 
+/* ---------- Nupud ---------- */
+
 .button {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 13px 25px;
-    border: 1px solid var(--accent);
-    border-radius: 6px;
-    background: var(--accent);
-    color: #090e17;
-    font-weight: 600;
-    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font: 600 0.95rem/1.2 var(--font-body);
+    color: var(--bg);
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .button:hover {
-    background: #7dd3fc;
-    transform: translateY(-2px);
+    background: #86e6d5;
+    border-color: #86e6d5;
 }
 
 .button.secondary {
-    color: var(--accent);
+    color: var(--text);
     background: transparent;
+    border-color: var(--line);
 }
 
 .button.secondary:hover {
-    background: #38bdf811;
+    border-color: var(--muted);
+    background: rgba(255, 255, 255, 0.04);
 }
+
+.button.gold {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.button.gold:hover {
+    background: #f0b86f;
+    border-color: #f0b86f;
+}
+
+/* ---------- Terminal (hero) ---------- */
 
 .terminal {
     min-width: 0;
-    background: #0c1420;
-    border: 1px solid var(--border);
+    background: #0a0e13;
+    border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 25px 70px #00000040;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
 }
 
-.terminal-header {
+.terminal-bar {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #172131;
-    padding: 15px 20px;
-    color: var(--muted);
-    font-family: Consolas, monospace;
-    font-size: 13px;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 12px 0 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
 }
 
 .dots {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 7px;
+    margin-right: 14px;
 }
 
 .dots span {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #ef6464;
+    background: #e06c6c;
 }
 
-.dots span:nth-child(2) {
-    background: #eab54d;
+.dots span:nth-child(2) { background: #e3b559; }
+.dots span:nth-child(3) { background: #5fc08a; }
+
+.tab {
+    padding: 13px 14px;
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--faint);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s;
 }
 
-.dots span:nth-child(3) {
-    background: #44bd85;
+.tab:hover {
+    color: var(--text);
 }
 
-.terminal-body {
-    padding: 30px;
-    font-family: Consolas, monospace;
-    font-size: 14px;
-    color: #afbed0;
+.tab[aria-selected="true"][data-tab="profile"] {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
 }
 
-.command {
-    color: #6ee7b7;
+.tab[aria-selected="true"][data-tab="recipe"] {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
 }
 
-section {
-    padding: 85px 8%;
-    border-top: 1px solid var(--border);
-}
-
-.grid {
+.terminal-panels {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-    gap: 22px;
 }
 
-.card {
-    padding: 28px;
+.panel {
+    grid-area: 1 / 1;
+    padding: 26px 28px 30px;
+    color: #c4cdd9;
+    line-height: 1.65;
+    visibility: hidden;
+}
+
+.panel.is-active {
+    visibility: visible;
+}
+
+.panel .line {
+    min-height: 1.65em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.panel .cmd {
+    color: var(--teal);
+}
+
+.panel[data-panel="recipe"] .cmd,
+.panel[data-panel="recipe"] .h {
+    color: var(--gold);
+}
+
+.panel .gap {
+    height: 0.9em;
+}
+
+/* Ridade ilmuvad ükshaaval; JS lisab .js-klassi */
+.js .panel.is-animating .line {
+    opacity: 0;
+}
+
+.js .panel.is-animating .line.shown {
+    opacity: 1;
+}
+
+/* ---------- Minust ---------- */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+}
+
+.about-copy p {
+    font-size: 1.125rem;
+}
+
+.profile-photo {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 3px;
+    background: var(--duo);
+    border-radius: 14px;
+}
+
+.profile-photo img {
+    width: 100%;
+    border-radius: 11px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: 0.25s;
 }
 
-.card:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
+/* ---------- Kogemus ---------- */
+
+.work-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
 }
 
-.card-number,
-.date {
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    color: var(--accent);
+.work-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 12px 48px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.work-list h3 {
+    color: var(--teal);
+}
+
+.work-list p {
+    max-width: 56ch;
+}
+
+/* ---------- Oskused ---------- */
+
+.skill-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 40px 32px;
+    margin-top: 32px;
+}
+
+.skill-group h3 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.skill-group .note {
+    font-size: 0.9rem;
+    color: var(--faint);
+    margin-bottom: 18px;
 }
 
 .tags {
     display: flex;
-    gap: 9px;
     flex-wrap: wrap;
-    margin-top: 20px;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
 }
 
-.tags span {
-    padding: 6px 12px;
-    border: 1px solid #2c4056;
-    border-radius: 5px;
-    font-size: 13px;
-    color: #cbd5e1;
-    background: #172334;
+.tags li {
+    padding: 5px 12px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
 }
+
+/* töös: täis ääris; õpin: katkendlik */
+.skill-group.is-working .tags li {
+    border-color: rgba(95, 217, 196, 0.35);
+    background: rgba(95, 217, 196, 0.07);
+}
+
+.skill-group.is-learning .tags li {
+    border-style: dashed;
+    border-color: #3a4a60;
+    background: transparent;
+    color: #cdd5df;
+}
+
+/* ---------- Haridus (ajajoon) ---------- */
 
 .timeline {
-    margin-left: 7px;
-    padding-left: 30px;
-    border-left: 1px solid #31445c;
-}
-
-.job {
     position: relative;
-    padding-bottom: 35px;
+    list-style: none;
+    padding: 0 0 0 36px;
+    margin-top: 40px;
 }
 
-.job::before {
+.timeline::before {
     content: "";
     position: absolute;
-    top: 9px;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal));
+    border-radius: 2px;
+}
+
+.step {
+    position: relative;
+    padding-bottom: 56px;
+}
+
+.step:last-child {
+    padding-bottom: 0;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
     left: -36px;
-    width: 11px;
-    height: 11px;
-    background: var(--accent);
+    top: 7px;
+    width: 16px;
+    height: 16px;
+    background: var(--bg);
+    border: 3px solid var(--gold);
     border-radius: 50%;
 }
 
-.food-banner {
-    background: linear-gradient(120deg, #15251e, #0d1614);
+.step.is-it::before {
+    border-color: var(--teal);
 }
 
-.food-banner .eyebrow {
-    color: #b6cba3;
+.step-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 20px clamp(24px, 4vw, 48px);
+    align-items: start;
 }
 
-footer {
+.school-photo {
+    margin: 0;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.school-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.school-photo figcaption {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--faint);
+    background: #0a0e13;
+}
+
+.school-photo figcaption a {
+    text-decoration: underline;
+    text-decoration-color: rgba(135, 148, 166, 0.4);
+    text-underline-offset: 2px;
+}
+
+.school-photo figcaption a:hover {
+    color: var(--text);
+}
+
+.step-date {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--gold);
+}
+
+.step.is-it .step-date {
+    color: var(--teal);
+}
+
+.step h3 {
+    font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+    margin: 6px 0 4px;
+}
+
+.step .field {
+    font-size: 0.9rem;
+    color: var(--faint);
+    margin-bottom: 16px;
+}
+
+.degrees {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.degrees li {
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 15px;
-    border-top: 1px solid var(--border);
-    padding: 25px 8%;
-    color: var(--muted);
-    font-size: 14px;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
 }
+
+.degrees li:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.degrees .when {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--faint);
+    min-width: 6.5em;
+}
+
+.degrees .what {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.text-link {
+    color: var(--text);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.text-link:hover {
+    border-color: currentColor;
+}
+
+.step:not(.is-it) .text-link:hover {
+    color: var(--gold);
+}
+
+.step.is-it .text-link:hover {
+    color: var(--teal);
+}
+
+/* ---------- Maitsetenurk (köögi maailm) ---------- */
+
+.food-banner {
+    background:
+        radial-gradient(70% 120% at 0% 50%, rgba(227, 160, 82, 0.14), transparent 70%),
+        #120f0b;
+    border-top: 1px solid rgba(227, 160, 82, 0.25);
+    border-bottom: 1px solid rgba(227, 160, 82, 0.25);
+}
+
+.food-banner h2 {
+    color: #f6e3c8;
+}
+
+.food-banner p {
+    color: #c8b9a3;
+    margin-bottom: 28px;
+}
+
+/* ---------- Kontakt ---------- */
+
+.contact-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.contact-email {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+    font-weight: 600;
+    word-break: break-word;
+    border-bottom: 2px solid var(--teal);
+    transition: color 0.2s;
+}
+
+.contact-email:hover {
+    color: var(--teal);
+}
+
+.copy-btn {
+    padding: 9px 16px;
+    font: 500 0.85rem/1.2 var(--font-body);
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 32px;
+    list-style: none;
+    padding: 0;
+}
+
+.contact-links a {
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.contact-links a:hover {
+    color: var(--text);
+    border-color: var(--muted);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Jalus ---------- */
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 28px;
+    font-size: 0.875rem;
+    color: var(--faint);
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* ---------- Mobiil ja tahvel ---------- */
 
 @media (max-width: 900px) {
-    .hero {
+    .hero-grid,
+    .about-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
-        padding: 65px 6%;
     }
 
-    nav,
-    section,
-    footer {
-        padding-left: 6%;
-        padding-right: 6%;
+    .profile-photo {
+        justify-self: start;
+        max-width: 240px;
+        order: -1;
+    }
+
+    .step-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .school-photo {
+        max-width: 420px;
+    }
+
+    .work-list li {
+        grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 500px) {
-    nav {
-        position: static;
+@media (max-width: 760px) {
+    .js .nav-toggle {
+        display: block;
     }
 
-    .nav-links {
-        gap: 12px;
+    .js .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px var(--gutter) 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
     }
 
-    .terminal-body {
-        padding: 20px;
+    .js .nav-links[data-open="true"] {
+        display: flex;
     }
 
-    section {
-        padding-top: 55px;
-        padding-bottom: 55px;
+    .js .nav-links a {
+        padding: 14px 0;
+        font-size: 1rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .js .nav-links a.active::after {
+        display: none;
+    }
+
+    /* ilma JS-ita murduvad lingid lihtsalt mitmele reale */
+    html:not(.js) .nav-inner {
+        flex-wrap: wrap;
+        padding-block: 12px;
+    }
+
+    html:not(.js) .nav-links {
+        flex-wrap: wrap;
+        gap: 6px 18px;
     }
 }
+
+@media (max-width: 480px) {
+    .panel {
+        padding: 20px 18px 24px;
+        font-size: 0.8125rem;
+    }
+
+    .timeline {
+        padding-left: 30px;
+    }
+
+    .step::before {
+        left: -30px;
+    }
+}
+
+/* ---------- Liikumise vähendamine ---------- */
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
         transition: none !important;
     }
 }
 
-/* =====================================
-   HARIDUSTEEKOND
-   ===================================== */
-
-.education-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 40px;
-}
-
-/* KOOLI KAART */
-
-.school-card {
+.tablist {
     display: flex;
-    flex-direction: column;
-    background: var(--surface, #111a28);
-    border: 1px solid var(--border, #233044);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.3s,
-                border-color 0.3s,
-                box-shadow 0.3s;
+    gap: 4px;
 }
 
-.school-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent, #38bdf8);
-    box-shadow: 0 15px 40px #00000030;
+/* ---------- Mobiili täpsustused: puuteala ja kitsad ekraanid ---------- */
+
+.text-link,
+.contact-links a {
+    display: inline-block;
+    padding-block: 12px 8px;
 }
 
-/* KOOLI FOTO */
-
-.school-image {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #172131;
+.copy-btn {
+    min-height: 44px;
 }
 
-.school-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
+.tab {
+    min-height: 44px;
 }
 
-.school-card:hover .school-image img {
-    transform: scale(1.05);
+.school-photo figcaption a {
+    display: inline-block;
+    padding-block: 8px;
+    margin-block: -8px;
 }
 
-/* FOTO AUTOR JA LITSENTS */
-
-.photo-credit {
-    padding: 8px 12px;
-    font-size: 10px;
-    color: #94a3b8;
-    background: #0c1420;
-    text-align: right;
-}
-
-.photo-credit a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.photo-credit a:hover {
-    color: #38bdf8;
-    text-decoration: underline;
-}
-
-/* KOOLI INFORMATSIOON */
-
-.school-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 28px;
-}
-
-.school-date {
-    font-family: Consolas, monospace;
-    font-size: 13px;
-    color: var(--accent, #38bdf8);
-    letter-spacing: 1px;
-}
-
-.school-content h3 {
-    font-size: 23px;
-    line-height: 1.4;
-    margin: 15px 0;
-}
-
-.school-category {
-    align-self: flex-start;
-    font-family: Consolas, monospace;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--accent, #38bdf8);
-    background: #38bdf810;
-    border: 1px solid #38bdf830;
-    padding: 5px 10px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-}
-
-.school-content h4 {
-    color: var(--muted, #94a3b8);
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 20px;
-}
-
-/* MITU ERIALA ÜHES KOOLIS */
-
-.school-degree {
-    border-top: 1px solid var(--border, #233044);
-    padding-top: 15px;
-    margin-top: 5px;
-}
-
-.school-degree h4 {
-    margin-top: 8px;
-}
-
-/* KOOLI VEEBILEHE NUPP */
-
-.school-content .button {
-    align-self: flex-start;
-    margin-top: auto;
-    font-size: 13px;
-}
-
-/* TAHVELARVUTI */
-
-@media (max-width: 1050px) {
-    .education-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* TELEFON */
-
-@media (max-width: 650px) {
-    .education-grid {
-        grid-template-columns: 1fr;
+@media (max-width: 380px) {
+    .dots {
+        display: none;
     }
 
-    .school-content {
-        padding: 22px;
+    .terminal-bar {
+        padding-left: 8px;
     }
-}
 
-/* LIIKUMISE VÄHENDAMINE */
-
-@media (prefers-reduced-motion: reduce) {
-    .school-card,
-    .school-image img {
-        transition: none;
+    .tab {
+        padding-inline: 10px;
     }
-}
-.education-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-}
-
-.school-image {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-}
-
-.school-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
