@@ -83,6 +83,15 @@
             background: #555;
         }
 
+        textarea {
+            width: 100%; padding: 14px; border-radius: 10px;
+            font: inherit; background: #18243a; color: white;
+            border: 1px solid #FFD700; resize: vertical;
+        }
+        #phoneResults { border-top: 1px solid #b89a27; margin-top: 20px; padding-top: 16px; }
+        #phoneRank { font-size: 32px; color: #FFD700; font-weight: bold; margin: 10px 0; }
+        #phoneWinner { font-weight: bold; color: #FFD700; overflow-wrap: anywhere; }
+        #phoneRanking { text-align: left; padding-left: 1.4rem; overflow-wrap: anywhere; }
         [hidden] {
             display: none !important;
         }
@@ -140,6 +149,13 @@
                 </button>
 
                 <p id="finalAnswerStatus"></p>
+            </div>
+            <div id="phoneResults" hidden>
+                <h2>Mäng lõppenud</h2>
+                <p id="phoneRank"></p>
+                <p id="phoneWinner"></p>
+                <h3>Lõpptulemused</h3>
+                <div id="phoneRanking"></div>
             </div>
             <div id="silverWagerSection" hidden>
                 <h1 style="color: silver;">HÕBEVILLAK!</h1>
@@ -240,11 +256,31 @@
 
                 let hasAttempted = null;
                 let latestBuzzer = null;
+                let latestScreen = {};
+                let buzzerPending = false;
 
                 function updateBuzzer() {
-                    buzzer.disabled = hasAttempted !== false ||
-                        latestBuzzer?.open !== true;
-
+                    const phase = latestScreen.phase || "";
+                    const silverQuestion = phase === "question" && latestScreen.question?.category?.startsWith("HÕBEVILLAK – ");
+                    const normal = phase === "question" && !silverQuestion && !latestScreen.question?.answer;
+                    buzzer.disabled = !normal || buzzerPending || hasAttempted !== false || latestBuzzer?.open !== true;
+                    buzzer.hidden = phase.startsWith("final-") || phase.startsWith("silver-") || silverQuestion;
+                    status.hidden = phase.startsWith("final-");
+                    if (phase === "silver-intro") {
+                        status.textContent = "HÕBEVILLAK!"; return;
+                    }
+                    if (phase === "silver-wager") {
+                        status.textContent = latestScreen.silver?.playerId === playerId
+                            ? "Sinu kord panustada!" : `Hõbevillak – ${latestScreen.silver?.playerName || "mängija"} panustab…`;
+                        return;
+                    }
+                    if (silverQuestion) {
+                        status.textContent = latestScreen.question?.answer ? "Hõbevillak lõppenud!"
+                            : latestScreen.silver?.playerId === playerId ? "Sinu kord vastata suuliselt!"
+                            : `Hõbevillak – ${latestScreen.silver?.playerName || "mängija"} vastab…`;
+                        return;
+                    }
+                    if (!normal) { status.textContent = "Oota mängujuhi märguannet…"; return; }
                     if (hasAttempted === true) {
                         status.textContent = "Oled sellele küsimusele juba vastanud!";
                     } else if (latestBuzzer?.open === true && hasAttempted === false) {
@@ -272,21 +308,6 @@
                 );
                 const finalWagerSection = document.getElementById("finalWagerSection");
 
-                onValue(
-                    ref(db, `rooms/${roomId}/screen/phase`),
-                    snapshot => {
-                        const phase = snapshot.val() || "";
-
-                        finalWagerSection.hidden = phase !== "final-wager";
-                        status.hidden = phase.startsWith("final-");
-
-                        buzzer.style.display =
-                            phase.startsWith("final-") ||
-                                phase.startsWith("silver-")
-                                ? "none"
-                                : "";
-                    }
-                );
                 const wagerInput = document.getElementById("finalWagerInput");
                 const wagerBtn = document.getElementById("submitWagerBtn");
                 const wagerStatus = document.getElementById("wagerStatus");
@@ -429,19 +450,30 @@
 
                 onValue(ref(db, `rooms/${roomId}/screen`), snapshot => {
                     const data = snapshot.val() || {};
-                    const isSilver = data.phase === "silver-wager";
-
-                    silverWagerOpen =
-                        isSilver && data.silver?.playerId === playerId;
-
+                    latestScreen = data;
+                    const phase = data.phase || "";
+                    finalWagerSection.hidden = phase !== "final-wager";
+                    silverWagerOpen = phase === "silver-wager" && data.silver?.playerId === playerId;
                     silverWagerSection.hidden = !silverWagerOpen;
-
-                    if (isSilver) {
-                        buzzer.style.display = "none";
-
-                        status.textContent = silverWagerOpen
-                            ? "Sinu kord panustada!"
-                            : `Hõbevillak – ${data.silver?.playerName} panustab...`;
+                    updateBuzzer();
+                    const results = document.getElementById("phoneResults");
+                    results.hidden = phase !== "final-winner";
+                    if (phase === "final-winner") {
+                        const ranking = Object.values(data.final?.scores || {}).sort((a,b) => b.score - a.score);
+                        const myName = document.getElementById("displayName").textContent;
+                        const me = ranking.find(player => player.name === myName);
+                        const rank = me ? ranking.findIndex(player => player.score === me.score) + 1 : null;
+                        document.getElementById("phoneRank").textContent = rank ? `${rank}. koht` : "Lõpptulemus";
+                        if (me) document.getElementById("score").textContent = me.score;
+                        document.getElementById("phoneWinner").textContent = rank === 1 ? "🏆 Õnnitleme!" : `Võitja: ${Object.values(data.final?.winners || {}).join(" & ")}`;
+                        const list = document.getElementById("phoneRanking");
+                        list.replaceChildren();
+                        ranking.forEach(player => {
+                            const row = document.createElement("p");
+                            row.textContent = `${ranking.findIndex(item => item.score === player.score) + 1}. ${player.name} – ${player.score} €`;
+                            if (player.name === myName) row.style.fontWeight = "bold";
+                            list.appendChild(row);
+                        });
                     }
                 });
                 const silverWagerRef = ref(
@@ -492,6 +524,8 @@
                     }
                 };
                 buzzer.onclick = async () => {
+                    if (buzzer.disabled || buzzerPending) return;
+                    buzzerPending = true;
                     buzzer.disabled = true;
 
                     try {
@@ -507,6 +541,9 @@
                     } catch (error) {
                         console.error(error);
                         status.textContent = "Vastamisõigust ei saadud.";
+                    } finally {
+                        buzzerPending = false;
+                        updateBuzzer();
                     }
                 };
 

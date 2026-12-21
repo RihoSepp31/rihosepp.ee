@@ -98,7 +98,7 @@
 
         <div id="qrCode" hidden></div>
 
-        <a id="joinLink" target="_blank" rel="noopener noreferrer" hidden>Liitumislink</a>
+        <p id="publicRoomCode"></p>
 
         <h2 id="playerCount">Liitunud mängijad (0)</h2>
 
@@ -120,7 +120,7 @@
                 <h3>3. Vastamine</h3>
                 <p>Vastamisnupu vajutamiseks on 10 sekundit.
                     Esimene serveris registreeritud vajutus annab vastamisõiguse.
-                    Vastamiseks on aega 5 sekundit.
+                    Vastamiseks on aega 10 sekundit.
                     Vastus antakse suuliselt.</p>
 
                 <p>Vale vastuse või aja lõppemise korral lahutatakse punktid.
@@ -166,7 +166,8 @@
         </div>
     </section>
     <section id="publicFinal" class="hidden">
-        <div class="rules-container">
+        <div class="rules-container" id="publicFinalCard">
+            <div class="victory-trophy" id="publicVictoryTrophy" hidden aria-hidden="true">🏆</div>
 
             <h1 id="publicFinalTitle">FINAALVOOR</h1>
 
@@ -226,7 +227,7 @@
         const playerCount = document.getElementById("playerCount");
         const status = document.getElementById("status");
         const qrCode = document.getElementById("qrCode");
-        const joinLink = document.getElementById("joinLink");
+        let previousPhase = "";
 
         async function connectScreen() {
             if (!roomId || !/^[A-Za-z0-9_-]{20}$/.test(roomId)) {
@@ -254,6 +255,8 @@
                     const data = snapshot.val();
 
                     const phase = data?.phase || "";
+                    const enteringWinner = phase === "final-winner" && previousPhase !== phase;
+                    previousPhase = phase;
                     const isSilver = ["silver-intro", "silver-wager"].includes(phase);
 
                     document.getElementById("publicSilver")
@@ -289,6 +292,10 @@
                             });
 
                         const final = data.final || {};
+                        const isWinner = phase === "final-winner";
+                        document.getElementById("publicFinalCard").classList.toggle("victory-card", isWinner);
+                        document.getElementById("publicVictoryTrophy").hidden = !isWinner;
+                        if (enteringWinner) showConfetti();
 
                         const titles = {
                             "final-wager": "FINAALVOOR – PANUSTAMINE",
@@ -296,7 +303,7 @@
                             "final-running": "FINAALKÜSIMUS – VASTAMINE",
                             "final-closed": "VASTAMISAEG LÕPPENUD",
                             "final-answer": "FINAALVOORU VASTUS",
-                            "final-winner": "MÄNGU LÕPPTULEMUSED"
+                            "final-winner": Object.values(final.winners || {}).length > 1 ? "VIIK!" : "VÕITJA!"
                         };
 
                         document.getElementById("publicFinalTitle").textContent =
@@ -326,8 +333,7 @@
 
                         document.getElementById("publicFinalWinner").textContent =
                             phase === "final-winner"
-                                ? `${final.winners?.length > 1 ? "Viik" : "Võitja"}: ${Object.values(final.winners || {}).join(" & ")
-                                } – ${final.maxScore} €`
+                                ? `${Object.values(final.winners || {}).join(" & ")} – ${final.maxScore} €`
                                 : "";
 
                         const finalScores = document.getElementById("publicFinalScores");
@@ -356,11 +362,12 @@
                             });
                         }
 
-                        Object.values(final.scores || {}).forEach((player, index) => {
-                            const row = document.createElement("h2");
-
-                            row.textContent =
-                                `${index + 1}. ${player.name} – ${player.score} €`;
+                        const ranking = Object.values(final.scores || {}).sort((a, b) => b.score - a.score);
+                        finalScores.classList.toggle("victory-ranking", isWinner);
+                        ranking.forEach(player => {
+                            const row = document.createElement("p");
+                            const rank = ranking.findIndex(item => item.score === player.score) + 1;
+                            row.textContent = `${rank}. ${player.name} – ${player.score} €`;
 
                             finalScores.appendChild(row);
                         });
@@ -475,7 +482,7 @@
 
                     if (!data) {
                         qrCode.hidden = true;
-                        joinLink.hidden = true;
+                        document.getElementById("publicRoomCode").textContent = "";
                         playersList.replaceChildren();
                         playerCount.textContent = "Liitunud mängijad (0)";
                         status.textContent = "Ootan mängujuhti...";
@@ -491,8 +498,7 @@
                     }
 
                     qrCode.hidden = false;
-                    joinLink.hidden = false;
-                    joinLink.href = joinUrl.href;
+                    document.getElementById("publicRoomCode").textContent = "Ruumikood: " + roomId;
 
                     const players = Object.values(data.players || {});
 
@@ -523,6 +529,21 @@
             }
         }
 
+        function showConfetti() {
+            const layer = document.createElement("div");
+            layer.className = "victory-confetti";
+            layer.setAttribute("aria-hidden", "true");
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement("i");
+                piece.style.setProperty("--x", `${(i * 37) % 100}%`);
+                piece.style.setProperty("--delay", `${(i % 9) * 0.13}s`);
+                piece.style.setProperty("--spin", `${360 + (i % 5) * 180}deg`);
+                piece.style.setProperty("--piece", ["#ffd700", "#fff3b0", "#e8a82d", "#74b9ff"][i % 4]);
+                layer.appendChild(piece);
+            }
+            document.body.appendChild(layer);
+            setTimeout(() => layer.remove(), 6500);
+        }
         connectScreen();
     </script>
 

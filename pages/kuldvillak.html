@@ -29,10 +29,19 @@
 </head>
 
 
-<body>
+<body class="host-view">
   <h1 id="mainTitle">Kuldvillak</h1>
   <!-- Kogu mängu seadistamine - ainult moderaatorile nähtav -->
   <section id="setupSection">
+    <div id="displayModeSection">
+      <h3>Vali mängurežiim</h3>
+
+      <select id="displayMode">
+        <option value="dual">Kahe ekraani režiim</option>
+        <option value="single">Ühe ekraani režiim</option>
+      </select>
+      <p class="mode-hint" id="modeHint">Eraldi mängujuhi vaade ja avalik mänguekraan.</p>
+    </div>
     <div class="moderator-warning">
       <h3 id="moderatorTitle">⚠️ MODERAATORI VAADE</h3>
       <p id="moderatorWarning">See vaade on ainult moderaatorile! Teised mängijad ei tohi siia vaadata.</p>
@@ -44,7 +53,7 @@
       <input id="team3" placeholder="Tiim 3 nimi" type="text" />
       <input id="team4" placeholder="Tiim 4 nimi" type="text" />
     </div>
-    <div>
+    <div id="questionEditor">
       <h2 id="categoriesTitle">Kategooriad ja küsimused</h2>
       <!-- Kategooria 1 -->
       <div class="categoryInput">
@@ -171,7 +180,13 @@
       <input id="finalAnswerInput" placeholder="Õige vastus" type="text" />
     </div>
     <button id="loadTestQuestionsBtn" onclick="loadQuestionsFromJSON()">Lae testküsimused</button>
-    <button id="showRulesBtn">Näita mängureegleid</button>
+    <button id="showRulesBtn" disabled>Näita mängureegleid</button>
+    <div id="singleLobby" hidden>
+      <h2>Liitu mänguga!</h2>
+      <p>Skanni telefoniga QR-koodi.</p>
+      <div id="singleQr" aria-label="Mänguga liitumise QR-kood"></div>
+      <p id="singleRoomCode"></p>
+    </div>
   </section>
   <!-- Mängureeglid - avalik vaade -->
   <section class="hidden" id="rulesSection">
@@ -188,7 +203,7 @@
   window.kuldvillakOnline?.showLobby()
     .catch(error => console.error(error));
 ">
-        Tagasi seadistamise juurde
+        Tagasi ooteruumi / seadistusse
       </button>
     </div>
   </section>
@@ -211,21 +226,29 @@
       </button>
     </div>
   </section>
-  <section id="gameBoard" style="display: none;"></section>
-  <section id="scoreDisplay"></section>
+  <div id="playLayout">
+    <section id="gameBoard" style="display: none;"></section>
+    <section id="scoreDisplay" class="hidden"></section>
+  </div>
   <!-- Küsimuse modaal -->
   <div class="modal hidden" id="questionModal">
     <p id="timerDisplay">Aeg: 10</p>
     <div class="modal-content">
       <h2 id="modalCategory"></h2>
       <p id="modalQuestion"></p>
-      <div id="modalTeams"></div>
+      <p id="activeResponder" aria-live="polite"></p>
       <p class="hidden" id="modalAnswer"></p>
-      <button id="showAnswerBtn">Näita vastust</button>
-      <button id="correctBtn" style="display: none;">Õige</button>
-      <button id="wrongBtn" style="display: none;">Vale</button>
-      <button id="noAnswerBtn" style="display: none;">Keegi ei vastanud</button>
-      <button id="closeModalBtn">Sulge</button>
+      <details id="questionControls" open>
+        <summary>Mängujuhi juhtpaneel</summary>
+        <div id="modalTeams"></div>
+        <div class="question-actions">
+          <button id="showAnswerBtn">Näita vastust</button>
+          <button id="correctBtn" style="display: none;">Õige</button>
+          <button id="wrongBtn" style="display: none;">Vale</button>
+          <button id="noAnswerBtn" style="display: none;">Keegi ei vastanud</button>
+          <button id="closeModalBtn" hidden>Tagasi mängulauale</button>
+        </div>
+      </details>
     </div>
   </div>
   <!-- Finaalvoor -->
@@ -269,7 +292,15 @@
     const roomButton = document.createElement("button");
     roomButton.textContent = "Loo mänguruum";
 
-    const roomInfo = document.createElement("p");
+    const roomInfo = document.createElement("div");
+    roomInfo.id = "roomInfo";
+    const modeSelect = document.getElementById("displayMode");
+    const modeHint = document.getElementById("modeHint");
+    modeSelect.addEventListener("change", () => {
+      modeHint.textContent = modeSelect.value === "single"
+        ? "QR-kood, mängulaud ja mängujuhi juhtimine ühel ekraanil. Küsimused seadista enne mängijatele ekraani näitamist."
+        : "Eraldi mängujuhi vaade ja avalik mänguekraan.";
+    });
 
     const setup = document.getElementById("setupSection");
 
@@ -291,7 +322,15 @@
           return;
         }
       }
+      const categoryNames = [...document.querySelectorAll('.categoryInput > input')]
+        .map(input => input.value.trim().toLowerCase());
+      if (new Set(categoryNames).size !== categoryNames.length) {
+        alert("Kategooriate nimed peavad olema erinevad!");
+        return;
+      }
       roomButton.disabled = true;
+      modeSelect.disabled = true;
+      const singleMode = modeSelect.value === "single";
 
       try {
         await auth.authStateReady();
@@ -311,7 +350,27 @@
           }
         });
 
+        document.body.classList.toggle("single-mode", singleMode);
+        document.body.classList.add("room-ready");
         roomInfo.textContent = "Mänguruum: " + roomRef.key;
+        if (singleMode) {
+          document.getElementById("questionEditor").hidden = true;
+          document.getElementById("loadTestQuestionsBtn").hidden = true;
+          document.getElementById("displayModeSection").hidden = true;
+          document.querySelector(".moderator-warning").hidden = true;
+          document.getElementById("singleLobby").hidden = false;
+          document.getElementById("singleRoomCode").textContent = "Ruumikood: " + roomRef.key;
+          const joinUrl = new URL("kuldvillak-join.html", location.href);
+          joinUrl.searchParams.set("room", roomRef.key);
+          try {
+            new QRCode(document.getElementById("singleQr"), {
+              text: joinUrl.href, width: 240, height: 240
+            });
+          } catch (error) {
+            console.error("QR-koodi viga:", error);
+            document.getElementById("singleQr").textContent = "QR-kood ei laadinud. Sisesta telefonis ruumikood käsitsi.";
+          }
+        }
         const screenLink = document.createElement("a");
         screenLink.href = "kuldvillak-screen.html?room=" + roomRef.key;
         screenLink.textContent = "AVA AVALIK MÄNGUVAADE";
@@ -319,8 +378,10 @@
         screenLink.rel = "noopener";
         screenLink.style.color = "#FFD700";
 
-        roomInfo.appendChild(document.createElement("br"));
-        roomInfo.appendChild(screenLink);
+        if (!singleMode) {
+          roomInfo.appendChild(document.createElement("br"));
+          roomInfo.appendChild(screenLink);
+        }
         const playersList = document.createElement("div");
         roomInfo.appendChild(playersList);
 
@@ -440,25 +501,12 @@
             ref(db, `rooms/${roomRef.key}/screen/question/timeLeft`),
             seconds
           ),
-          showQuestion: async (category, question, points) => {
-            await set(
-              ref(db, `rooms/${roomRef.key}/attemptedPlayers`),
-              null
-            );
-            await set(
-              ref(db, `rooms/${roomRef.key}/screen/question`),
-              {
-                category: category,
-                text: question,
-                points: points
-              }
-            );
-
-            await set(
-              ref(db, `rooms/${roomRef.key}/screen/phase`),
-              "question"
-            );
-          },
+          showQuestion: (category, question, points) => update(roomRef, {
+            "buzzer": { open: false },
+            "attemptedPlayers": null,
+            "screen/question": { category, text: question, points, timeLeft: 10 },
+            "screen/phase": "question"
+          }),
           showBoard: async (categories) => {
             await update(ref(db, `rooms/${roomRef.key}`), {
               "status": "playing",
@@ -469,37 +517,18 @@
             });
           },
           syncScores: async (scores) => {
-            await set(
-              ref(db, `rooms/${roomRef.key}/screen/progress`),
-              {
-                scores: Object.entries(scores).map(([name, score]) => ({
-                  name,
-                  score
-                })),
-                answered: Array.from(
-                  document.querySelectorAll("#gameBoard .cell.answered"),
-                  cell => ({
-                    category: cell.dataset.cat,
-                    index: Number(cell.dataset.index)
-                  })
-                )
-              }
-            );
-            const snapshot = await get(
-              ref(db, `rooms/${roomRef.key}/players`)
-            );
-
-            const players = snapshot.val() || {};
+            const progress = {
+              scores: Object.entries(scores).map(([name, score]) => ({ name, score })),
+              answered: Array.from(document.querySelectorAll("#gameBoard .cell.answered"), cell => ({
+                category: cell.dataset.cat, index: Number(cell.dataset.index)
+              }))
+            };
+            const snapshot = await get(ref(db, `rooms/${roomRef.key}/players`));
             const playerScores = {};
-
-            Object.entries(players).forEach(([id, player]) => {
-              playerScores[id] = scores[player.name] ?? 0;
+            Object.entries(snapshot.val() || {}).forEach(([id, player]) => {
+              playerScores[id] = Object.hasOwn(scores, player.name) ? scores[player.name] : 0;
             });
-
-            await set(
-              ref(db, `rooms/${roomRef.key}/scores`),
-              playerScores
-            );
+            await update(roomRef, { "screen/progress": progress, scores: playerScores });
           },
           showRules: () => set(
             ref(db, `rooms/${roomRef.key}/screen/phase`),
@@ -601,6 +630,7 @@
         console.error("Mänguruumi loomise viga:", error);
         roomInfo.textContent = "Mänguruumi loomine ebaõnnestus.";
         roomButton.disabled = false;
+        modeSelect.disabled = false;
       }
     });
 

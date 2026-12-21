@@ -759,3 +759,62 @@ button:active {
     min-width: 80px;
   }
 }
+
+
+/* Kuldvillak – ühine kompaktne mängu- ja lõpptulemuste kujundus */
+[hidden] { display: none !important; }
+button:disabled { opacity: .48; cursor: not-allowed; transform: none !important; }
+select option { background: #172033; color: white; }
+.host-view .mode-hint { font-size: 14px; line-height: 1.5; color: #dedede; }
+.host-view #roomInfo { overflow-wrap: anywhere; }
+.host-view #questionControls summary { display: none; }
+.host-view #activeResponder { color: #ffd700; font-weight: 700; font-size: clamp(18px, 3vw, 26px); }
+.host-view #questionModal .modal-content { box-sizing: border-box; max-height: 85dvh; overflow-y: auto; }
+.host-view #playLayout { padding: 0 12px; }
+.host-view.single-mode.room-ready { background: linear-gradient(135deg, #000c66, #001f3f) !important; }
+.host-view.single-mode.room-ready #mainTitle { color: #ffd700; }
+.single-mode #setupSection { max-width: 760px; padding: 20px; }
+.single-mode #singleQr { background: white; padding: 14px; width: fit-content; margin: 18px auto; border-radius: 12px; max-width: 100%; }
+.single-mode #singleQr canvas, .single-mode #singleQr img { max-width: 100%; height: auto; }
+.single-mode #singleRoomCode { font-size: 13px; overflow-wrap: anywhere; color: #ddd; }
+.single-mode #roomInfo { font-size: 14px; }
+.single-mode.game-started #playLayout { max-width: 1450px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: center; gap: 12px; }
+.single-mode #gameBoard { flex: 1 1 0; min-width: 0; grid-gap: 5px; margin: 8px 0; padding: 8px; grid-auto-columns: minmax(0, 1fr); }
+.single-mode #gameBoard .category, .single-mode #gameBoard .cell { box-sizing: border-box; min-width: 0; min-height: 0; padding: 9px 5px; overflow-wrap: anywhere; }
+.single-mode #gameBoard .category { font-size: clamp(12px, 1.6vw, 21px); display: grid; place-items: center; min-height: 54px; }
+.single-mode #gameBoard .cell { height: clamp(40px, 9.5vh, 85px); font-size: clamp(17px, 2.8vw, 34px); }
+.single-mode #scoreDisplay { box-sizing: border-box; flex: 0 0 220px; padding: 12px; margin: 8px 0; max-width: 220px; overflow-wrap: anywhere; }
+.single-mode #scoreDisplay button { font-size: 12px; padding: 10px; margin: 10px 0 0; width: 100%; }
+.single-mode #questionModal { background: linear-gradient(145deg, #07184e, #06112b); padding: 12px; box-sizing: border-box; }
+.single-mode #questionModal .modal-content { width: min(940px, 96%); max-width: none; padding: 16px; max-height: 78dvh; }
+.single-mode #modalQuestion { margin: 14px 0; padding: 18px; font-size: clamp(22px, 4vw, 48px); }
+.single-mode #timerDisplay { position: static; margin: 0 0 12px; }
+.single-mode #questionControls { border: 1px solid #6d799a; border-radius: 10px; padding: 8px; background: #182333; }
+.host-view.single-mode #questionControls summary { display: list-item; cursor: pointer; color: #ffcd73; font-size: 14px; padding: 6px; }
+.single-mode #modalTeams { display: none; }
+.single-mode .question-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.single-mode .question-actions button { padding: 10px 14px; margin: 4px; font-size: 14px; }
+.single-mode #silverSection:not(.hidden) .rules-container { width: min(800px, 90%); box-sizing: border-box; margin: 12px auto; padding: 24px; background: linear-gradient(135deg,#111827,#64748b,#111827); border: 2px solid silver; border-radius: 20px; animation: silverHostReveal 1.8s ease-out; }
+@keyframes silverHostReveal { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+#winnerDisplay.host-results { font-size: 18px; color: white; animation: none; border: 1px solid #858585; box-shadow: none; margin: 20px auto; padding: 24px; max-width: 620px; text-shadow: none; background: #20242b; }
+#winnerDisplay.host-results h2 { font-size: 26px; color: #ffb34e; }
+#winnerDisplay.host-results .victory-name { font-size: 24px; }
+.victory-card, #winnerDisplay.victory-card { box-sizing: border-box; position: relative; margin: 24px auto; width: min(900px, 94%); max-width: 900px; padding: clamp(20px,4vw,44px); border: 3px solid #ffd700; border-radius: 24px; background: radial-gradient(ellipse at top, #66511f 0%, #142653 40%, #071326 88%); box-shadow: 0 0 42px #fbc84d55; color: #ffd700; font-size: 20px; text-align: center; animation: victoryReveal .85s ease-out both; }
+.victory-card h1, .victory-card h2 { color: #ffe28a; font-size: clamp(28px,5vw,56px); margin: 12px 0; }
+.victory-trophy { font-size: clamp(58px,10vw,112px); line-height: 1.1; filter: drop-shadow(0 0 18px #ffcf5a88); }
+.victory-card .victory-name, .victory-card #publicFinalWinner { font-size: clamp(27px,5vw,54px) !important; font-weight: 900; color: #ffe697; overflow-wrap: anywhere; margin: 14px 0 24px; }
+.victory-ranking { max-width: 600px; margin: 14px auto; }
+.victory-ranking p { font-size: clamp(16px,2.4vw,24px); margin: 8px 0; padding: 10px; border: 1px solid #ffffff24; border-radius: 9px; background: #ffffff0d; overflow-wrap: anywhere; color: white; }
+.victory-ranking p:first-child { border-color: #e8bf48; color: #ffe28a; }
+.victory-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2000; }
+.victory-confetti i { position: absolute; left: var(--x); top: -25px; width: 10px; height: 18px; background: var(--piece); opacity: 0; animation: victoryFall 4.8s var(--delay) ease-in both; }
+@keyframes victoryReveal { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes victoryFall { 0% { opacity: 1; transform: translateY(-30px) rotate(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(105dvh) rotate(var(--spin)); } }
+@media (max-width: 850px) {
+  .single-mode.game-started #playLayout { flex-direction: column; align-items: stretch; }
+  .single-mode #scoreDisplay { flex: auto; width: auto; max-width: none; }
+  .single-mode #scoreDisplay p { display: inline-block; margin: 4px 10px; }
+  .single-mode #scoreDisplay h3 { margin: 5px; font-size: 18px; }
+  .single-mode #scoreDisplay button { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .victory-card, #winnerDisplay.victory-card, .single-mode #silverSection .rules-container { animation: none !important; } .victory-confetti { display: none; } }

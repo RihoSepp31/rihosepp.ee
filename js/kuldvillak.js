@@ -13,6 +13,35 @@ document.addEventListener("DOMContentLoaded", () => {
   let timeLeft = 10;
   let finalWagers = {};
   let silverQuestion = null;
+  let scoreSync = Promise.resolve();
+  const singleMode = () => document.body.classList.contains("single-mode");
+  const activeResponder = document.getElementById("activeResponder");
+  const questionControls = document.getElementById("questionControls");
+  function resetQuestionControls() {
+    closeModalBtn.hidden = true;
+    activeResponder.textContent = "Ootame vastamisõigust…";
+    questionControls.open = true;
+    timerDisplay.hidden = false;
+    correctBtn.style.display = "none";
+    wrongBtn.style.display = "none";
+    noAnswerBtn.style.display = "none";
+    showAnswerBtn.style.display = "inline-block";
+  }
+  function showConfetti(container) {
+    const layer = document.createElement("div");
+    layer.className = "victory-confetti";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 36; i++) {
+      const piece = document.createElement("i");
+      piece.style.setProperty("--x", `${(i * 37) % 100}%`);
+      piece.style.setProperty("--delay", `${(i % 9) * 0.13}s`);
+      piece.style.setProperty("--spin", `${360 + (i % 5) * 180}deg`);
+      piece.style.setProperty("--piece", ["#ffd700", "#fff3b0", "#e8a82d", "#74b9ff"][i % 4]);
+      layer.appendChild(piece);
+    }
+    container.appendChild(layer);
+    setTimeout(() => layer.remove(), 6500);
+  }
 
   // ==========================================
   // HTML ELEMENDID
@@ -161,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <h3>1. Mänguga liitumine</h3>
     <ul>
       <li>Mängus osaleb 1–4 mängijat või võistkonda.</li>
-      <li>Liitu telefoniga QR-koodi või liitumislingi kaudu.</li>
+      <li>Liitu telefoniga QR-koodi kaudu.</li>
       <li>Sisesta oma nimi ja oota mängu algust.</li>
     </ul>
 
@@ -295,6 +324,8 @@ document.addEventListener("DOMContentLoaded", () => {
     rulesSection.classList.add("hidden");
 
     createGameBoard();
+    document.body.classList.add("game-started");
+    scoreDisplay.classList.remove("hidden");
     updateScores();
 
     gameBoard.style.display = "grid";
@@ -446,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.textContent = team;
       modalTeams.appendChild(btn);
 
-      showAnswerBtn.style.display = "inline-block";
+      resetQuestionControls();
       modal.classList.remove("hidden");
 
       timeLeft = 10;
@@ -476,7 +507,7 @@ document.addEventListener("DOMContentLoaded", () => {
     section.classList.remove("hidden");
   }
   function openModal(cat, idx, cell) {
-    if (cell.classList.contains("answered")) return;
+    if (cell.classList.contains("answered") || modal.currentCell || pendingSilver) return;
     if (
       silverQuestion?.category === cat &&
       silverQuestion?.index === idx
@@ -485,6 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     attemptedTeams.clear();
+    resetQuestionControls();
 
     stopQuestionTimer();
 
@@ -522,15 +554,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modal.classList.remove("hidden");
 
-    startQuestionTimer();
+    timeLeft = 0;
+    timerDisplay.textContent = "Valmistume…";
+    showAnswerBtn.disabled = true;
 
     window.kuldvillakOnline?.showQuestion(
       cat,
       questions[cat][idx],
       (idx + 1) * 100
     )
-      .then(() => window.kuldvillakOnline.openBuzzer())
-      .catch(error => console.error("Firebase'i viga:", error));
+      .then(() => {
+        if (modal.currentCell !== cell) return;
+        showAnswerBtn.disabled = false;
+        startQuestionTimer();
+        return window.kuldvillakOnline.openBuzzer();
+      })
+      .catch(error => {
+        console.error("Firebase'i viga:", error);
+        stopQuestionTimer();
+        showAnswerBtn.disabled = false;
+        activeResponder.textContent = "Ühenduse viga – näita vastust ja lõpeta küsimus või alusta uut mängu.";
+      });
   }
 
   // ==========================================
@@ -545,6 +589,8 @@ document.addEventListener("DOMContentLoaded", () => {
     attemptedTeams.add(team);
 
     currentBuzzerTeam = team;
+    activeResponder.textContent = `Vastamisõigus: ${team}`;
+    questionControls.open = true;
     window.kuldvillakOnline?.showWinner(team)
       .catch(error => console.error("Vastaja sünkroonimise viga:", error));
 
@@ -643,6 +689,8 @@ document.addEventListener("DOMContentLoaded", () => {
     stopQuestionTimer();
 
     modalAnswer.classList.remove("hidden");
+    timerDisplay.hidden = true;
+    questionControls.open = true;
     window.kuldvillakOnline?.showAnswer(modalAnswer.textContent)
       .catch(error => console.error("Vastuse saatmise viga:", error));
 
@@ -653,7 +701,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (!currentBuzzerTeam) {
+      activeResponder.textContent = "Keegi ei vastanud";
       noAnswerBtn.style.display = "inline-block";
+      closeModalBtn.hidden = true;
     }
   }
 
@@ -705,7 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
             await window.kuldvillakOnline?.showWinner(null);
 
             currentBuzzerTeam = null;
-
+            activeResponder.textContent = "Ootame järgmist vastajat…";
             modalTeams.replaceChildren();
 
             Object.keys(scores).forEach(name => {
@@ -753,8 +803,13 @@ document.addEventListener("DOMContentLoaded", () => {
       wrongBtn.style.display = "none";
       noAnswerBtn.style.display = "none";
 
+      activeResponder.textContent = correct === null
+        ? "Keegi ei vastanud"
+        : correct ? "Õige vastus!" : "Vale vastus";
+      closeModalBtn.hidden = correct === null;
+      questionControls.open = true;
       if (correct === null) {
-        setTimeout(closeModal, 1000);
+        setTimeout(closeModal, 1400);
       }
 
     } finally {
@@ -768,31 +823,33 @@ document.addEventListener("DOMContentLoaded", () => {
   // KÜSIMUSE SULGEMINE
   // ==========================================
 
-  function closeModal() {
-    if (
-      modal.dataset.silver === "true" &&
-      modal.currentCell &&
-      !modal.currentCell.classList.contains("answered")
-    ) {
-      alert("Enne sulgemist hinda Hõbevillaku vastus!");
-      return;
-    }
-    window.kuldvillakOnline?.closeBuzzer()
-      .then(() => window.kuldvillakOnline.showBoard(categories))
-      .catch(error => console.error("Firebase'i viga:", error));
+  async function closeModal() {
+    if (!modal.currentCell || !modal.currentCell.classList.contains("answered") ||
+        modal.dataset.closing === "true") return;
+    modal.dataset.closing = "true";
+    closeModalBtn.disabled = true;
     stopQuestionTimer();
-
-    modal.classList.add("hidden");
-    if (modal.dataset.silver === "true") {
-      delete modal.dataset.silver;
-      gameBoard.style.display = "grid";
+    try {
+      await window.kuldvillakOnline.closeBuzzer();
+      await scoreSync.catch(() => { updateScores(); return scoreSync; });
+      await window.kuldvillakOnline.showBoard(categories);
+    } catch (error) {
+      console.error("Mängulauale naasmise viga:", error);
+      activeResponder.textContent = "Ühenduse viga. Proovi uuesti.";
+      closeModalBtn.hidden = false;
+      return;
+    } finally {
+      modal.dataset.closing = "false";
+      closeModalBtn.disabled = false;
     }
-
+    modal.classList.add("hidden");
+    delete modal.dataset.silver;
     currentBuzzerTeam = null;
     modal.currentCell = null;
-
     if (usedQuestions >= totalQuestions && totalQuestions > 0) {
-      setTimeout(showFinalSection, 500);
+      showFinalSection();
+    } else {
+      gameBoard.style.display = "grid";
     }
   }
 
@@ -801,8 +858,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
 
   function updateScores() {
-    window.kuldvillakOnline?.syncScores({ ...scores })
-      .catch(error => console.error("Punktide sünkroonimise viga:", error));
+    const snapshot = { ...scores };
+    scoreSync = scoreSync.catch(() => {}).then(() => window.kuldvillakOnline.syncScores(snapshot));
+    scoreSync.catch(error => console.error("Punktide sünkroonimise viga:", error));
     scoreDisplay.innerHTML = "<h3>Skoorid</h3>";
 
     Object.entries(scores).forEach(([team, score]) => {
@@ -886,7 +944,10 @@ document.addEventListener("DOMContentLoaded", () => {
       input.dataset.team = team;
       input.placeholder = "Ootab panust...";
       input.readOnly = true;
-
+      if (singleMode()) {
+        input.hidden = true;
+        title.textContent += " · ootab panust";
+      }
       inputs.push(input);
 
       container.appendChild(title);
@@ -908,6 +969,10 @@ document.addEventListener("DOMContentLoaded", () => {
         inputs.forEach(input => {
           const wager = wagers[input.dataset.team];
           input.value = typeof wager === "number" ? wager : "";
+          if (singleMode()) {
+            const team = input.dataset.team;
+            input.previousElementSibling.textContent = `${team} – ${scores[team]} € · ${typeof wager === "number" ? "panus kinnitatud" : "ootab panust"}`;
+          }
         });
 
         button.disabled = !inputs.every(input => input.value !== "");
@@ -927,7 +992,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // FINAALKÜSIMUSE KUVAMINE
   // ==========================================
 
-  function showFinalQuestion() {
+  async function showFinalQuestion() {
     const wagers = document.querySelectorAll(".wagerInput");
 
     finalWagers = Object.create(null);
@@ -967,13 +1032,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("finalQuestionText").textContent =
       finalQuestion;
-    window.kuldvillakOnline?.showFinalStage("final-question", {
-      question: finalQuestion,
-      timeLeft: 30
-    }).catch(error => console.error("Finaalküsimuse viga:", error));
-    document
-      .getElementById("startFinalTimerBtn")
-      .addEventListener("click", startFinalTimer);
+    const startBtn = document.getElementById("startFinalTimerBtn");
+    startBtn.addEventListener("click", startFinalTimer);
+    startBtn.disabled = true;
+    const publish = async () => {
+      try {
+        await window.kuldvillakOnline.showFinalStage("final-question", { question: finalQuestion, timeLeft: 30 });
+        startBtn.disabled = false;
+      } catch (error) {
+        console.error("Finaalküsimuse viga:", error);
+        const retry = document.createElement("button");
+        retry.textContent = "Proovi küsimus uuesti avaldada";
+        retry.onclick = () => { retry.remove(); publish(); };
+        finalSection.appendChild(retry);
+      }
+    };
+    await publish();
   }
 
   // ==========================================
@@ -1189,60 +1263,67 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
 
   function showFinalWinner() {
-    finalSection.style.display = "none";
-
+    finalSection.classList.add("hidden");
     showWinner();
   }
 
   function showWinner() {
-    const maxScore = Math.max(...Object.values(scores));
-
-    const winners = Object.keys(scores).filter(team => {
-      return scores[team] === maxScore;
-    });
-
-    winnerDisplay.innerHTML = "";
-
+    const ranking = Object.entries(scores)
+      .map(([name, score]) => ({ name, score }))
+      .sort((a, b) => b.score - a.score);
+    const maxScore = ranking[0]?.score ?? 0;
+    const winners = ranking.filter(player => player.score === maxScore).map(player => player.name);
+    gameBoard.style.display = "none";
+    scoreDisplay.classList.add("hidden");
+    finalSection.classList.add("hidden");
+    winnerDisplay.replaceChildren();
+    winnerDisplay.className = singleMode() ? "victory-card" : "host-results";
+    if (singleMode()) {
+      const trophy = document.createElement("div");
+      trophy.className = "victory-trophy";
+      trophy.textContent = "🏆";
+      trophy.setAttribute("aria-hidden", "true");
+      winnerDisplay.appendChild(trophy);
+    }
     const title = document.createElement("h2");
-
-    title.textContent = winners.length === 1
-      ? "🏆 VÕITJA"
-      : "🏆 VIIK";
-
-    const names = document.createElement("div");
-
-    names.textContent = winners.join(" & ");
-
-    const score = document.createElement("p");
-
-    score.textContent = `${maxScore} €`;
-
+    title.textContent = singleMode() ? (winners.length > 1 ? "VIIK!" : "VÕITJA!") : "Mäng lõppenud";
     winnerDisplay.appendChild(title);
+    const names = document.createElement("p");
+    names.className = "victory-name";
+    names.textContent = `${winners.join(" & ")} – ${maxScore} €`;
     winnerDisplay.appendChild(names);
-    winnerDisplay.appendChild(score);
-
+    const list = document.createElement("div");
+    list.className = "victory-ranking";
+    ranking.forEach(player => {
+      const row = document.createElement("p");
+      row.textContent = `${ranking.findIndex(item => item.score === player.score) + 1}. ${player.name} – ${player.score} €`;
+      list.appendChild(row);
+    });
+    winnerDisplay.appendChild(list);
+    const reset = document.createElement("button");
+    reset.textContent = "Alusta uut mängu";
+    reset.onclick = () => { if (confirm("Kas soovid alustada uut mängu?")) location.reload(); };
+    winnerDisplay.appendChild(reset);
     winnerDisplay.style.display = "block";
-    window.kuldvillakOnline?.showFinalStage("final-winner", {
-      winners: winners,
-      maxScore: maxScore,
-      scores: Object.entries(scores)
-        .map(([name, score]) => ({ name, score }))
-        .sort((a, b) => b.score - a.score)
-    }).catch(error => console.error("Võitja kuvamise viga:", error));
+    if (singleMode()) showConfetti(document.body);
 
-    const confetti = document.createElement("div");
-
-    confetti.textContent = "🎉 🏆 🎉";
-    confetti.style.position = "fixed";
-    confetti.style.top = "20%";
-    confetti.style.left = "50%";
-    confetti.style.transform = "translateX(-50%)";
-    confetti.style.fontSize = "48px";
-    confetti.style.zIndex = "1000";
-
-    document.body.appendChild(confetti);
-
-    setTimeout(() => confetti.remove(), 5000);
+    const publish = async () => {
+      try {
+        await scoreSync;
+        await window.kuldvillakOnline.showFinalStage("final-winner", { winners, maxScore, scores: ranking });
+      } catch (error) {
+        console.error("Võitja kuvamise viga:", error);
+        const retry = document.createElement("button");
+        retry.textContent = "Saada lõpptulemused uuesti";
+        retry.onclick = async () => {
+          retry.remove();
+          updateScores();
+          await publish();
+        };
+        winnerDisplay.appendChild(retry);
+      }
+    };
+    publish();
   }
 
   // ==========================================
