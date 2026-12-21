@@ -97,8 +97,11 @@
                     vale vastus võtab punkte maha.</p>
 
                 <h3>5. Finaalvoor</h3>
-                <p>Panusta kogutud punkte.
-                    Vastamiseks on aega 30 sekundit.</p>
+                <p>Iga mängija panustab telefonis oma kogutud punkte.
+                    Finaalvastuse sisestamiseks on aega 30 sekundit.
+                    Kinnitatud panust ega vastust ei saa muuta.
+                    Esitamata vastus loetakse valeks.
+                    Pärast vastamisaja lõppu avaldatakse kõik panused ja vastused.</p>
 
                 <h3>6. Võitja</h3>
                 <p>Võidab kõige rohkem punkte kogunud mängija.</p>
@@ -214,6 +217,8 @@
                         const titles = {
                             "final-wager": "FINAALVOOR – PANUSTAMINE",
                             "final-question": "FINAALKÜSIMUS",
+                            "final-running": "FINAALKÜSIMUS – VASTAMINE",
+                            "final-closed": "VASTAMISAEG LÕPPENUD",
                             "final-answer": "FINAALVOORU VASTUS",
                             "final-winner": "MÄNGU LÕPPTULEMUSED"
                         };
@@ -231,7 +236,7 @@
 
                         const finalTimer = document.getElementById("publicFinalTimer");
 
-                        finalTimer.textContent = phase === "final-question"
+                        finalTimer.textContent = ["final-running", "final-closed"].includes(phase)
                             ? (final.timeLeft === 0
                                 ? "AEG LÄBI!"
                                 : `Aeg: ${final.timeLeft ?? 30}`)
@@ -251,6 +256,29 @@
 
                         const finalScores = document.getElementById("publicFinalScores");
                         finalScores.replaceChildren();
+                        if (phase === "final-answer") {
+                            Object.values(final.results || {}).forEach(player => {
+                                const card = document.createElement("div");
+                                card.className = "player-card";
+                                card.style.margin = "15px 0";
+
+                                const name = document.createElement("h2");
+                                name.textContent = player.name;
+
+                                const wager = document.createElement("p");
+                                wager.textContent = `Panus: ${player.wager} €`;
+                                wager.style.color = "#FFD700";
+
+                                const answer = document.createElement("p");
+                                answer.textContent = `Vastus: ${player.answer}`;
+
+                                card.appendChild(name);
+                                card.appendChild(wager);
+                                card.appendChild(answer);
+
+                                finalScores.appendChild(card);
+                            });
+                        }
 
                         Object.values(final.scores || {}).forEach((player, index) => {
                             const row = document.createElement("h2");

@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <ul>
       <li>Küsimuse avamisel aktiveerub telefonis vastamisnupp.</li>
       <li>Vastamisõiguse taotlemiseks on 10 sekundit.</li>
-      <li>Vastamisõiguse saanud mängijal on vastamiseks 5 sekundit.</li>
+      <li>Vastamisõiguse saanud mängijal on vastamiseks 10 sekundit.</li>
       <li>Vale vastuse või aja lõppemise korral lahutatakse punktid.</li>
       <li>Ülejäänud mängijad saavad uue vastamisvõimaluse.</li>
       <li>Samale küsimusele saab iga mängija vastata ainult ühe korra.</li>
@@ -195,7 +195,10 @@ document.addEventListener("DOMContentLoaded", () => {
     <h3>5. Finaalvoor</h3>
     <ul>
       <li>Iga mängija panustab oma kogutud punktidest.</li>
-      <li>Vastamiseks on aega 30 sekundit.</li>
+      <li>Finaalvastus sisestatakse telefonis 30 sekundi jooksul.</li>
+      <li>Kinnitatud panust ega vastust ei saa muuta.</li>
+      <li>Esitamata vastus loetakse valeks.</li>
+      <li>Pärast vastamisaja lõppu avaldatakse mängijate panused ja vastused.</li>
       <li>Õige vastus lisab panustatud punktid.</li>
       <li>Vale vastus lahutab panustatud punktid.</li>
     </ul>
@@ -404,7 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
     correctBtn.style.display = "inline-block";
     wrongBtn.style.display = "inline-block";
     noAnswerBtn.style.display = "none";
-    timeLeft = 5;
+    timeLeft = 10;
     updateTimerDisplay();
 
     questionTimer = setInterval(() => {
@@ -813,13 +816,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // FINAALI TAIMER JA MUUSIKA
   // ==========================================
 
-  function startFinalTimer() {
+  async function startFinalTimer() {
     const btn = document.getElementById("startFinalTimerBtn");
 
     const timer = document.getElementById("finalTimerDisplay");
 
     btn.disabled = true;
     btn.textContent = "Taimer käib...";
+    try {
+      await window.kuldvillakOnline.startFinalAnswering();
+    } catch (error) {
+      console.error("Finaali käivitamise viga:", error);
+      btn.disabled = false;
+      btn.textContent = "Käivita 30 sekundi taimer";
+      return;
+    }
 
     timer.classList.remove("hidden");
 
@@ -859,6 +870,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         timer.textContent = "AEG LÄBI!";
+        window.kuldvillakOnline?.showFinalStage("final-closed", {
+          question: finalQuestion,
+          timeLeft: 0
+        }).catch(error => console.error("Finaali sulgemise viga:", error));
 
         const button = document.createElement("button");
 
@@ -876,7 +891,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // FINAALI VASTUSTE HINDAMINE
   // ==========================================
 
-  function showAnswerPhase() {
+  async function showAnswerPhase() {
+    const finalAnswers =
+      await window.kuldvillakOnline.getFinalAnswers()
+        .catch(error => {
+          console.error("Finaalvastuste laadimise viga:", error);
+          alert("Vastuste laadimine ebaõnnestus. Proovi uuesti.");
+          return null;
+        });
+
+    if (!finalAnswers) return;
     finalSection.innerHTML = `
       <h2 class="final-title">Finaalvooru hindamine</h2>
 
@@ -890,7 +914,12 @@ document.addEventListener("DOMContentLoaded", () => {
       finalAnswer;
     window.kuldvillakOnline?.showFinalStage("final-answer", {
       question: finalQuestion,
-      answer: finalAnswer
+      answer: finalAnswer,
+      results: Object.keys(scores).map(team => ({
+        name: team,
+        wager: finalWagers[team] || 0,
+        answer: finalAnswers[team] || "Vastus puudub"
+      }))
     }).catch(error => console.error("Finaalvastuse viga:", error));
 
     const teams = Object.keys(scores);
@@ -925,6 +954,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       correct.className = "result-btn";
       correct.textContent = `Õige (+${wager} €)`;
+      correct.disabled = !finalAnswers[team];
 
       const wrong = document.createElement("button");
 
@@ -934,7 +964,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = document.createElement("p");
 
       function markAnswer(isCorrect) {
-        if (correct.disabled || wrong.disabled) return;
+        if (wrong.disabled) return;
+        if (isCorrect && !finalAnswers[team]) return;
 
         scores[team] += isCorrect ? wager : -wager;
 
@@ -968,6 +999,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       container.appendChild(title);
       container.appendChild(info);
+      const playerAnswer = document.createElement("p");
+
+      playerAnswer.textContent =
+        "Mängija vastus: " +
+        (finalAnswers[team] || "Vastus puudub");
+
+      playerAnswer.style.color = "#FFD700";
+      playerAnswer.style.fontSize = "22px";
+      playerAnswer.style.fontWeight = "bold";
+
+      container.appendChild(playerAnswer);
       container.appendChild(correct);
       container.appendChild(wrong);
       container.appendChild(result);

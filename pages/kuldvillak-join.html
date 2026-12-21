@@ -128,6 +128,19 @@
 
                 <p id="wagerStatus"></p>
             </div>
+            <div id="finalAnswerSection" hidden>
+                <h2>Finaalvoor</h2>
+
+                <p id="finalAnswerTimer">Aeg: 30</p>
+
+                <textarea id="finalAnswerInput" maxlength="500" rows="4" placeholder="Kirjuta oma vastus..."></textarea>
+
+                <button id="submitFinalAnswerBtn">
+                    Kinnita vastus
+                </button>
+
+                <p id="finalAnswerStatus"></p>
+            </div>
         </div>
 
         <p id="status" role="status"></p>
@@ -306,6 +319,90 @@
                         wagerStatus.textContent = "Panuse salvestamine ebaõnnestus!";
                         wagerBtn.disabled = false;
                     }
+                };
+                const finalAnswerSection = document.getElementById("finalAnswerSection");
+                const finalAnswerInput = document.getElementById("finalAnswerInput");
+                const finalAnswerBtn = document.getElementById("submitFinalAnswerBtn");
+                const finalAnswerStatus = document.getElementById("finalAnswerStatus");
+                const finalAnswerTimer = document.getElementById("finalAnswerTimer");
+
+                let finalAnswerOpen = false;
+                let finalAnswerSaved = null;
+
+                function updateFinalAnswerControls() {
+                    const locked = !finalAnswerOpen || finalAnswerSaved !== false;
+
+                    finalAnswerInput.disabled = locked;
+                    finalAnswerBtn.disabled = locked;
+                }
+
+                updateFinalAnswerControls();
+
+                onValue(ref(db, `rooms/${roomId}/screen`), snapshot => {
+                    const data = snapshot.val() || {};
+                    const phase = data.phase;
+                    const seconds = data.final?.timeLeft ?? 0;
+
+                    finalAnswerSection.hidden = ![
+                        "final-running",
+                        "final-closed"
+                    ].includes(phase);
+
+                    if (phase === "final-closed") {
+                        finalAnswerStatus.textContent =
+                            "Vastamisaeg lõppenud – ootame tulemusi!";
+                    }
+
+                    finalAnswerOpen = phase === "final-running" && seconds > 0;
+
+                    finalAnswerTimer.textContent =
+                        seconds > 0 ? `Aeg: ${seconds}` : "AEG LÄBI!";
+
+                    finalAnswerTimer.style.color =
+                        seconds <= 10 ? "#FF4444" : "#FFD700";
+
+                    updateFinalAnswerControls();
+                });
+                const finalAnswerRef = ref(
+                    db, `rooms/${roomId}/finalAnswers/${playerId}`
+                );
+
+                onValue(finalAnswerRef, snapshot => {
+                    finalAnswerSaved = snapshot.exists();
+
+                    if (finalAnswerSaved) {
+                        finalAnswerInput.value = snapshot.val();
+                        finalAnswerStatus.textContent = "Vastus kinnitatud!";
+                    }
+
+                    updateFinalAnswerControls();
+                });
+
+                finalAnswerBtn.onclick = async () => {
+                    if (!finalAnswerOpen || finalAnswerSaved !== false) return;
+
+                    const answer = finalAnswerInput.value.trim();
+
+                    if (!answer || answer.length > 500) {
+                        finalAnswerStatus.textContent = "Sisesta korrektne vastus!";
+                        return;
+                    }
+
+                    finalAnswerSaved = null;
+                    updateFinalAnswerControls();
+
+                    try {
+                        await set(finalAnswerRef, answer);
+
+                        finalAnswerSaved = true;
+                        finalAnswerStatus.textContent = "Vastus kinnitatud!";
+                    } catch (error) {
+                        console.error(error);
+                        finalAnswerSaved = false;
+                        finalAnswerStatus.textContent = "Vastuse salvestamine ebaõnnestus!";
+                    }
+
+                    updateFinalAnswerControls();
                 };
                 buzzer.onclick = async () => {
                     buzzer.disabled = true;

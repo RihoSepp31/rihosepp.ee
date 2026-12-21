@@ -301,6 +301,25 @@
         roomInfo.appendChild(playersList);
 
         window.kuldvillakOnline = {
+          getFinalAnswers: async () => {
+            const snapshot = await get(roomRef);
+            const room = snapshot.val() || {};
+            const answers = Object.create(null);
+
+            Object.entries(room.players || {}).forEach(([id, player]) => {
+              answers[player.name] = room.finalAnswers?.[id] ?? "";
+            });
+
+            return answers;
+          },
+          startFinalAnswering: () => update(
+            ref(db, `rooms/${roomRef.key}/screen`),
+            {
+              "phase": "final-running",
+              "final/startedAt": serverTimestamp(),
+              "final/timeLeft": 30
+            }
+          ),
           watchFinalWagers: (callback) => onValue(
             ref(db, `rooms/${roomRef.key}`),
             snapshot => {
