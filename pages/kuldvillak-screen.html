@@ -130,7 +130,12 @@
                 <h3>4. Punktiarvestus</h3>
                 <p>Õige vastus annab punkte juurde,
                     vale vastus võtab punkte maha.</p>
-
+                <h3>Hõbevillak</h3>
+                <p>Mängus on üks juhuslik Hõbevillaku küsimus.
+                    Mängujuhi valitud mängija kinnitab telefonis oma panuse.
+                    Vastamiseks on aega 10 sekundit.
+                    Õige vastus lisab panuse, vale vastus lahutab selle.
+                    Teised mängijad vastata ei saa.</p>
                 <h3>5. Finaalvoor</h3>
                 <p>Iga mängija panustab telefonis oma kogutud punkte.
                     Finaalvastuse sisestamiseks on aega 30 sekundit.
@@ -266,7 +271,9 @@
                         document.getElementById("publicSilverStatus").textContent =
                             phase === "silver-intro"
                                 ? "Eriküsimus!"
-                                : "Ootame mängija panust...";
+                                : typeof data.silver?.wager === "number"
+                                    ? `Kinnitatud panus: ${data.silver.wager} €`
+                                    : "Ootame mängija panust...";
 
                         return;
                     }

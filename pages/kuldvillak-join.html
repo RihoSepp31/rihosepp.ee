@@ -281,7 +281,10 @@
                         status.hidden = phase.startsWith("final-");
 
                         buzzer.style.display =
-                            phase.startsWith("final-") ? "none" : "";
+                            phase.startsWith("final-") ||
+                                phase.startsWith("silver-")
+                                ? "none"
+                                : "";
                     }
                 );
                 const wagerInput = document.getElementById("finalWagerInput");

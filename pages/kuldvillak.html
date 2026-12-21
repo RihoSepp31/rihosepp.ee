@@ -325,6 +325,10 @@
         roomInfo.appendChild(playersList);
 
         window.kuldvillakOnline = {
+          showSilverWager: (wager) => set(
+            ref(db, `rooms/${roomRef.key}/screen/silver/wager`),
+            wager
+          ),
           showSilverIntro: () => update(
             ref(db, `rooms/${roomRef.key}`),
             {

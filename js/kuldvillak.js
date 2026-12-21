@@ -192,7 +192,15 @@ document.addEventListener("DOMContentLoaded", () => {
       <li>Vale vastus – punktid lahutatakse.</li>
       <li>Vastamata küsimus – punktisumma ei muutu.</li>
     </ul>
-
+    <h3>Hõbevillak</h3>
+    <ul>
+    <li>Mängus on üks juhuslik Hõbevillaku küsimus.</li>
+    <li>Mängujuht valib vastava mängija.</li>
+    <li>Mängija kinnitab telefonis oma panuse.</li>
+    <li>Vastamiseks on aega 10 sekundit.</li>
+    <li>Õige vastus lisab panuse, vale vastus lahutab selle.</li>
+    <li>Teised mängijad sellele küsimusele vastata ei saa.</li>
+    </ul>
     <h3>5. Finaalvoor</h3>
     <ul>
       <li>Iga mängija panustab oma kogutud punktidest.</li>
@@ -368,6 +376,8 @@ document.addEventListener("DOMContentLoaded", () => {
           window.kuldvillakOnline.watchSilverWager(playerId, wager => {
             if (typeof wager === "number") {
               pendingSilver.wager = wager;
+              window.kuldvillakOnline.showSilverWager(wager)
+                .catch(error => console.error("Panuse kuvamise viga:", error));
 
               status.textContent =
                 `${team} panustas ${wager} €`;
@@ -759,6 +769,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
 
   function closeModal() {
+    if (
+      modal.dataset.silver === "true" &&
+      modal.currentCell &&
+      !modal.currentCell.classList.contains("answered")
+    ) {
+      alert("Enne sulgemist hinda Hõbevillaku vastus!");
+      return;
+    }
     window.kuldvillakOnline?.closeBuzzer()
       .then(() => window.kuldvillakOnline.showBoard(categories))
       .catch(error => console.error("Firebase'i viga:", error));
