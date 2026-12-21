@@ -230,7 +230,8 @@
       set,
       serverTimestamp,
       onValue,
-      get
+      get,
+      update
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
     const roomButton = document.createElement("button");
@@ -272,7 +273,10 @@
         await set(roomRef, {
           hostId: auth.currentUser.uid,
           status: "waiting",
-          createdAt: serverTimestamp()
+          createdAt: serverTimestamp(),
+          screen: {
+            phase: "waiting"
+          }
         });
 
         roomInfo.textContent = "Mänguruum: " + roomRef.key;
@@ -295,11 +299,37 @@
         roomInfo.appendChild(screenLink);
         const playersList = document.createElement("div");
         roomInfo.appendChild(playersList);
-        const buzzerTestBtn = document.createElement("button");
-        buzzerTestBtn.textContent = "Ava vastamisnupud";
 
-        roomInfo.appendChild(buzzerTestBtn);
         window.kuldvillakOnline = {
+          watchFinalWagers: (callback) => onValue(
+            ref(db, `rooms/${roomRef.key}`),
+            snapshot => {
+              const room = snapshot.val() || {};
+              const wagers = Object.create(null);
+
+              Object.entries(room.players || {}).forEach(([id, player]) => {
+                const wager = room.finalWagers?.[id];
+
+                if (typeof wager === "number") {
+                  wagers[player.name] = wager;
+                }
+              });
+
+              callback(wagers);
+            }
+          ),
+          showFinalStage: (phase, finalData = null) => update(
+            ref(db, `rooms/${roomRef.key}/screen`),
+            {
+              phase: phase,
+              final: finalData
+            }
+          ),
+
+          syncFinalTimer: (seconds) => set(
+            ref(db, `rooms/${roomRef.key}/screen/final/timeLeft`),
+            seconds
+          ),
           markAttempted: async (team) => {
             const snapshot = await get(
               ref(db, `rooms/${roomRef.key}/players`)
@@ -317,6 +347,10 @@
               true
             );
           },
+          showAnswer: (answer) => set(
+            ref(db, `rooms/${roomRef.key}/screen/question/answer`),
+            answer
+          ),
           showWinner: (name) => set(
             ref(db, `rooms/${roomRef.key}/screen/question/winner`),
             name
@@ -345,17 +379,13 @@
             );
           },
           showBoard: async (categories) => {
-            await set(
-              ref(db, `rooms/${roomRef.key}/screen/board`),
-              {
+            await update(ref(db, `rooms/${roomRef.key}`), {
+              "status": "playing",
+              "screen/board": {
                 categories: categories
-              }
-            );
-
-            await set(
-              ref(db, `rooms/${roomRef.key}/screen/phase`),
-              "board"
-            );
+              },
+              "screen/phase": "board"
+            });
           },
           syncScores: async (scores) => {
             await set(
@@ -442,20 +472,12 @@
           }
         });
 
-        buzzerTestBtn.addEventListener("click", async () => {
-          await set(ref(db, `rooms/${roomRef.key}/buzzer`), {
-            open: true
-          });
-
-          buzzerTestBtn.textContent = "Vastamisnupud avatud";
-        });
-
         onValue(ref(db, `rooms/${roomRef.key}/players`), snapshot => {
           const players = Object.values(snapshot.val() || {});
-          set(ref(db, `rooms/${roomRef.key}/screen`), {
-            phase: "waiting",
-            players: players.map(player => player.name)
-          }).catch(error => console.error(error));
+          set(
+            ref(db, `rooms/${roomRef.key}/screen/players`),
+            players.map(player => player.name)
+          ).catch(error => console.error(error));
           for (let i = 1; i <= 4; i++) {
             const input = document.getElementById(`team${i}`);
             input.value = players[i - 1]?.name || "";
@@ -466,6 +488,21 @@
 
           const heading = document.createElement("h3");
           heading.textContent = `Liitunud mängijad (${players.length})`;
+          const names = players.map(player =>
+            player.name.trim().toLowerCase()
+          );
+
+          const validPlayers =
+            players.length >= 1 &&
+            players.length <= 4 &&
+            new Set(names).size === names.length;
+
+          document.getElementById("showRulesBtn").disabled = !validPlayers;
+          document.getElementById("startGameBtn").disabled = !validPlayers;
+
+          if (!validPlayers) {
+            heading.textContent += " – Lubatud 1–4 erineva nimega mängijat!";
+          }
           playersList.appendChild(heading);
 
           players.forEach(player => {

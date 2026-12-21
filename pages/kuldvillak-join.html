@@ -116,8 +116,18 @@
             <button id="buzzer" disabled>
                 TEAN VASTUST!
             </button>
+            <div id="finalWagerSection" hidden>
+                <h2>Finaalvoor</h2>
+                <p>Kui palju punkte soovid panustada?</p>
 
-            <p>Oota mängujuhi märguannet...</p>
+                <input type="number" id="finalWagerInput" min="0" step="1" placeholder="Sisesta panus">
+
+                <button id="submitWagerBtn">
+                    Kinnita panus
+                </button>
+
+                <p id="wagerStatus"></p>
+            </div>
         </div>
 
         <p id="status" role="status"></p>
@@ -234,7 +244,69 @@
                         updateBuzzer();
                     }
                 );
+                const finalWagerSection = document.getElementById("finalWagerSection");
 
+                onValue(
+                    ref(db, `rooms/${roomId}/screen/phase`),
+                    snapshot => {
+                        const phase = snapshot.val() || "";
+
+                        finalWagerSection.hidden = phase !== "final-wager";
+                        status.hidden = phase.startsWith("final-");
+
+                        buzzer.style.display =
+                            phase.startsWith("final-") ? "none" : "";
+                    }
+                );
+                const wagerInput = document.getElementById("finalWagerInput");
+                const wagerBtn = document.getElementById("submitWagerBtn");
+                const wagerStatus = document.getElementById("wagerStatus");
+
+                const wagerRef = ref(
+                    db, `rooms/${roomId}/finalWagers/${playerId}`
+                );
+
+                wagerBtn.disabled = true;
+
+                onValue(wagerRef, snapshot => {
+                    const submitted = snapshot.exists();
+
+                    wagerBtn.disabled = submitted;
+                    wagerInput.disabled = submitted;
+
+                    if (submitted) {
+                        wagerInput.value = snapshot.val();
+                        wagerStatus.textContent = "Panus kinnitatud!";
+                    }
+                });
+
+                wagerBtn.onclick = async () => {
+                    const wager = Number(wagerInput.value);
+                    const score = Number(document.getElementById("score").textContent);
+
+                    if (
+                        wagerInput.value.trim() === "" ||
+                        !Number.isInteger(wager) ||
+                        wager < 0 ||
+                        wager > Math.max(0, score)
+                    ) {
+                        wagerStatus.textContent = "Sisesta lubatud panus!";
+                        return;
+                    }
+
+                    wagerBtn.disabled = true;
+
+                    try {
+                        await set(wagerRef, wager);
+
+                        wagerInput.disabled = true;
+                        wagerStatus.textContent = "Panus kinnitatud!";
+                    } catch (error) {
+                        console.error(error);
+                        wagerStatus.textContent = "Panuse salvestamine ebaõnnestus!";
+                        wagerBtn.disabled = false;
+                    }
+                };
                 buzzer.onclick = async () => {
                     buzzer.disabled = true;
 

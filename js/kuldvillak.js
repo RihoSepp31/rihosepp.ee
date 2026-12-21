@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
     rulesContent.innerHTML = `
     <h3>1. Mänguga liitumine</h3>
     <ul>
-      <li>Mängus osaleb 2–4 mängijat või võistkonda.</li>
+      <li>Mängus osaleb 1–4 mängijat või võistkonda.</li>
       <li>Liitu telefoniga QR-koodi või liitumislingi kaudu.</li>
       <li>Sisesta oma nimi ja oota mängu algust.</li>
     </ul>
@@ -175,6 +175,10 @@ document.addEventListener("DOMContentLoaded", () => {
     <ul>
       <li>Küsimuse avamisel aktiveerub telefonis vastamisnupp.</li>
       <li>Vastamisõiguse taotlemiseks on 10 sekundit.</li>
+      <li>Vastamisõiguse saanud mängijal on vastamiseks 5 sekundit.</li>
+      <li>Vale vastuse või aja lõppemise korral lahutatakse punktid.</li>
+      <li>Ülejäänud mängijad saavad uue vastamisvõimaluse.</li>
+      <li>Samale küsimusele saab iga mängija vastata ainult ühe korra.</li>
       <li>Esimene serveris registreeritud vajutus annab vastamisõiguse.</li>
       <li>Teiste mängijate nupud lukustuvad.</li>
       <li>Vastus antakse suuliselt.</li>
@@ -485,6 +489,8 @@ document.addEventListener("DOMContentLoaded", () => {
     stopQuestionTimer();
 
     modalAnswer.classList.remove("hidden");
+    window.kuldvillakOnline?.showAnswer(modalAnswer.textContent)
+      .catch(error => console.error("Vastuse saatmise viga:", error));
 
     showAnswerBtn.style.display = "none";
 
@@ -537,7 +543,10 @@ document.addEventListener("DOMContentLoaded", () => {
           await window.kuldvillakOnline?.closeBuzzer();
           await window.kuldvillakOnline?.markAttempted(team);
 
-          if (remainingTeams.length > 0) {
+          if (
+            remainingTeams.length > 0 &&
+            modalAnswer.classList.contains("hidden")
+          ) {
             await window.kuldvillakOnline?.showWinner(null);
 
             currentBuzzerTeam = null;
@@ -689,46 +698,62 @@ document.addEventListener("DOMContentLoaded", () => {
   // FINAALI PANUSTAMINE
   // ==========================================
 
-  function startWagerPhase() {
+  async function startWagerPhase() {
     finalSection.innerHTML = `
-      <h2 class="final-title">Finaalvoor – panustamine</h2>
-
-      <p>Mängujuht sisestab iga mängija panuse.</p>
+        <h2 class="final-title">Finaalvoor – panustamine</h2>
+        <p>Ootame mängijate panuseid telefonist...</p>
     `;
+
+    const inputs = [];
 
     Object.keys(scores).forEach(team => {
       const container = document.createElement("div");
-
       container.className = "team-wager";
 
       const title = document.createElement("h3");
-
       title.textContent = `${team} – ${scores[team]} €`;
 
       const input = document.createElement("input");
-
       input.type = "number";
       input.className = "wagerInput";
       input.dataset.team = team;
-      input.placeholder = "Sisesta panus";
-      input.min = "0";
-      input.max = Math.max(0, scores[team]);
-      input.step = "1";
+      input.placeholder = "Ootab panust...";
+      input.readOnly = true;
+
+      inputs.push(input);
 
       container.appendChild(title);
       container.appendChild(input);
-
       finalSection.appendChild(container);
     });
 
     const button = document.createElement("button");
-
     button.className = "final-btn";
     button.textContent = "Näita finaalküsimust";
-
-    button.addEventListener("click", showFinalQuestion);
+    button.disabled = true;
 
     finalSection.appendChild(button);
+
+    try {
+      await window.kuldvillakOnline.showFinalStage("final-wager");
+
+      const unsubscribe = window.kuldvillakOnline.watchFinalWagers(wagers => {
+        inputs.forEach(input => {
+          const wager = wagers[input.dataset.team];
+          input.value = typeof wager === "number" ? wager : "";
+        });
+
+        button.disabled = !inputs.every(input => input.value !== "");
+      });
+
+      button.addEventListener("click", () => {
+        unsubscribe();
+        showFinalQuestion();
+      });
+
+    } catch (error) {
+      console.error("Panustamise viga:", error);
+    }
   }
 
   // ==========================================
@@ -775,7 +800,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("finalQuestionText").textContent =
       finalQuestion;
-
+    window.kuldvillakOnline?.showFinalStage("final-question", {
+      question: finalQuestion,
+      timeLeft: 30
+    }).catch(error => console.error("Finaalküsimuse viga:", error));
     document
       .getElementById("startFinalTimerBtn")
       .addEventListener("click", startFinalTimer);
@@ -808,11 +836,16 @@ document.addEventListener("DOMContentLoaded", () => {
     let remaining = 30;
 
     timer.textContent = `Aeg: ${remaining}`;
+    window.kuldvillakOnline?.syncFinalTimer(remaining)
+      .catch(error => console.error("Finaali taimeri viga:", error));
 
     const interval = setInterval(() => {
       remaining--;
 
       timer.textContent = `Aeg: ${remaining}`;
+
+      window.kuldvillakOnline?.syncFinalTimer(remaining)
+        .catch(error => console.error("Finaali taimeri viga:", error));
 
       if (remaining <= 10) {
         timer.style.color = "#ff4444";
@@ -855,6 +888,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("correctFinalAnswer").textContent =
       finalAnswer;
+    window.kuldvillakOnline?.showFinalStage("final-answer", {
+      question: finalQuestion,
+      answer: finalAnswer
+    }).catch(error => console.error("Finaalvastuse viga:", error));
 
     const teams = Object.keys(scores);
 
@@ -979,6 +1016,13 @@ document.addEventListener("DOMContentLoaded", () => {
     winnerDisplay.appendChild(score);
 
     winnerDisplay.style.display = "block";
+    window.kuldvillakOnline?.showFinalStage("final-winner", {
+      winners: winners,
+      maxScore: maxScore,
+      scores: Object.entries(scores)
+        .map(([name, score]) => ({ name, score }))
+        .sort((a, b) => b.score - a.score)
+    }).catch(error => console.error("Võitja kuvamise viga:", error));
 
     const confetti = document.createElement("div");
 

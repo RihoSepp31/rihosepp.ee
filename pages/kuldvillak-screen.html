@@ -84,8 +84,13 @@
 
                 <h3>3. Vastamine</h3>
                 <p>Vastamisnupu vajutamiseks on 10 sekundit.
-                    Esimene serveris registreeritud vajutus annab
-                    vastamisõiguse. Vastus antakse suuliselt.</p>
+                    Esimene serveris registreeritud vajutus annab vastamisõiguse.
+                    Vastamiseks on aega 5 sekundit.
+                    Vastus antakse suuliselt.</p>
+
+                <p>Vale vastuse või aja lõppemise korral lahutatakse punktid.
+                    Ülejäänud mängijad saavad uue vastamisvõimaluse.
+                    Iga mängija saab samale küsimusele vastata ainult ühe korra.</p>
 
                 <h3>4. Punktiarvestus</h3>
                 <p>Õige vastus annab punkte juurde,
@@ -104,6 +109,28 @@
         <div id="gameBoard"></div>
         <div id="scoreDisplay"></div>
     </section>
+    <section id="publicFinal" class="hidden">
+        <div class="rules-container">
+
+            <h1 id="publicFinalTitle">FINAALVOOR</h1>
+
+            <p id="publicFinalStatus"></p>
+
+            <h2 id="publicFinalQuestion"></h2>
+
+            <div id="publicFinalTimer" style="font-size: 64px; color: #FFD700;">
+            </div>
+
+            <h2 id="publicFinalAnswer" style="color: #4CAF50;">
+            </h2>
+
+            <div id="publicFinalWinner" style="font-size: 48px; color: #FFD700;">
+            </div>
+
+            <div id="publicFinalScores"></div>
+
+        </div>
+    </section>
     <section id="publicQuestion" class="hidden">
         <div class="rules-container">
             <h2 id="publicCategory"></h2>
@@ -114,18 +141,13 @@
     margin: 20px;
 "></div>
             <h1 id="publicQuestionText"></h1>
+            <h2 id="publicAnswer" style="color: #4CAF50; font-size: 36px;"></h2>
             <div id="publicWinner" style="
     font-size: 32px;
     font-weight: bold;
     color: #FFD700;
     margin: 30px;
 "></div>
-        </div>
-    </section>
-    <section id="publicQuestion" class="hidden">
-        <div class="rules-container">
-            <h2 id="publicCategory"></h2>
-            <h1 id="publicQuestionText"></h1>
         </div>
     </section>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -174,11 +196,79 @@
 
                 onValue(screenRef, snapshot => {
                     const data = snapshot.val();
+
+                    const phase = data?.phase || "";
+                    const isFinal = phase.startsWith("final-");
+                    const finalView = document.getElementById("publicFinal");
+
+                    finalView.classList.toggle("hidden", !isFinal);
+
+                    if (isFinal) {
+                        ["lobby", "rulesSection", "publicBoard", "publicQuestion"]
+                            .forEach(id => {
+                                document.getElementById(id).classList.add("hidden");
+                            });
+
+                        const final = data.final || {};
+
+                        const titles = {
+                            "final-wager": "FINAALVOOR – PANUSTAMINE",
+                            "final-question": "FINAALKÜSIMUS",
+                            "final-answer": "FINAALVOORU VASTUS",
+                            "final-winner": "MÄNGU LÕPPTULEMUSED"
+                        };
+
+                        document.getElementById("publicFinalTitle").textContent =
+                            titles[phase] || "FINAALVOOR";
+
+                        document.getElementById("publicFinalStatus").textContent =
+                            phase === "final-wager"
+                                ? "Mängijad panustavad telefonis..."
+                                : "";
+
+                        document.getElementById("publicFinalQuestion").textContent =
+                            final.question || "";
+
+                        const finalTimer = document.getElementById("publicFinalTimer");
+
+                        finalTimer.textContent = phase === "final-question"
+                            ? (final.timeLeft === 0
+                                ? "AEG LÄBI!"
+                                : `Aeg: ${final.timeLeft ?? 30}`)
+                            : "";
+
+                        finalTimer.style.color =
+                            final.timeLeft <= 10 ? "#FF4444" : "#FFD700";
+
+                        document.getElementById("publicFinalAnswer").textContent =
+                            final.answer ? "Õige vastus: " + final.answer : "";
+
+                        document.getElementById("publicFinalWinner").textContent =
+                            phase === "final-winner"
+                                ? `${final.winners?.length > 1 ? "Viik" : "Võitja"}: ${Object.values(final.winners || {}).join(" & ")
+                                } – ${final.maxScore} €`
+                                : "";
+
+                        const finalScores = document.getElementById("publicFinalScores");
+                        finalScores.replaceChildren();
+
+                        Object.values(final.scores || {}).forEach((player, index) => {
+                            const row = document.createElement("h2");
+
+                            row.textContent =
+                                `${index + 1}. ${player.name} – ${player.score} €`;
+
+                            finalScores.appendChild(row);
+                        });
+
+                        return;
+                    }
                     const showQuestion = data?.phase === "question";
                     const timer = document.getElementById("publicTimer");
                     const seconds = data?.question?.timeLeft ?? 10;
 
                     timer.textContent = `Aeg: ${seconds}`;
+                    timer.style.display = data?.question?.answer ? "none" : "block";
                     timer.style.color = seconds <= 3 ? "#FF4444" : "#FFD700";
 
                     document.getElementById("publicQuestion")
@@ -194,6 +284,11 @@
 
                         document.getElementById("publicQuestionText").textContent =
                             data.question.text;
+
+                        document.getElementById("publicAnswer").textContent =
+                            data.question?.answer
+                                ? "Õige vastus: " + data.question.answer
+                                : "";
                         document.getElementById("publicWinner").textContent =
                             data.question.winner
                                 ? "Vastamisõigus: " + data.question.winner
