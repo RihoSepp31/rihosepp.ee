@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="et">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuldvillak – Liitu mänguga</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000c66, #001f3f);
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100dvh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #FFD700;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 16px;
+            margin: 10px 0;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        input {
+            background: #18243a;
+            border: 1px solid #FFD700;
+            color: white;
+        }
+
+        button {
+            background: #FFD700;
+            color: black;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #555;
+            color: #aaa;
+            cursor: not-allowed;
+        }
+
+        #score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+
+        #buzzer {
+            height: 150px;
+            background: #c62828;
+            color: white;
+            font-size: 26px;
+        }
+
+        #buzzer:disabled {
+            background: #555;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>KULDVILLAK</h1>
+
+        <form id="joinSection">
+            <h2>Liitu mänguga</h2>
+
+            <input id="roomCode" placeholder="Mänguruumi kood" maxlength="20" required>
+
+            <input id="playerName" placeholder="Sinu nimi" maxlength="40" required>
+
+            <button id="joinBtn" type="submit">
+                LIITU MÄNGUGA
+            </button>
+        </form>
+
+        <div id="playerSection" hidden>
+            <h2 id="displayName"></h2>
+
+            <p>Sinu punktid</p>
+
+            <div id="score">0</div>
+
+            <button id="buzzer" disabled>
+                TEAN VASTUST!
+            </button>
+
+            <p>Oota mängujuhi märguannet...</p>
+        </div>
+
+        <p id="status" role="status"></p>
+    </div>
+
+    <script type="module">
+        import { db, auth } from "../js/firebase-config.js";
+
+        import {
+            signInAnonymously
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        import {
+            ref,
+            set,
+            get,
+            onValue,
+            runTransaction
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+        const params = new URLSearchParams(location.search);
+
+        const roomCode = document.getElementById("roomCode");
+        const playerName = document.getElementById("playerName");
+        const joinBtn = document.getElementById("joinBtn");
+        const status = document.getElementById("status");
+
+        roomCode.value = params.get("room") || "";
+
+        document.getElementById("joinSection")
+            .addEventListener("submit", joinGame);
+
+        async function joinGame(event) {
+            event.preventDefault();
+
+            const roomId = roomCode.value.trim();
+            const name = playerName.value.trim();
+
+            if (!/^[A-Za-z0-9_-]{20}$/.test(roomId) || !name || name.length > 40) {
+                status.textContent = "Kontrolli mänguruumi koodi ja nime!";
+                return;
+            }
+
+            joinBtn.disabled = true;
+            status.textContent = "Ühendan mänguga...";
+
+            try {
+                await auth.authStateReady();
+
+                if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+
+                const playerId = auth.currentUser.uid;
+
+                const playerRef = ref(
+                    db,
+                    `rooms/${roomId}/players/${playerId}`
+                );
+
+                const existing = await get(playerRef);
+
+                if (!existing.exists()) {
+                    await set(playerRef, {
+                        name: name
+                    });
+                }
+
+                document.getElementById("displayName").textContent =
+                    existing.exists() ? existing.val().name : name;
+
+                document.getElementById("joinSection").hidden = true;
+
+                document.getElementById("playerSection").hidden = false;
+
+                status.textContent = "Oled mänguga liitunud!";
+                const scoreRef = ref(db, `rooms/${roomId}/scores/${playerId}`);
+
+                onValue(scoreRef, snapshot => {
+                    document.getElementById("score").textContent =
+                        snapshot.val() ?? 0;
+                }, error => console.error("Punktide laadimise viga:", error));
+                const buzzer = document.getElementById("buzzer");
+                const buzzerRef = ref(db, `rooms/${roomId}/buzzer`);
+
+                onValue(buzzerRef, snapshot => {
+                    const data = snapshot.val();
+
+                    buzzer.disabled = data?.open !== true;
+
+                    if (data?.open === true) {
+                        status.textContent = "Võid vastata!";
+                    } else if (data?.winner === playerId) {
+                        status.textContent = "Said vastamisõiguse!";
+                    } else if (data?.winner) {
+                        status.textContent = "Teine mängija oli kiirem!";
+                    } else {
+                        status.textContent = "Oota mängujuhi märguannet...";
+                    }
+                });
+
+                buzzer.onclick = async () => {
+                    buzzer.disabled = true;
+
+                    try {
+                        await runTransaction(buzzerRef, current => {
+                            if (!current?.open || current.winner) return;
+
+                            return {
+                                open: false,
+                                winner: playerId
+                            };
+                        }, { applyLocally: false });
+
+                    } catch (error) {
+                        console.error(error);
+                        status.textContent = "Vastamisõigust ei saadud.";
+                    }
+                };
+
+            } catch (error) {
+                console.error(error);
+
+                status.textContent =
+                    "Liitumine ebaõnnestus. Kontrolli mänguruumi koodi ja õigusi.";
+
+                joinBtn.disabled = false;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="et">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuldvillak – Mängulaud</title>
+
+    <link rel="stylesheet" href="../css/kuldvillak_style.css">
+
+    <style>
+        #lobby {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        #qrCode {
+            background: white;
+            padding: 20px;
+            width: fit-content;
+            margin: 30px auto;
+            border-radius: 15px;
+        }
+
+        #playersList {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .player-card {
+            background: #172d75;
+            border: 2px solid #FFD700;
+            border-radius: 12px;
+            padding: 20px 35px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        #joinLink {
+            color: #FFD700;
+        }
+
+        #status {
+            color: #FFD700;
+            font-size: 22px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>KULDVILLAK</h1>
+
+    <section id="lobby">
+        <h2>Liitu mänguga!</h2>
+        <p>Skanni telefoniga QR-koodi</p>
+
+        <div id="qrCode" hidden></div>
+
+        <a id="joinLink" target="_blank" rel="noopener noreferrer" hidden>Liitumislink</a>
+
+        <h2 id="playerCount">Liitunud mängijad (0)</h2>
+
+        <div id="playersList"></div>
+
+        <p id="status">Ühendan mänguruumiga...</p>
+    </section>
+    <section id="rulesSection" class="hidden">
+        <div class="rules-container">
+            <h2>Mängureeglid</h2>
+
+            <div class="rules-content">
+                <h3>1. Mänguga liitumine</h3>
+                <p>Mängus osaleb 1–4 mängijat või võistkonda.</p>
+
+                <h3>2. Mängu ülesehitus</h3>
+                <p>5 kategooriat, 25 küsimust ja 100–500 punkti.</p>
+
+                <h3>3. Vastamine</h3>
+                <p>Vastamisnupu vajutamiseks on 10 sekundit.
+                    Esimene serveris registreeritud vajutus annab
+                    vastamisõiguse. Vastus antakse suuliselt.</p>
+
+                <h3>4. Punktiarvestus</h3>
+                <p>Õige vastus annab punkte juurde,
+                    vale vastus võtab punkte maha.</p>
+
+                <h3>5. Finaalvoor</h3>
+                <p>Panusta kogutud punkte.
+                    Vastamiseks on aega 30 sekundit.</p>
+
+                <h3>6. Võitja</h3>
+                <p>Võidab kõige rohkem punkte kogunud mängija.</p>
+            </div>
+        </div>
+    </section>
+    <section id="publicBoard" class="hidden">
+        <div id="gameBoard"></div>
+        <div id="scoreDisplay"></div>
+    </section>
+    <section id="publicQuestion" class="hidden">
+        <div class="rules-container">
+            <h2 id="publicCategory"></h2>
+            <div id="publicTimer" style="
+    font-size: 48px;
+    font-weight: bold;
+    color: #FFD700;
+    margin: 20px;
+"></div>
+            <h1 id="publicQuestionText"></h1>
+            <div id="publicWinner" style="
+    font-size: 32px;
+    font-weight: bold;
+    color: #FFD700;
+    margin: 30px;
+"></div>
+        </div>
+    </section>
+    <section id="publicQuestion" class="hidden">
+        <div class="rules-container">
+            <h2 id="publicCategory"></h2>
+            <h1 id="publicQuestionText"></h1>
+        </div>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="module">
+        import { db, auth } from "../js/firebase-config.js";
+
+        import {
+            signInAnonymously
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+        import {
+            ref,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+        const params = new URLSearchParams(location.search);
+        const roomId = params.get("room");
+
+        const playersList = document.getElementById("playersList");
+        const playerCount = document.getElementById("playerCount");
+        const status = document.getElementById("status");
+        const qrCode = document.getElementById("qrCode");
+        const joinLink = document.getElementById("joinLink");
+
+        async function connectScreen() {
+            if (!roomId || !/^[A-Za-z0-9_-]{20}$/.test(roomId)) {
+                status.textContent = "Mänguruumi kood puudub või on vigane!";
+                return;
+            }
+
+            try {
+                await auth.authStateReady();
+
+                if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+
+                const joinUrl = new URL(
+                    "kuldvillak-join.html",
+                    location.href
+                );
+
+                joinUrl.searchParams.set("room", roomId);
+
+                const screenRef = ref(db, `rooms/${roomId}/screen`);
+
+                onValue(screenRef, snapshot => {
+                    const data = snapshot.val();
+                    const showQuestion = data?.phase === "question";
+                    const timer = document.getElementById("publicTimer");
+                    const seconds = data?.question?.timeLeft ?? 10;
+
+                    timer.textContent = `Aeg: ${seconds}`;
+                    timer.style.color = seconds <= 3 ? "#FF4444" : "#FFD700";
+
+                    document.getElementById("publicQuestion")
+                        .classList.toggle("hidden", !showQuestion);
+
+                    if (showQuestion) {
+                        document.getElementById("lobby").classList.add("hidden");
+                        document.getElementById("rulesSection").classList.add("hidden");
+                        document.getElementById("publicBoard").classList.add("hidden");
+
+                        document.getElementById("publicCategory").textContent =
+                            `${data.question.category} – ${data.question.points} €`;
+
+                        document.getElementById("publicQuestionText").textContent =
+                            data.question.text;
+                        document.getElementById("publicWinner").textContent =
+                            data.question.winner
+                                ? "Vastamisõigus: " + data.question.winner
+                                : "";
+
+                        return;
+                    }
+                    const showRules = data?.phase === "rules";
+
+                    document.getElementById("lobby")
+                        .classList.toggle("hidden", showRules);
+
+                    document.getElementById("rulesSection")
+                        .classList.toggle("hidden", !showRules);
+
+                    const showBoard = data?.phase === "board";
+
+                    document.getElementById("publicBoard")
+                        .classList.toggle("hidden", !showBoard);
+
+                    if (showBoard) {
+                        document.getElementById("lobby")
+                            .classList.add("hidden");
+
+                        const board = document.getElementById("gameBoard");
+                        const categories = data.board?.categories || [];
+
+                        board.replaceChildren();
+                        board.style.gridTemplateColumns =
+                            `repeat(${categories.length || 5}, 1fr)`;
+
+                        categories.forEach(name => {
+                            const category = document.createElement("div");
+                            category.className = "category";
+                            category.textContent = name;
+                            board.appendChild(category);
+                        });
+
+                        const answered = Object.values(data.progress?.answered || {});
+
+                        for (let points = 100; points <= 500; points += 100) {
+                            categories.forEach(name => {
+                                const cell = document.createElement("div");
+                                cell.className = "cell";
+                                cell.textContent = points + " €";
+                                cell.style.pointerEvents = "none";
+
+                                const isAnswered = answered.some(item =>
+                                    item.category === name &&
+                                    item.index === (points / 100) - 1
+                                );
+
+                                if (isAnswered) {
+                                    cell.classList.add("answered");
+                                }
+
+                                board.appendChild(cell);
+                            });
+                        }
+
+                        const scoreDisplay = document.getElementById("scoreDisplay");
+                        scoreDisplay.innerHTML = "<h3>PUNKTITABEL</h3>";
+
+                        Object.values(data.progress?.scores || {}).forEach(player => {
+                            const p = document.createElement("p");
+
+                            p.textContent = `${player.name}: ${player.score} €`;
+
+                            p.style.fontSize = "24px";
+                            p.style.fontWeight = "bold";
+                            p.style.color = player.score < 0 ? "#FF6B6B" : "#FFD700";
+
+                            scoreDisplay.appendChild(p);
+                        });
+
+                        return;
+                    }
+
+                    if (showRules) return;
+
+                    if (!data) {
+                        qrCode.hidden = true;
+                        joinLink.hidden = true;
+                        playersList.replaceChildren();
+                        playerCount.textContent = "Liitunud mängijad (0)";
+                        status.textContent = "Ootan mängujuhti...";
+                        return;
+                    }
+
+                    if (!qrCode.hasChildNodes()) {
+                        new QRCode(qrCode, {
+                            text: joinUrl.href,
+                            width: 280,
+                            height: 280
+                        });
+                    }
+
+                    qrCode.hidden = false;
+                    joinLink.hidden = false;
+                    joinLink.href = joinUrl.href;
+
+                    const players = Object.values(data.players || {});
+
+                    playersList.replaceChildren();
+
+                    playerCount.textContent =
+                        `Liitunud mängijad (${players.length})`;
+
+                    players.forEach(name => {
+                        const card = document.createElement("div");
+
+                        card.className = "player-card";
+                        card.textContent = name;
+
+                        playersList.appendChild(card);
+                    });
+
+                    status.textContent = "Ootame mängu algust...";
+
+                }, error => {
+                    console.error(error);
+                    status.textContent = "Mänguruumile puudub ligipääs.";
+                });
+
+            } catch (error) {
+                console.error(error);
+                status.textContent = "Ühendamine ebaõnnestus.";
+            }
+        }
+
+        connectScreen();
+    </script>
+
+</body>
+
+</html>

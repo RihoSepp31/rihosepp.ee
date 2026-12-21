@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="et">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-CPDHGQBX4K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-CPDHGQBX4K');
+  </script>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Kuldvillak</title>
+  <link href="../css/kuldvillak_style.css" rel="stylesheet" />
+</head>
+
+
+<body>
+  <h1 id="mainTitle">Kuldvillak</h1>
+  <!-- Kogu mängu seadistamine - ainult moderaatorile nähtav -->
+  <section id="setupSection">
+    <div class="moderator-warning">
+      <h3 id="moderatorTitle">⚠️ MODERAATORI VAADE</h3>
+      <p id="moderatorWarning">See vaade on ainult moderaatorile! Teised mängijad ei tohi siia vaadata.</p>
+    </div>
+    <div id="teamSection">
+      <h2 id="teamsTitle">Tiimid</h2>
+      <input id="team1" placeholder="Tiim 1 nimi" type="text" />
+      <input id="team2" placeholder="Tiim 2 nimi" type="text" />
+      <input id="team3" placeholder="Tiim 3 nimi" type="text" />
+      <input id="team4" placeholder="Tiim 4 nimi" type="text" />
+    </div>
+    <div>
+      <h2 id="categoriesTitle">Kategooriad ja küsimused</h2>
+      <!-- Kategooria 1 -->
+      <div class="categoryInput">
+        <input id="category1" placeholder="Kategooria 1 nimi" type="text" />
+        <div class="qaGroup">
+          <input id="q1-1" placeholder="Küsimus 1 (100€)" type="text" />
+          <input id="a1-1" placeholder="Vastus 1" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q1-2" placeholder="Küsimus 2 (200€)" type="text" />
+          <input id="a1-2" placeholder="Vastus 2" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q1-3" placeholder="Küsimus 3 (300€)" type="text" />
+          <input id="a1-3" placeholder="Vastus 3" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q1-4" placeholder="Küsimus 4 (400€)" type="text" />
+          <input id="a1-4" placeholder="Vastus 4" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q1-5" placeholder="Küsimus 5 (500€)" type="text" />
+          <input id="a1-5" placeholder="Vastus 5" type="text" />
+        </div>
+      </div>
+      <!-- Kategooria 2 -->
+      <div class="categoryInput">
+        <input id="category2" placeholder="Kategooria 2 nimi" type="text" />
+        <div class="qaGroup">
+          <input id="q2-1" placeholder="Küsimus 1 (100€)" type="text" />
+          <input id="a2-1" placeholder="Vastus 1" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q2-2" placeholder="Küsimus 2 (200€)" type="text" />
+          <input id="a2-2" placeholder="Vastus 2" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q2-3" placeholder="Küsimus 3 (300€)" type="text" />
+          <input id="a2-3" placeholder="Vastus 3" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q2-4" placeholder="Küsimus 4 (400€)" type="text" />
+          <input id="a2-4" placeholder="Vastus 4" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q2-5" placeholder="Küsimus 5 (500€)" type="text" />
+          <input id="a2-5" placeholder="Vastus 5" type="text" />
+        </div>
+      </div>
+      <!-- Kategooria 3 -->
+      <div class="categoryInput">
+        <input id="category3" placeholder="Kategooria 3 nimi" type="text" />
+        <div class="qaGroup">
+          <input id="q3-1" placeholder="Küsimus 1 (100€)" type="text" />
+          <input id="a3-1" placeholder="Vastus 1" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q3-2" placeholder="Küsimus 2 (200€)" type="text" />
+          <input id="a3-2" placeholder="Vastus 2" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q3-3" placeholder="Küsimus 3 (300€)" type="text" />
+          <input id="a3-3" placeholder="Vastus 3" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q3-4" placeholder="Küsimus 4 (400€)" type="text" />
+          <input id="a3-4" placeholder="Vastus 4" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q3-5" placeholder="Küsimus 5 (500€)" type="text" />
+          <input id="a3-5" placeholder="Vastus 5" type="text" />
+        </div>
+      </div>
+      <!-- Kategooria 4 -->
+      <div class="categoryInput">
+        <input id="category4" placeholder="Kategooria 4 nimi" type="text" />
+        <div class="qaGroup">
+          <input id="q4-1" placeholder="Küsimus 1 (100€)" type="text" />
+          <input id="a4-1" placeholder="Vastus 1" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q4-2" placeholder="Küsimus 2 (200€)" type="text" />
+          <input id="a4-2" placeholder="Vastus 2" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q4-3" placeholder="Küsimus 3 (300€)" type="text" />
+          <input id="a4-3" placeholder="Vastus 3" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q4-4" placeholder="Küsimus 4 (400€)" type="text" />
+          <input id="a4-4" placeholder="Vastus 4" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q4-5" placeholder="Küsimus 5 (500€)" type="text" />
+          <input id="a4-5" placeholder="Vastus 5" type="text" />
+        </div>
+      </div>
+      <!-- Kategooria 5 -->
+      <div class="categoryInput">
+        <input id="category5" placeholder="Kategooria 5 nimi" type="text" />
+        <div class="qaGroup">
+          <input id="q5-1" placeholder="Küsimus 1 (100€)" type="text" />
+          <input id="a5-1" placeholder="Vastus 1" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q5-2" placeholder="Küsimus 2 (200€)" type="text" />
+          <input id="a5-2" placeholder="Vastus 2" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q5-3" placeholder="Küsimus 3 (300€)" type="text" />
+          <input id="a5-3" placeholder="Vastus 3" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q5-4" placeholder="Küsimus 4 (400€)" type="text" />
+          <input id="a5-4" placeholder="Vastus 4" type="text" />
+        </div>
+        <div class="qaGroup">
+          <input id="q5-5" placeholder="Küsimus 5 (500€)" type="text" />
+          <input id="a5-5" placeholder="Vastus 5" type="text" />
+        </div>
+      </div>
+      <h3 id="finalQuestionTitle" style="color: gold;">Finaalküsimus</h3>
+      <input id="finalQuestionInput" placeholder="Finaalküsimus" type="text" />
+      <input id="finalAnswerInput" placeholder="Õige vastus" type="text" />
+    </div>
+    <button id="loadTestQuestionsBtn" onclick="loadQuestionsFromJSON()">Lae testküsimused</button>
+    <button id="showRulesBtn">Näita mängureegleid</button>
+  </section>
+  <!-- Mängureeglid - avalik vaade -->
+  <section class="hidden" id="rulesSection">
+    <div class="rules-container">
+      <h2 id="rulesTitle">🎮 Mängureeglid</h2>
+      <div class="rules-content" id="rulesContent">
+        <!-- Reeglid lisatakse JavaScriptiga vastavalt keelele -->
+      </div>
+      <button id="startGameBtn">Alusta mängu</button>
+
+      <button type="button" onclick="
+  document.getElementById('rulesSection').classList.add('hidden');
+  document.getElementById('setupSection').style.display = 'block';
+  window.kuldvillakOnline?.showLobby()
+    .catch(error => console.error(error));
+">
+        Tagasi seadistamise juurde
+      </button>
+    </div>
+  </section>
+  <section id="gameBoard" style="display: none;"></section>
+  <section id="scoreDisplay"></section>
+  <!-- Küsimuse modaal -->
+  <div class="modal hidden" id="questionModal">
+    <p id="timerDisplay">Aeg: 10</p>
+    <div class="modal-content">
+      <h2 id="modalCategory"></h2>
+      <p id="modalQuestion"></p>
+      <div id="modalTeams"></div>
+      <p class="hidden" id="modalAnswer"></p>
+      <button id="showAnswerBtn">Näita vastust</button>
+      <button id="correctBtn" style="display: none;">Õige</button>
+      <button id="wrongBtn" style="display: none;">Vale</button>
+      <button id="noAnswerBtn" style="display: none;">Keegi ei vastanud</button>
+      <button id="closeModalBtn">Sulge</button>
+    </div>
+  </div>
+  <!-- Finaalvoor -->
+  <section class="hidden" id="finalSection"></section>
+  <!-- Võitja kuvamine -->
+  <div id="winnerDisplay"></div>
+  <!-- Heli elemendid -->
+  <audio id="correctSound" preload="auto">
+    <source src="rightanswer.mp3" type="audio/wav" />
+    <source src="rightanswer.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="wrongSound" preload="auto">
+    <source src="times-up.mp3" type="audio/wav" />
+    <source src="times-up.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="finalMusic" preload="auto">
+    <source src="jeopardy-themelq.mp3" type="audio/mpeg" />
+    <source src="jeopardy-themelq.mp3" type="audio/wav" />
+  </audio>
+  <!-- Skriptid -->
+  <script src="../js/kuldvillak.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module">
+    import { db, auth } from "../js/firebase-config.js";
+
+    import { signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    import {
+      ref,
+      push,
+      set,
+      serverTimestamp,
+      onValue,
+      get
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const roomButton = document.createElement("button");
+    roomButton.textContent = "Loo mänguruum";
+
+    const roomInfo = document.createElement("p");
+
+    const setup = document.getElementById("setupSection");
+
+    document.getElementById("showRulesBtn")
+      .before(roomButton, roomInfo);
+
+    document.getElementById("teamSection")
+      .style.display = "none";
+
+    roomButton.addEventListener("click", async () => {
+      const fields = document.querySelectorAll(
+        ".categoryInput input, #finalQuestionInput, #finalAnswerInput"
+      );
+
+      for (const field of fields) {
+        if (!field.value.trim()) {
+          alert("Palun täida kõik küsimused ja vastused!");
+          field.focus();
+          return;
+        }
+      }
+      roomButton.disabled = true;
+
+      try {
+        await auth.authStateReady();
+
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        const roomRef = push(ref(db, "rooms"));
+
+        await set(roomRef, {
+          hostId: auth.currentUser.uid,
+          status: "waiting",
+          createdAt: serverTimestamp()
+        });
+
+        roomInfo.textContent = "Mänguruum: " + roomRef.key;
+        const joinLink = document.createElement("a");
+        joinLink.href = "kuldvillak-join.html?room=" + roomRef.key;
+        joinLink.textContent = "Liitu mänguga";
+        joinLink.target = "_blank";
+        joinLink.rel = "noopener noreferrer";
+        joinLink.style.color = "#FFD700";
+        roomInfo.appendChild(document.createElement("br"));
+        roomInfo.appendChild(joinLink);
+        const screenLink = document.createElement("a");
+        screenLink.href = "kuldvillak-screen.html?room=" + roomRef.key;
+        screenLink.textContent = "AVA AVALIK MÄNGUVAADE";
+        screenLink.target = "_blank";
+        screenLink.rel = "noopener";
+        screenLink.style.color = "#FFD700";
+
+        roomInfo.appendChild(document.createElement("br"));
+        roomInfo.appendChild(screenLink);
+        const playersList = document.createElement("div");
+        roomInfo.appendChild(playersList);
+        const buzzerTestBtn = document.createElement("button");
+        buzzerTestBtn.textContent = "Ava vastamisnupud";
+
+        roomInfo.appendChild(buzzerTestBtn);
+        window.kuldvillakOnline = {
+          markAttempted: async (team) => {
+            const snapshot = await get(
+              ref(db, `rooms/${roomRef.key}/players`)
+            );
+
+            const players = snapshot.val() || {};
+
+            const player = Object.entries(players)
+              .find(([id, data]) => data.name === team);
+
+            if (!player) throw new Error("Mängijat ei leitud");
+
+            await set(
+              ref(db, `rooms/${roomRef.key}/attemptedPlayers/${player[0]}`),
+              true
+            );
+          },
+          showWinner: (name) => set(
+            ref(db, `rooms/${roomRef.key}/screen/question/winner`),
+            name
+          ),
+          syncTimer: (seconds) => set(
+            ref(db, `rooms/${roomRef.key}/screen/question/timeLeft`),
+            seconds
+          ),
+          showQuestion: async (category, question, points) => {
+            await set(
+              ref(db, `rooms/${roomRef.key}/attemptedPlayers`),
+              null
+            );
+            await set(
+              ref(db, `rooms/${roomRef.key}/screen/question`),
+              {
+                category: category,
+                text: question,
+                points: points
+              }
+            );
+
+            await set(
+              ref(db, `rooms/${roomRef.key}/screen/phase`),
+              "question"
+            );
+          },
+          showBoard: async (categories) => {
+            await set(
+              ref(db, `rooms/${roomRef.key}/screen/board`),
+              {
+                categories: categories
+              }
+            );
+
+            await set(
+              ref(db, `rooms/${roomRef.key}/screen/phase`),
+              "board"
+            );
+          },
+          syncScores: async (scores) => {
+            await set(
+              ref(db, `rooms/${roomRef.key}/screen/progress`),
+              {
+                scores: Object.entries(scores).map(([name, score]) => ({
+                  name,
+                  score
+                })),
+                answered: Array.from(
+                  document.querySelectorAll("#gameBoard .cell.answered"),
+                  cell => ({
+                    category: cell.dataset.cat,
+                    index: Number(cell.dataset.index)
+                  })
+                )
+              }
+            );
+            const snapshot = await get(
+              ref(db, `rooms/${roomRef.key}/players`)
+            );
+
+            const players = snapshot.val() || {};
+            const playerScores = {};
+
+            Object.entries(players).forEach(([id, player]) => {
+              playerScores[id] = scores[player.name] ?? 0;
+            });
+
+            await set(
+              ref(db, `rooms/${roomRef.key}/scores`),
+              playerScores
+            );
+          },
+          showRules: () => set(
+            ref(db, `rooms/${roomRef.key}/screen/phase`),
+            "rules"
+          ),
+
+          showLobby: () => set(
+            ref(db, `rooms/${roomRef.key}/screen/phase`),
+            "waiting"
+          ),
+          openBuzzer: () => set(
+            ref(db, `rooms/${roomRef.key}/buzzer`),
+            { open: true }
+          ),
+
+          closeBuzzer: () => set(
+            ref(db, `rooms/${roomRef.key}/buzzer`),
+            { open: false }
+          )
+        };
+        const buzzerWinner = document.createElement("h3");
+        buzzerWinner.style.color = "#FFD700";
+        roomInfo.appendChild(buzzerWinner);
+
+        onValue(roomRef, snapshot => {
+          const room = snapshot.val();
+          const winnerId = room?.buzzer?.winner;
+
+          if (winnerId) {
+            const name = room.players?.[winnerId]?.name;
+            buzzerWinner.textContent = "Vastamisõigus: " + (name || "Tundmatu");
+            const modal = document.getElementById("questionModal");
+
+            if (!modal.classList.contains("hidden")) {
+              const buttons = document.querySelectorAll("#modalTeams button");
+
+              buttons.forEach(btn => {
+                if (btn.textContent === name && !btn.disabled) {
+                  btn.click();
+
+                  if (btn.disabled) {
+                    btn.textContent = "Vastamisõigus: " + name;
+                    btn.style.background = "#FFD700";
+                    btn.style.color = "#000";
+                  }
+                }
+              });
+            }
+          } else {
+            buzzerWinner.textContent = "";
+          }
+        });
+
+        buzzerTestBtn.addEventListener("click", async () => {
+          await set(ref(db, `rooms/${roomRef.key}/buzzer`), {
+            open: true
+          });
+
+          buzzerTestBtn.textContent = "Vastamisnupud avatud";
+        });
+
+        onValue(ref(db, `rooms/${roomRef.key}/players`), snapshot => {
+          const players = Object.values(snapshot.val() || {});
+          set(ref(db, `rooms/${roomRef.key}/screen`), {
+            phase: "waiting",
+            players: players.map(player => player.name)
+          }).catch(error => console.error(error));
+          for (let i = 1; i <= 4; i++) {
+            const input = document.getElementById(`team${i}`);
+            input.value = players[i - 1]?.name || "";
+            input.readOnly = true;
+          }
+
+          playersList.replaceChildren();
+
+          const heading = document.createElement("h3");
+          heading.textContent = `Liitunud mängijad (${players.length})`;
+          playersList.appendChild(heading);
+
+          players.forEach(player => {
+            const p = document.createElement("p");
+            p.textContent = player.name;
+            playersList.appendChild(p);
+          });
+        });
+
+        roomButton.textContent = "Mänguruum loodud";
+
+        console.log("Mänguruum loodud:", roomRef.key);
+
+      } catch (error) {
+        console.error("Mänguruumi loomise viga:", error);
+        roomInfo.textContent = "Mänguruumi loomine ebaõnnestus.";
+        roomButton.disabled = false;
+      }
+    });
+
+
+  </script>
+
+</body>
+
+</html>
