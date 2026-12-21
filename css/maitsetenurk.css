@@ -284,43 +284,18 @@ h3 { font-size: 1.6rem; }
 .hero {
     position: relative;
     display: flex;
-    align-items: center;
-    min-height: 580px;
+    align-items: flex-end;
+    min-height: min(88svh, 820px);
     overflow: hidden;
-    background: radial-gradient(
-        80% 90% at 70% 20%,
-        #24352a,
-        var(--night)
-    );
+    background: radial-gradient(80% 90% at 70% 20%, #24352a, var(--night));
 }
 
 .hero-video {
     position: absolute;
-    left: auto;
-    right: 8%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 280px;
-    height: auto;
-    max-height: 500px;
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-@media (max-width: 760px) {
-    .hero {
-        flex-direction: column;
-        min-height: auto;
-    }
-
-    .hero-video {
-        position: relative;
-        right: auto;
-        top: auto;
-        transform: none;
-        width: 200px;
-        margin: 30px auto 0;
-    }
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .hero::after {
@@ -419,8 +394,11 @@ h3 { font-size: 1.6rem; }
 
 .feature-photo img {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: var(--night);
 }
 
 .feature-photo figcaption {
@@ -461,8 +439,10 @@ h3 { font-size: 1.6rem; }
 
 .story-photo img {
     width: 100%;
-    max-height: 640px;
-    object-fit: cover;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    border-radius: 5px;
 }
 
 .story-photo figcaption {
@@ -524,7 +504,13 @@ h3 { font-size: 1.6rem; }
 
 .moment-photos { display: grid; gap: 20px; }
 
-.moment-photos img { width: 100%; }
+.moment-photos img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 5px;
+}
 
 .moment-photos figcaption {
     margin-top: 6px;
@@ -670,14 +656,14 @@ h3 { font-size: 1.6rem; }
 
 .menu-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: clamp(32px, 5vw, 64px);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 48px);
     align-items: start;
     padding-bottom: clamp(72px, 10vw, 128px);
 }
 
 .menu-paper {
-    padding: clamp(28px, 5vw, 64px);
+    padding: clamp(24px, 3.2vw, 44px);
     color: var(--ink);
     background: var(--paper);
     border-radius: 2px;
@@ -700,7 +686,10 @@ h3 { font-size: 1.6rem; }
 .course > h2::after { content: ""; flex: 1; height: 1px; background: var(--paper-line); }
 
 .dish {
-    display: block;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
     margin-inline: -12px;
     padding: 16px 12px;
     color: var(--ink);
@@ -710,7 +699,9 @@ h3 { font-size: 1.6rem; }
 .dish:hover, .dish:focus-visible { background: var(--paper-2); }
 .dish:focus-visible { outline-color: var(--brass-deep); outline-offset: -2px; }
 
-.dish-line { display: flex; align-items: baseline; gap: 12px; }
+.dish-body { min-width: 0; }
+.dish-line { display: flex; align-items: baseline; gap: 8px; }
+.dish-name { overflow-wrap: anywhere; }
 
 .dish-name {
     font-family: var(--serif);
@@ -724,6 +715,7 @@ h3 { font-size: 1.6rem; }
 .dish-time { font: 500 0.88rem var(--sans); color: var(--ink-muted); white-space: nowrap; }
 
 .dish-desc {
+    display: block;
     margin-top: 4px;
     max-width: 46ch;
     font-family: var(--serif);
@@ -743,15 +735,36 @@ h3 { font-size: 1.6rem; }
     border-radius: 99px;
 }
 
-.dish-thumb { display: none; }
+.dish-thumb {
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 4px;
+    background: var(--paper-2);
+}
 
-.menu-preview { position: sticky; top: 100px; }
+.menu-preview {
+    position: sticky;
+    top: 96px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--night-2);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
 
 .menu-preview img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
-    object-fit: cover;
-    background: var(--night-2);
+    max-height: min(64vh, 560px);
+    object-fit: contain;
+    object-position: center;
+    border-radius: 3px;
+    background: var(--night);
     transition: opacity 0.25s;
 }
 
@@ -809,12 +822,21 @@ h3 { font-size: 1.6rem; }
     color: #d6cfbd;
 }
 
-.recipe-photo { max-width: 1100px; margin: 0 auto; padding-inline: var(--gutter); }
+.recipe-photo {
+    width: fit-content;
+    max-width: min(100%, 832px);
+    margin: 0 auto;
+}
 
 .recipe-photo img {
-    width: 100%;
-    max-height: 680px;
-    object-fit: cover;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 620px;
+    object-fit: contain;
+    margin-inline: auto;
+    border-radius: 5px;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.26);
 }
 
 .recipe-photo figcaption {
@@ -915,13 +937,16 @@ h3 { font-size: 1.6rem; }
 .tip {
     max-width: 44rem;
     margin: 72px auto 0;
-    padding-top: 32px;
-    border-top: 1px solid var(--brass);
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--green);
+    border: 1px solid #34453a;
+    border-top: 2px solid var(--brass);
+    border-radius: 2px;
 }
 .tip + .tip { margin-top: 48px; }
 
 .tip h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-style: italic; font-weight: 500; margin-bottom: 16px; }
-.tip p { font-size: 1.05rem; }
+.tip p { max-width: none; font-size: 1.12rem; line-height: 1.75; color: #ece5d3; }
 
 .tip-signature {
     display: block;
@@ -957,15 +982,11 @@ h3 { font-size: 1.6rem; }
     .menu-layout { grid-template-columns: 1fr; }
     .menu-preview { display: none; }
 
-    .dish { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .dish { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
 
     .dish-thumb {
-        display: block;
-        width: 76px;
-        height: 76px;
-        object-fit: cover;
-        border-radius: 2px;
-        background: var(--paper-2);
+        width: 96px;
+        height: 96px;
     }
 }
 
@@ -977,7 +998,8 @@ h3 { font-size: 1.6rem; }
     .recipe-layout { grid-template-columns: 1fr; }
 
     .story-photo { position: static; max-width: 360px; }
-    .feature-photo img { aspect-ratio: 4 / 3; }
+    .feature-photo img { max-height: 440px; }
+    .recipe-photo img { max-height: 520px; }
 }
 
 @media (max-width: 760px) {
@@ -1004,6 +1026,9 @@ h3 { font-size: 1.6rem; }
     html:not(.js) .nav-inner { flex-wrap: wrap; padding-block: 12px; }
     html:not(.js) .nav-links { flex-wrap: wrap; gap: 4px 18px; }
 
+    .dish { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+    .dish-thumb { width: 76px; height: 76px; }
+    .recipe-photo img { max-height: 440px; }
     .dish-name { font-size: 1.35rem; }
     .dish-line { flex-wrap: wrap; }
     .dish .leader { display: none; }
@@ -1050,7 +1075,7 @@ h3 { font-size: 1.6rem; }
     .ingredients { padding: 0 0 16px; background: none; }
     .ingredients h2::before, .ingredients h2::after { display: none; }
     .instructions li { break-inside: avoid; }
-    .tip { margin-top: 24px; border-top-color: #000; }
+    .tip { margin-top: 24px; padding: 12px 0 0; background: none; border: 0; border-top: 1px solid #000; }
 }
 
 /* Parandused: hamburger paremale, aeg nime alla */

@@ -988,3 +988,10 @@ h3 {
         padding-inline: 10px;
     }
 }
+
+/* Parandus: hamburgernupp paremasse serva */
+.nav-toggle { margin-left: auto; }
+
+@media (max-width: 760px) {
+    .js .nav-inner { gap: 0; }
+}
