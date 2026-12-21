@@ -501,41 +501,102 @@ document.addEventListener("DOMContentLoaded", () => {
   // VASTUSE HINDAMINE
   // ==========================================
 
-  function evaluateAnswer(correct) {
+  async function evaluateAnswer(correct) {
     stopQuestionTimer();
 
     if (!modal.currentCell) return;
-
     if (modal.currentCell.classList.contains("answered")) return;
-
     if (correct !== null && !currentBuzzerTeam) return;
 
-    showAnswer();
+    if (modal.dataset.evaluating === "true") return;
+    modal.dataset.evaluating = "true";
 
-    if (correct !== null && currentBuzzerTeam) {
-      const pointValue = Number(modal.dataset.currentValue);
-
-      scores[currentBuzzerTeam] += correct
-        ? pointValue
-        : -pointValue;
-
-      playSound(correct ? "correct" : "wrong");
-    }
-
-    modal.currentCell.classList.add("answered");
-    modal.currentCell.style.pointerEvents = "none";
-    modal.currentCell.style.cursor = "not-allowed";
-
-    usedQuestions++;
-
-    updateScores();
+    const pointValue = Number(modal.dataset.currentValue);
 
     correctBtn.style.display = "none";
     wrongBtn.style.display = "none";
     noAnswerBtn.style.display = "none";
 
-    if (correct === null) {
-      setTimeout(closeModal, 1000);
+    closeModalBtn.disabled = true;
+    showAnswerBtn.disabled = true;
+
+    try {
+      if (correct === false && currentBuzzerTeam) {
+        const team = currentBuzzerTeam;
+
+        scores[team] -= pointValue;
+        attemptedTeams.add(team);
+
+        playSound("wrong");
+
+        const remainingTeams = Object.keys(scores).filter(
+          name => !attemptedTeams.has(name)
+        );
+
+        try {
+          await window.kuldvillakOnline?.closeBuzzer();
+          await window.kuldvillakOnline?.markAttempted(team);
+
+          if (remainingTeams.length > 0) {
+            await window.kuldvillakOnline?.showWinner(null);
+
+            currentBuzzerTeam = null;
+
+            modalTeams.replaceChildren();
+
+            Object.keys(scores).forEach(name => {
+              const btn = document.createElement("button");
+
+              btn.textContent = name;
+              btn.disabled = attemptedTeams.has(name);
+
+              btn.addEventListener("click", () => {
+                selectTeam(name, btn);
+              });
+
+              modalTeams.appendChild(btn);
+            });
+
+            updateScores();
+            startQuestionTimer();
+
+            await window.kuldvillakOnline?.openBuzzer();
+
+            return;
+          }
+        } catch (error) {
+          stopQuestionTimer();
+          console.error("Vastamisõiguse viga:", error);
+        }
+      }
+
+      if (correct === true && currentBuzzerTeam) {
+        scores[currentBuzzerTeam] += pointValue;
+        playSound("correct");
+      }
+
+      showAnswer();
+
+      modal.currentCell.classList.add("answered");
+      modal.currentCell.style.pointerEvents = "none";
+      modal.currentCell.style.cursor = "not-allowed";
+
+      usedQuestions++;
+
+      updateScores();
+
+      correctBtn.style.display = "none";
+      wrongBtn.style.display = "none";
+      noAnswerBtn.style.display = "none";
+
+      if (correct === null) {
+        setTimeout(closeModal, 1000);
+      }
+
+    } finally {
+      modal.dataset.evaluating = "false";
+      closeModalBtn.disabled = false;
+      showAnswerBtn.disabled = false;
     }
   }
 

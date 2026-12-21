@@ -202,21 +202,38 @@
                 const buzzer = document.getElementById("buzzer");
                 const buzzerRef = ref(db, `rooms/${roomId}/buzzer`);
 
-                onValue(buzzerRef, snapshot => {
-                    const data = snapshot.val();
+                let hasAttempted = null;
+                let latestBuzzer = null;
 
-                    buzzer.disabled = data?.open !== true;
+                function updateBuzzer() {
+                    buzzer.disabled = hasAttempted !== false ||
+                        latestBuzzer?.open !== true;
 
-                    if (data?.open === true) {
+                    if (hasAttempted === true) {
+                        status.textContent = "Oled sellele küsimusele juba vastanud!";
+                    } else if (latestBuzzer?.open === true && hasAttempted === false) {
                         status.textContent = "Võid vastata!";
-                    } else if (data?.winner === playerId) {
+                    } else if (latestBuzzer?.winner === playerId) {
                         status.textContent = "Said vastamisõiguse!";
-                    } else if (data?.winner) {
+                    } else if (latestBuzzer?.winner) {
                         status.textContent = "Teine mängija oli kiirem!";
                     } else {
                         status.textContent = "Oota mängujuhi märguannet...";
                     }
+                }
+
+                onValue(buzzerRef, snapshot => {
+                    latestBuzzer = snapshot.val();
+                    updateBuzzer();
                 });
+
+                onValue(
+                    ref(db, `rooms/${roomId}/attemptedPlayers/${playerId}`),
+                    snapshot => {
+                        hasAttempted = snapshot.val() === true;
+                        updateBuzzer();
+                    }
+                );
 
                 buzzer.onclick = async () => {
                     buzzer.disabled = true;
