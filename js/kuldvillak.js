@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let questionTimer = null;
   let timeLeft = 10;
   let finalWagers = {};
+  let silverQuestion = null;
 
   // ==========================================
   // HTML ELEMENDID
@@ -272,6 +273,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     totalQuestions = categories.length * 5;
+    silverQuestion = {
+      category: categories[Math.floor(Math.random() * categories.length)],
+      index: Math.floor(Math.random() * 5)
+    };
 
     if (totalQuestions === 0) {
       alert("Lisa vähemalt üks kategooria!");
@@ -331,8 +336,144 @@ document.addEventListener("DOMContentLoaded", () => {
   // KÜSIMUSE AVAMINE
   // ==========================================
   const attemptedTeams = new Set();
+  let pendingSilver = null;
+  let silverUnsubscribe = null;
+
+  document.getElementById("startSilverWagerBtn")
+    .addEventListener("click", async () => {
+      if (!pendingSilver) return;
+
+      const select = document.getElementById("silverPlayer");
+      const button = document.getElementById("startSilverWagerBtn");
+      const status = document.getElementById("silverWagerStatus");
+      const reveal = document.getElementById("revealSilverQuestionBtn");
+
+      const team = select.value;
+
+      select.disabled = true;
+      button.disabled = true;
+      reveal.disabled = true;
+
+      status.textContent = `Ootame mängija ${team} panust...`;
+
+      try {
+        const playerId =
+          await window.kuldvillakOnline.startSilverWager(team);
+
+        pendingSilver.team = team;
+
+        silverUnsubscribe?.();
+
+        silverUnsubscribe =
+          window.kuldvillakOnline.watchSilverWager(playerId, wager => {
+            if (typeof wager === "number") {
+              pendingSilver.wager = wager;
+
+              status.textContent =
+                `${team} panustas ${wager} €`;
+
+              reveal.disabled = false;
+            }
+          });
+
+      } catch (error) {
+        console.error("Hõbevillaku viga:", error);
+
+        status.textContent = "Panustamise käivitamine ebaõnnestus!";
+        select.disabled = false;
+        button.disabled = false;
+      }
+    });
+  document.getElementById("revealSilverQuestionBtn")
+    .addEventListener("click", async () => {
+      if (!pendingSilver || !Number.isInteger(pendingSilver.wager)) return;
+
+      const { cat, idx, cell, team, wager } = pendingSilver;
+      const reveal = document.getElementById("revealSilverQuestionBtn");
+
+      reveal.disabled = true;
+
+      try {
+        await window.kuldvillakOnline.showQuestion(
+          `HÕBEVILLAK – ${cat}`,
+          questions[cat][idx],
+          wager
+        );
+      } catch (error) {
+        console.error("Hõbevillaku avamise viga:", error);
+        reveal.disabled = false;
+        return;
+      }
+
+      silverUnsubscribe?.();
+      silverUnsubscribe = null;
+
+      pendingSilver = null;
+      silverQuestion = null;
+
+      document.getElementById("silverSection")
+        .classList.add("hidden");
+
+      stopQuestionTimer();
+      attemptedTeams.clear();
+      currentBuzzerTeam = null;
+
+      modalCategory.textContent = `HÕBEVILLAK – ${cat}`;
+      modalQuestion.textContent = questions[cat][idx];
+      modalAnswer.textContent = answers[cat][idx];
+
+      modalAnswer.classList.add("hidden");
+
+      modal.dataset.silver = "true";
+      modal.dataset.currentCat = cat;
+      modal.dataset.currentIdx = idx;
+      modal.dataset.currentValue = wager;
+      modal.currentCell = cell;
+
+      modalTeams.replaceChildren();
+
+      const btn = document.createElement("button");
+      btn.textContent = team;
+      modalTeams.appendChild(btn);
+
+      showAnswerBtn.style.display = "inline-block";
+      modal.classList.remove("hidden");
+
+      timeLeft = 10;
+      selectTeam(team, btn);
+    });
+  function openSilverWager(cat, idx, cell) {
+    playSound("silver");
+    window.kuldvillakOnline.showSilverIntro()
+      .catch(error => console.error("Hõbevillaku animatsiooni viga:", error));
+    pendingSilver = { cat, idx, cell };
+
+    const section = document.getElementById("silverSection");
+    const playerSelect = document.getElementById("silverPlayer");
+
+    playerSelect.replaceChildren();
+
+    Object.keys(scores).forEach(team => {
+      const option = document.createElement("option");
+
+      option.value = team;
+      option.textContent = `${team} – ${scores[team]} €`;
+
+      playerSelect.appendChild(option);
+    });
+
+    gameBoard.style.display = "none";
+    section.classList.remove("hidden");
+  }
   function openModal(cat, idx, cell) {
     if (cell.classList.contains("answered")) return;
+    if (
+      silverQuestion?.category === cat &&
+      silverQuestion?.index === idx
+    ) {
+      openSilverWager(cat, idx, cell);
+      return;
+    }
     attemptedTeams.clear();
 
     stopQuestionTimer();
@@ -547,6 +688,7 @@ document.addEventListener("DOMContentLoaded", () => {
           await window.kuldvillakOnline?.markAttempted(team);
 
           if (
+            modal.dataset.silver !== "true" &&
             remainingTeams.length > 0 &&
             modalAnswer.classList.contains("hidden")
           ) {
@@ -623,6 +765,10 @@ document.addEventListener("DOMContentLoaded", () => {
     stopQuestionTimer();
 
     modal.classList.add("hidden");
+    if (modal.dataset.silver === "true") {
+      delete modal.dataset.silver;
+      gameBoard.style.display = "grid";
+    }
 
     currentBuzzerTeam = null;
     modal.currentCell = null;

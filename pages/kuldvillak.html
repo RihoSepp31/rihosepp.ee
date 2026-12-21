@@ -16,6 +16,16 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Kuldvillak</title>
   <link href="../css/kuldvillak_style.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #121212, #303030);
+      background-attachment: fixed;
+    }
+
+    #mainTitle {
+      color: #FFA500;
+    }
+  </style>
 </head>
 
 
@@ -182,6 +192,25 @@
       </button>
     </div>
   </section>
+  <section id="silverSection" class="hidden">
+    <div class="rules-container">
+      <h1 style="color: silver;">HÕBEVILLAK!</h1>
+
+      <p>Vali mängija, kes saab panustada.</p>
+
+      <select id="silverPlayer"></select>
+
+      <button id="startSilverWagerBtn">
+        Alusta panustamist
+      </button>
+
+      <p id="silverWagerStatus"></p>
+
+      <button id="revealSilverQuestionBtn" disabled>
+        Ava Hõbevillaku küsimus
+      </button>
+    </div>
+  </section>
   <section id="gameBoard" style="display: none;"></section>
   <section id="scoreDisplay"></section>
   <!-- Küsimuse modaal -->
@@ -204,6 +233,9 @@
   <!-- Võitja kuvamine -->
   <div id="winnerDisplay"></div>
   <!-- Heli elemendid -->
+  <audio id="silverSound" preload="auto">
+    <source src="hobe-villak.mp3" type="audio/mpeg">
+  </audio>
   <audio id="correctSound" preload="auto">
     <source src="rightanswer.mp3" type="audio/wav" />
     <source src="rightanswer.mp3" type="audio/mpeg" />
@@ -280,14 +312,6 @@
         });
 
         roomInfo.textContent = "Mänguruum: " + roomRef.key;
-        const joinLink = document.createElement("a");
-        joinLink.href = "kuldvillak-join.html?room=" + roomRef.key;
-        joinLink.textContent = "Liitu mänguga";
-        joinLink.target = "_blank";
-        joinLink.rel = "noopener noreferrer";
-        joinLink.style.color = "#FFD700";
-        roomInfo.appendChild(document.createElement("br"));
-        roomInfo.appendChild(joinLink);
         const screenLink = document.createElement("a");
         screenLink.href = "kuldvillak-screen.html?room=" + roomRef.key;
         screenLink.textContent = "AVA AVALIK MÄNGUVAADE";
@@ -301,6 +325,40 @@
         roomInfo.appendChild(playersList);
 
         window.kuldvillakOnline = {
+          showSilverIntro: () => update(
+            ref(db, `rooms/${roomRef.key}`),
+            {
+              "buzzer": { open: false },
+              "screen/phase": "silver-intro",
+              "screen/silver": null
+            }
+          ),
+          startSilverWager: async (team) => {
+            const snapshot = await get(
+              ref(db, `rooms/${roomRef.key}/players`)
+            );
+
+            const player = Object.entries(snapshot.val() || {})
+              .find(([id, data]) => data.name === team);
+
+            if (!player) throw new Error("Mängijat ei leitud");
+
+            await update(ref(db, `rooms/${roomRef.key}`), {
+              "buzzer": { open: false },
+              "screen/phase": "silver-wager",
+              "screen/silver": {
+                playerId: player[0],
+                playerName: team
+              }
+            });
+
+            return player[0];
+          },
+
+          watchSilverWager: (playerId, callback) => onValue(
+            ref(db, `rooms/${roomRef.key}/silverWagers/${playerId}`),
+            snapshot => callback(snapshot.val())
+          ),
           getFinalAnswers: async () => {
             const snapshot = await get(roomRef);
             const room = snapshot.val() || {};

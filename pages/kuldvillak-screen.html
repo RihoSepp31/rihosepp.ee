@@ -50,6 +50,41 @@
             font-size: 22px;
             margin-top: 30px;
         }
+
+        #publicSilver .silver-container {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, #111827, #64748b, #111827);
+            border: 3px solid silver;
+            border-radius: 20px;
+            box-shadow: 0 0 50px #c0c0c0;
+            animation: silverReveal 3s ease-out;
+        }
+
+        #publicSilver .silver-title {
+            font-size: clamp(40px, 8vw, 100px);
+            color: #ffffff;
+            text-shadow: 0 0 15px silver, 0 0 40px white;
+            letter-spacing: 6px;
+        }
+
+        @keyframes silverReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+                filter: brightness(1.8);
+            }
+
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
     </style>
 </head>
 
@@ -111,6 +146,19 @@
     <section id="publicBoard" class="hidden">
         <div id="gameBoard"></div>
         <div id="scoreDisplay"></div>
+    </section>
+    <section id="publicSilver" class="hidden">
+        <div class="silver-container">
+
+            <h1 class="silver-title">HÕBEVILLAK!</h1>
+
+            <h2 id="publicSilverPlayer"></h2>
+
+            <p id="publicSilverStatus">
+                Ootame mängija panust...
+            </p>
+
+        </div>
     </section>
     <section id="publicFinal" class="hidden">
         <div class="rules-container">
@@ -201,6 +249,27 @@
                     const data = snapshot.val();
 
                     const phase = data?.phase || "";
+                    const isSilver = ["silver-intro", "silver-wager"].includes(phase);
+
+                    document.getElementById("publicSilver")
+                        .classList.toggle("hidden", !isSilver);
+
+                    if (isSilver) {
+                        ["lobby", "rulesSection", "publicBoard", "publicQuestion", "publicFinal"]
+                            .forEach(id => {
+                                document.getElementById(id).classList.add("hidden");
+                            });
+
+                        document.getElementById("publicSilverPlayer").textContent =
+                            data.silver?.playerName || "";
+
+                        document.getElementById("publicSilverStatus").textContent =
+                            phase === "silver-intro"
+                                ? "Eriküsimus!"
+                                : "Ootame mängija panust...";
+
+                        return;
+                    }
                     const isFinal = phase.startsWith("final-");
                     const finalView = document.getElementById("publicFinal");
 

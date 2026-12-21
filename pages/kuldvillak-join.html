@@ -141,6 +141,19 @@
 
                 <p id="finalAnswerStatus"></p>
             </div>
+            <div id="silverWagerSection" hidden>
+                <h1 style="color: silver;">HÕBEVILLAK!</h1>
+
+                <p>Kui palju punkte soovid panustada?</p>
+
+                <input type="number" id="silverWagerInput" min="0" step="1" placeholder="Sisesta panus">
+
+                <button id="submitSilverWagerBtn">
+                    Kinnita panus
+                </button>
+
+                <p id="silverWagerStatus"></p>
+            </div>
         </div>
 
         <p id="status" role="status"></p>
@@ -403,6 +416,77 @@
                     }
 
                     updateFinalAnswerControls();
+                };
+                const silverWagerSection = document.getElementById("silverWagerSection");
+                const silverWagerInput = document.getElementById("silverWagerInput");
+                const silverWagerBtn = document.getElementById("submitSilverWagerBtn");
+                const silverWagerStatus = document.getElementById("silverWagerStatus");
+
+                let silverWagerOpen = false;
+
+                onValue(ref(db, `rooms/${roomId}/screen`), snapshot => {
+                    const data = snapshot.val() || {};
+                    const isSilver = data.phase === "silver-wager";
+
+                    silverWagerOpen =
+                        isSilver && data.silver?.playerId === playerId;
+
+                    silverWagerSection.hidden = !silverWagerOpen;
+
+                    if (isSilver) {
+                        buzzer.style.display = "none";
+
+                        status.textContent = silverWagerOpen
+                            ? "Sinu kord panustada!"
+                            : `Hõbevillak – ${data.silver?.playerName} panustab...`;
+                    }
+                });
+                const silverWagerRef = ref(
+                    db, `rooms/${roomId}/silverWagers/${playerId}`
+                );
+
+                silverWagerBtn.disabled = true;
+
+                onValue(silverWagerRef, snapshot => {
+                    const submitted = snapshot.exists();
+
+                    silverWagerBtn.disabled = submitted;
+                    silverWagerInput.disabled = submitted;
+
+                    if (submitted) {
+                        silverWagerInput.value = snapshot.val();
+                        silverWagerStatus.textContent = "Panus kinnitatud!";
+                    }
+                });
+
+                silverWagerBtn.onclick = async () => {
+                    if (!silverWagerOpen) return;
+
+                    const wager = Number(silverWagerInput.value);
+                    const score = Number(document.getElementById("score").textContent);
+
+                    if (
+                        silverWagerInput.value.trim() === "" ||
+                        !Number.isInteger(wager) ||
+                        wager < 0 ||
+                        wager > Math.max(0, score)
+                    ) {
+                        silverWagerStatus.textContent = "Sisesta lubatud panus!";
+                        return;
+                    }
+
+                    silverWagerBtn.disabled = true;
+
+                    try {
+                        await set(silverWagerRef, wager);
+
+                        silverWagerInput.disabled = true;
+                        silverWagerStatus.textContent = "Panus kinnitatud!";
+                    } catch (error) {
+                        console.error(error);
+                        silverWagerStatus.textContent = "Panustamine ebaõnnestus!";
+                        silverWagerBtn.disabled = false;
+                    }
                 };
                 buzzer.onclick = async () => {
                     buzzer.disabled = true;
